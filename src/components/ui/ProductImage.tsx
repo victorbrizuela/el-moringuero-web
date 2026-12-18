@@ -1,11 +1,14 @@
 import { asset } from '@/lib/asset'
 
 /** Foto de producto en marco cuadrado uniforme. Todas las fotos vienen normalizadas a 1200 x 1200. */
-export function ProductImage({ src, alt, className = '', eager = false }: { src?: string; alt: string; className?: string; eager?: boolean }) {
+export function ProductImage({ src, hoverSrc, alt, className = '', eager = false }: { src?: string; hoverSrc?: string; alt: string; className?: string; eager?: boolean }) {
   return (
     <div className={`marco-producto ${className}`}>
+      {src && hoverSrc && (
+        <img src={asset(hoverSrc)} alt="" aria-hidden="true" width={1200} height={1200} loading="lazy" decoding="async" className="opacity-0 group-hover:opacity-100 [transition:opacity_.5s,transform_.7s]" />
+      )}
       {src ? (
-        <img src={asset(src)} alt={alt} width={1200} height={1200} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        <img src={asset(src)} alt={alt} width={1200} height={1200} loading={eager ? 'eager' : 'lazy'} decoding="async" className={hoverSrc ? 'group-hover:opacity-0 [transition:opacity_.5s,transform_.7s]' : undefined} />
       ) : (
         <div className="absolute inset-0 grid place-items-center p-6 text-center font-serif text-xl text-suave italic">Próximamente</div>
       )}

@@ -12,7 +12,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group grid content-start gap-4">
       <Link to={href} className="relative block" aria-label={product.name}>
-        <ProductImage src={product.images[0]} alt={product.name} className="[&_img]:group-hover:scale-[1.04]" />
+        <ProductImage src={product.images[0]} hoverSrc={product.images[1]} alt={product.name} className="[&_img]:group-hover:scale-[1.04]" />
         {product.availability !== 'available' && (
           <span className="absolute top-3 left-3 rounded-full bg-papel/90 px-3 py-1 text-xs font-medium text-suave">{badge[product.availability]}</span>
         )}

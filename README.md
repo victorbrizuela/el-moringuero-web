@@ -3,6 +3,17 @@
 Sitio de El Moringuero, suplementos de moringa de cultivo propio en Misiones.
 Hecho con Vite, React, TypeScript y Tailwind CSS (el mismo stack que Bounds Nutrition).
 
+## Cómo se ve
+
+Capturas del estado actual (el sitio todavía no está publicado).
+
+![Portada](docs/capturas/inicio-escritorio-1.jpg)
+![Los más elegidos](docs/capturas/inicio-escritorio-2.jpg)
+![Somos productores](docs/capturas/inicio-escritorio-3.jpg)
+![Tienda](docs/capturas/tienda-escritorio.jpg)
+![Ficha de producto](docs/capturas/ficha-escritorio.jpg)
+![En el celular](docs/capturas/celular.jpg)
+
 ## Cómo correrlo
 
 ```bash

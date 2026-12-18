@@ -5,6 +5,7 @@ import { NeedsGrid } from '@/components/home/NeedsGrid'
 import { Process } from '@/components/home/Process'
 import { Manifesto } from '@/components/home/Manifesto'
 import { Reviews } from '@/components/home/Reviews'
+import { Marquee } from '@/components/home/Marquee'
 import { LearnTeaser } from '@/components/home/LearnTeaser'
 import { ProductGrid } from '@/components/product/ProductCard'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -25,6 +26,7 @@ export function HomePage() {
       </section>
       <Manifesto />
       <NeedsGrid />
+      <Marquee />
       <Process />
       <Reviews />
       <LearnTeaser />

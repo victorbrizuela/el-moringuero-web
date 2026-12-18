@@ -95,3 +95,4 @@
 }
 
 @keyframes acercar { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes desfile { from { transform: translateX(0); } to { transform: translateX(-50%); } }

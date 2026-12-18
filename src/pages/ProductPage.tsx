@@ -11,6 +11,7 @@ import { Pending, ValueOrPending } from '@/components/ui/Pending'
 import { site } from '@/config/site'
 import { usePageTitle } from '@/lib/usePageTitle'
 import { NotFoundPage } from './NotFoundPage'
+import { StickyBuyBar } from '@/components/product/StickyBuyBar'
 
 export function ProductPage() {
   const { slug = '' } = useParams()
@@ -65,7 +66,7 @@ export function ProductPage() {
             ))}
           </dl>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div id="comprar" className="flex flex-col gap-3 sm:flex-row">
             <AddToCartButton product={product} className="sm:flex-1" />
             {site.mercadoLibreUrl ? (
               <a href={site.mercadoLibreUrl} target="_blank" rel="noopener" className="btn btn-contorno sm:flex-1">Ver en Mercado Libre</a>
@@ -107,6 +108,8 @@ export function ProductPage() {
           )}
         </div>
       </section>
+
+      <StickyBuyBar product={product} watchId="comprar" />
 
       {related.length > 0 && (
         <section className="border-t border-linea bg-papel py-20">
