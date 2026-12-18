@@ -1,20 +1,20 @@
 import { Link } from 'react-router-dom'
 import { article, recipes } from '@/data/learn'
-import { asset } from '@/lib/asset'
+import { asset, sizes, srcSet } from '@/lib/asset'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 
 export function LearnTeaser() {
   const withPhoto = recipes.filter((r) => r.image).slice(0, 3)
   return (
-    <section className="border-t border-linea py-20 md:py-28">
+    <section className="seccion border-t border-linea">
       <div className="contenedor">
         <SectionHeading kicker="Aprendé" title={<>La moringa, <em>bien explicada</em></>} action={<Link to="/aprende" className="enlace">Ir a Aprendé</Link>} />
         <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
           <Reveal>
             <Link to="/aprende" className="group grid gap-5">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-tile)] bg-arena">
-                <img src={asset('img/productos/moringa-400-3.webp')} alt="Comprimidos de hoja de moringa" loading="lazy" className="absolute inset-0 size-full object-contain p-8 mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.03]" />
+                <img src={asset('img/productos/moringa-400-3.webp')} srcSet={srcSet('img/productos/moringa-400-3.webp')} sizes={sizes.half} alt="Comprimidos de hoja de moringa" loading="lazy" className="absolute inset-0 size-full object-contain p-8 mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.03]" />
               </div>
               <div className="grid gap-2">
                 <p className="text-sm text-suave">{article.readingTime}</p>

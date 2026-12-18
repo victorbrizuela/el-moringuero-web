@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { asset } from '@/lib/asset'
+import { asset, sizes, srcSet } from '@/lib/asset'
 import { Reveal } from '@/components/ui/Reveal'
 
 export function Manifesto() {
@@ -7,7 +7,7 @@ export function Manifesto() {
     <section className="overflow-hidden bg-verde text-papel">
       <div className="grid md:grid-cols-2">
         <div className="relative min-h-[22rem] md:min-h-[38rem]">
-          <img src={asset('img/cultivo/ejemplares-7-anios.webp')} alt="Árboles de moringa de siete años en el campo" loading="lazy" className="absolute inset-0 size-full object-cover object-[center_20%]" />
+          <img src={asset('img/cultivo/ejemplares-7-anios.webp')} srcSet={srcSet('img/cultivo/ejemplares-7-anios.webp')} sizes={sizes.half} alt="Árboles de moringa de siete años en el campo" loading="lazy" className="absolute inset-0 size-full object-cover object-[center_20%]" />
         </div>
         <Reveal className="flex flex-col justify-center gap-8 px-[clamp(1.25rem,6vw,6rem)] py-16 md:py-24">
           <p className="rotulo !text-sol/80">Somos productores</p>

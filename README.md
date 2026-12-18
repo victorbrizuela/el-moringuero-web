@@ -16,6 +16,10 @@ Capturas del estado actual (el sitio todavía no está publicado).
 ![Ficha de producto](docs/capturas/ficha-escritorio.jpg)
 ![En el celular](docs/capturas/celular.jpg)
 
+Así se ve el link cuando se comparte por WhatsApp o redes (imagen `public/og.jpg`):
+
+![Al compartir](docs/capturas/al-compartir.jpg)
+
 ### La portada, de arriba hacia abajo
 
 1. Foto del campo a pantalla completa, con el título y una tarjeta del producto más elegido.
@@ -65,8 +69,10 @@ src/
     home/               Secciones de la portada
   pages/                Una por ruta: inicio, tienda, ficha, aprendé, nosotros, contacto
   router.tsx            Rutas
-public/img/             Fotos ya normalizadas
+public/img/             Fotos ya normalizadas, cada una con su versión chica (-600) para celulares
+public/og.jpg           Imagen que aparece al compartir el link
 scripts/normalizar-fotos.py   Deja todas las fotos de producto cuadradas, centradas y del mismo tamaño
+scripts/variantes.py    Genera las versiones chicas de las fotos
 fotos-originales/       Fotos de producto sin tocar
 ```
 
@@ -79,6 +85,7 @@ Para sumar una foto nueva:
 ```bash
 cp nueva-foto.webp fotos-originales/productos/
 python3 scripts/normalizar-fotos.py fotos-originales/productos public/img/productos
+python3 scripts/variantes.py public/img/productos
 ```
 
 y agregar la ruta en `images` del producto, en `src/data/products.ts`. La primera foto de la lista es la de la tarjeta.

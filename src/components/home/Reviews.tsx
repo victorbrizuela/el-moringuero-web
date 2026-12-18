@@ -4,7 +4,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 
 export function Reviews() {
   return (
-    <section className="py-20 md:py-28">
+    <section className="seccion lisa">
       <div className="contenedor">
         <SectionHeading kicker="Opiniones" title={<>Lo que dicen quienes <em>ya compraron</em></>} />
         <div className="-mx-[clamp(1.25rem,4vw,3rem)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(1.25rem,4vw,3rem)] pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">

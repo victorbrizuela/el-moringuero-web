@@ -48,6 +48,11 @@
   /* Contenedor de ancho máximo con márgenes laterales uniformes */
   .contenedor { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
 
+  /* Espaciado vertical de todas las secciones. Dos secciones "lisas" (sin fondo propio) seguidas
+     no suman el espacio dos veces, así el ritmo de la página queda parejo. */
+  .seccion { padding-block: clamp(4.5rem, 9vw, 7rem); }
+  .seccion.lisa + .seccion.lisa { padding-top: 0; }
+
   /* Rótulo chico en mayúsculas, arriba de los títulos */
   .rotulo { font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--color-oliva); }
 

@@ -31,8 +31,8 @@ export function ProductPage() {
 
   return (
     <>
-      <div className="contenedor pt-24 md:pt-28">
-        <nav aria-label="Ruta" className="flex flex-wrap items-center gap-2 py-4 text-sm text-suave">
+      <div className="contenedor pt-20 md:pt-28">
+        <nav aria-label="Ruta" className="hidden flex-wrap items-center gap-2 py-4 text-sm text-suave md:flex">
           <Link to="/tienda" className="hover:text-tinta">Tienda</Link>
           <span aria-hidden="true">/</span>
           {product.needs[0] && (
@@ -45,7 +45,7 @@ export function ProductPage() {
         </nav>
       </div>
 
-      <section className="contenedor grid gap-10 pb-20 md:grid-cols-[1.05fr_1fr] md:gap-16 md:pb-28">
+      <section className="contenedor grid gap-8 pb-20 md:grid-cols-[1.05fr_1fr] md:gap-16 md:pb-28">
         <div className="md:sticky md:top-28 md:self-start">
           <Gallery images={product.images} alt={product.name} />
           {badges.length > 0 && (
@@ -58,7 +58,7 @@ export function ProductPage() {
         </div>
 
         <div className="grid content-start gap-8">
-          <div className="grid gap-4">
+          <div className="grid gap-3 md:gap-4">
             <p className="rotulo">{formatName(product.format)}</p>
             <h1 className="titulo-lg">{product.name}</h1>
             <p className="text-lg text-suave">{product.summary}</p>

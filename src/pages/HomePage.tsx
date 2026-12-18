@@ -21,7 +21,7 @@ export function HomePage() {
     <>
       <Hero />
       <TrustBar />
-      <section className="py-20 md:py-28">
+      <section className="seccion lisa">
         <div className="contenedor">
           <SectionHeading kicker="Tienda" title={<>Los más <em>elegidos</em></>} action={<Link to="/tienda" className="enlace">Ver todos los productos</Link>}>
             Cada ficha dice cuánto tiene, cuánto rinde y cuánto sale por día.

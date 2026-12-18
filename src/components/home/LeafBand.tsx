@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom'
 import { leafNutrients } from '@/data/formats-guide'
-import { asset } from '@/lib/asset'
+import { asset, sizes, srcSet } from '@/lib/asset'
 import { Reveal } from '@/components/ui/Reveal'
 
 /** Franja sobre lo que aporta la hoja. Los nutrientes salen de la nota de Aprendé, sin cantidades. */
 export function LeafBand() {
   return (
-    <section className="relative isolate overflow-hidden bg-tinta py-20 text-papel md:py-28">
-      <img src={asset('img/cultivo/secado.webp')} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover opacity-30" />
+    <section className="relative isolate overflow-hidden seccion bg-tinta text-papel">
+      <img src={asset('img/cultivo/secado.webp')} srcSet={srcSet('img/cultivo/secado.webp')} sizes={sizes.full} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover opacity-30" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_40%,rgba(31,77,54,.55),rgba(43,33,24,.92)_70%)]" />
       <div className="contenedor grid gap-12 md:grid-cols-[1fr_1.2fr] md:items-end">
         <Reveal className="grid gap-5">

@@ -16,7 +16,7 @@ export function LearnPage() {
       <ArticleSection />
       <IngredientGuide />
       <RecipesSection />
-      <section id="preguntas" className="scroll-mt-24 py-20 md:py-28">
+      <section id="preguntas" className="seccion lisa scroll-mt-24">
         <div className="contenedor grid gap-10 md:grid-cols-[1fr_1.6fr]">
           <div className="self-start"><SectionHeading kicker="Preguntas" title={<>Lo que más nos <em>preguntan</em></>} /></div>
           <Accordion items={generalFaq} />
@@ -38,7 +38,7 @@ function ArticleSection() {
           <p className="max-w-[48ch] text-lg font-light text-papel/90">{article.lead}</p>
         </div>
       </header>
-      <div className="contenedor grid gap-x-16 gap-y-12 py-20 md:grid-cols-2 md:py-28">
+      <div className="seccion contenedor grid gap-x-16 gap-y-12 md:grid-cols-2">
         {article.blocks.map((b, i) => (
           <Reveal key={b.title} className="grid content-start gap-3 border-t border-linea pt-6">
             <p className="font-serif text-lg text-oliva">0{i + 1}</p>
@@ -56,21 +56,21 @@ function IngredientGuide() {
   const active = ingredients.find((i) => i.id === activeId) ?? ingredients[0]
   const inProducts = active.products.map(getProduct).filter(Boolean)
   return (
-    <section id="ingredientes" className="scroll-mt-24 bg-papel py-20 md:py-28">
+    <section id="ingredientes" className="seccion scroll-mt-24 bg-papel">
       <div className="contenedor">
         <SectionHeading kicker="Guía de ingredientes" title={<>Qué hay en <em>cada frasco</em></>}>
           Elegí un ingrediente para ver qué es y para qué se usa.
         </SectionHeading>
         <div className="grid gap-8 md:grid-cols-[16rem_1fr]">
-          <div role="tablist" aria-label="Ingredientes" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] md:flex-col md:overflow-visible">
+          <div role="group" aria-label="Ingredientes" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] md:flex-col md:overflow-visible">
             {ingredients.map((ing) => (
-              <button key={ing.id} role="tab" aria-selected={ing.id === activeId} onClick={() => setActiveId(ing.id)} className={`flex shrink-0 items-center gap-3 rounded-full px-4 py-2.5 text-left transition-colors md:rounded-xl ${ing.id === activeId ? 'bg-verde text-papel' : 'hover:bg-arena'}`}>
+              <button key={ing.id} aria-pressed={ing.id === activeId} onClick={() => setActiveId(ing.id)} className={`flex shrink-0 items-center gap-3 rounded-full px-4 py-2.5 text-left transition-colors md:rounded-xl ${ing.id === activeId ? 'bg-verde text-papel' : 'hover:bg-arena'}`}>
                 <span className="size-3 shrink-0 rounded-full" style={{ background: ing.color }} />
                 {ing.name}
               </button>
             ))}
           </div>
-          <div role="tabpanel" className="grid content-start gap-8 rounded-[var(--radius-tile)] bg-arena p-7 md:p-10">
+          <div aria-live="polite" className="grid content-start gap-8 rounded-[var(--radius-tile)] bg-arena p-7 md:p-10">
             <div>
               <h3 className="titulo-md">{active.name}</h3>
               <p className="font-serif text-lg text-suave italic">{active.scientificName}</p>
@@ -104,7 +104,7 @@ function IngredientGuide() {
 
 function RecipesSection() {
   return (
-    <section id="recetas" className="scroll-mt-24 py-20 md:py-28">
+    <section id="recetas" className="seccion lisa scroll-mt-24">
       <div className="contenedor">
         <SectionHeading kicker="Recetas" title={<>Ideas simples para <em>todos los días</em></>}>
           Si es tu primera vez con moringa, empezá con poca cantidad.

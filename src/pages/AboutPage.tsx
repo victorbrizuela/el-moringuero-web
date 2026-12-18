@@ -1,4 +1,4 @@
-import { asset } from '@/lib/asset'
+import { asset, sizes, srcSet } from '@/lib/asset'
 import { site } from '@/config/site'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Pending } from '@/components/ui/Pending'
@@ -24,14 +24,14 @@ export function AboutPage() {
         {photos.map((p, i) => (
           <Reveal as="figure" key={p.src} delay={i * 90} className={`grid gap-3 ${i === 1 ? 'sm:translate-y-12' : ''}`}>
             <div className="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-tile)]">
-              <img src={asset(p.src)} alt={p.alt} loading="lazy" className="absolute inset-0 size-full object-cover" />
+              <img src={asset(p.src)} srcSet={srcSet(p.src)} sizes={sizes.third} alt={p.alt} loading="lazy" className="absolute inset-0 size-full object-cover" />
             </div>
             <figcaption className="text-sm text-suave">{p.caption}</figcaption>
           </Reveal>
         ))}
       </section>
 
-      <section className="contenedor grid gap-10 py-16 md:grid-cols-2 md:py-24">
+      <section className="seccion contenedor grid gap-10 md:grid-cols-2">
         <h2 className="titulo-lg max-w-[14ch]">Un campo, una planta y <em>todo el proceso</em></h2>
         <div className="grid content-start gap-5 text-lg text-suave">
           <p>La moringa crece rápido, aguanta el calor y da hojas todo el año. Por eso se adaptó tan bien a la tierra colorada misionera.</p>

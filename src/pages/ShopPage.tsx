@@ -5,6 +5,7 @@ import { catalog, sortForShop } from '@/lib/catalog'
 import { ProductGrid } from '@/components/product/ProductCard'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { usePageTitle } from '@/lib/usePageTitle'
+import { HowToBuy } from '@/components/product/HowToBuy'
 import type { FormatId, NeedId } from '@/types/catalog'
 
 /** Tienda con filtros por objetivo y por formato. Los filtros viven en la dirección (?para=...&formato=...) para poder compartirlos. */
@@ -58,6 +59,9 @@ export function ShopPage() {
             <button className="btn btn-contorno" onClick={() => setParams({}, { replace: true })}>Ver todos</button>
           </div>
         )}
+        <div className="mt-20 md:mt-28">
+          <HowToBuy />
+        </div>
       </section>
     </>
   )

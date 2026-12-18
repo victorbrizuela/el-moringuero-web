@@ -5,7 +5,7 @@ import { Icon } from '@/components/ui/Icon'
 /** Cierre de la portada: ayuda para elegir, sin apuro. */
 export function HelpBand() {
   return (
-    <section className="py-20 md:py-28">
+    <section className="seccion lisa">
       <div className="contenedor">
         <div className="grid gap-8 rounded-[2rem] bg-arena px-6 py-14 text-center md:px-16 md:py-20">
           <p className="rotulo">Te ayudamos a elegir</p>

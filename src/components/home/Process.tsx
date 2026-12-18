@@ -1,4 +1,4 @@
-import { asset } from '@/lib/asset'
+import { asset, sizes, srcSet } from '@/lib/asset'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 
@@ -11,7 +11,7 @@ export const processSteps = [
 
 export function Process({ heading = true }: { heading?: boolean }) {
   return (
-    <section className="bg-papel py-20 md:py-28">
+    <section className="seccion bg-papel">
       <div className="contenedor">
         {heading && (
           <SectionHeading kicker="Cómo la hacemos" title={<>Del campo <em>al frasco</em></>}>
@@ -22,7 +22,7 @@ export function Process({ heading = true }: { heading?: boolean }) {
           {processSteps.map((step, i) => (
             <Reveal as="li" key={step.title} delay={i * 90} className="grid content-start gap-5">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-tile)] bg-arena">
-                <img src={asset(step.image)} alt={step.alt} loading="lazy" className={`absolute inset-0 size-full ${step.cover ? 'object-cover' : 'object-contain p-5 mix-blend-multiply md:p-8'}`} />
+                <img src={asset(step.image)} srcSet={srcSet(step.image)} sizes={sizes.quarter} alt={step.alt} loading="lazy" className={`absolute inset-0 size-full ${step.cover ? 'object-cover' : 'object-contain p-5 mix-blend-multiply md:p-8'}`} />
                 <span className="absolute top-4 left-4 grid size-9 place-items-center rounded-full bg-papel/90 font-serif text-lg md:size-10">{i + 1}</span>
               </div>
               <div className="grid gap-1.5 md:gap-2">
