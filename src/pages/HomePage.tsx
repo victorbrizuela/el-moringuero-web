@@ -6,6 +6,9 @@ import { Process } from '@/components/home/Process'
 import { Manifesto } from '@/components/home/Manifesto'
 import { Reviews } from '@/components/home/Reviews'
 import { Marquee } from '@/components/home/Marquee'
+import { FormatGuide } from '@/components/home/FormatGuide'
+import { LeafBand } from '@/components/home/LeafBand'
+import { HelpBand } from '@/components/home/HelpBand'
 import { LearnTeaser } from '@/components/home/LearnTeaser'
 import { ProductGrid } from '@/components/product/ProductCard'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -20,16 +23,21 @@ export function HomePage() {
       <TrustBar />
       <section className="py-20 md:py-28">
         <div className="contenedor">
-          <SectionHeading kicker="Tienda" title={<>Los más <em>elegidos</em></>} action={<Link to="/tienda" className="enlace">Ver todos los productos</Link>} />
+          <SectionHeading kicker="Tienda" title={<>Los más <em>elegidos</em></>} action={<Link to="/tienda" className="enlace">Ver todos los productos</Link>}>
+            Cada ficha dice cuánto tiene, cuánto rinde y cuánto sale por día.
+          </SectionHeading>
           <ProductGrid products={featuredProducts(4)} />
         </div>
       </section>
       <Manifesto />
       <NeedsGrid />
+      <FormatGuide />
       <Marquee />
       <Process />
+      <LeafBand />
       <Reviews />
       <LearnTeaser />
+      <HelpBand />
     </>
   )
 }

@@ -10,9 +10,28 @@ Capturas del estado actual (el sitio todavía no está publicado).
 ![Portada](docs/capturas/inicio-escritorio-1.jpg)
 ![Los más elegidos](docs/capturas/inicio-escritorio-2.jpg)
 ![Somos productores](docs/capturas/inicio-escritorio-3.jpg)
+![Formatos](docs/capturas/formatos-escritorio.jpg)
+![La hoja](docs/capturas/hoja-escritorio.jpg)
 ![Tienda](docs/capturas/tienda-escritorio.jpg)
 ![Ficha de producto](docs/capturas/ficha-escritorio.jpg)
 ![En el celular](docs/capturas/celular.jpg)
+
+### La portada, de arriba hacia abajo
+
+1. Foto del campo a pantalla completa, con el título y una tarjeta del producto más elegido.
+2. Cuatro razones (cultivo propio, secado a la sombra, RNE y RNPA, envíos).
+3. Los más elegidos.
+4. Somos productores.
+5. Según lo que buscás (por objetivo).
+6. Formatos: comprimidos, cápsulas, polvo y hoja, con sabor e ideal para.
+7. Franja en movimiento.
+8. Del campo al frasco, en cuatro pasos.
+9. Qué aporta la hoja (sin cantidades hasta tener el análisis).
+10. Opiniones reales de Mercado Libre.
+11. Aprendé y recetas.
+12. Cierre con ayuda para elegir por WhatsApp.
+
+Referencias que se miraron para el armado: las fichas de Ritual (sellos debajo de la foto, composición en tabla), Seed (comparar opciones en una grilla) y Kuli Kuli, la marca de moringa más conocida en Estados Unidos (sabor, formas de uso y recetas).
 
 ## Cómo correrlo
 

@@ -15,7 +15,7 @@ export function Manifesto() {
             La moringa de cada pote creció en nuestro campo, sobre <em className="text-sol">tierra colorada</em>.
           </blockquote>
           <p className="max-w-[44ch] font-light text-papel/80">
-            En cada ficha vas a ver cuánto tiene, cuánto rinde y cuánto sale por día. Sin vueltas.
+            Plantamos, cosechamos, secamos y molemos nosotros. Por eso sabemos qué hay en cada frasco.
           </p>
           <Link to="/nosotros" className="enlace w-fit text-papel hover:!text-sol">Conocé el cultivo</Link>
         </Reveal>

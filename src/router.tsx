@@ -1,24 +1,22 @@
 import { createBrowserRouter, createHashRouter, type RouteObject } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
 import { HomePage } from '@/pages/HomePage'
-import { ShopPage } from '@/pages/ShopPage'
-import { ProductPage } from '@/pages/ProductPage'
-import { LearnPage } from '@/pages/LearnPage'
-import { AboutPage } from '@/pages/AboutPage'
-import { ContactPage } from '@/pages/ContactPage'
-import { NotFoundPage } from '@/pages/NotFoundPage'
 
+/**
+ * La portada viene en el paquete principal para que cargue rápido.
+ * El resto de las páginas se baja recién cuando se visitan.
+ */
 const routes: RouteObject[] = [
   {
     element: <Layout />,
     children: [
       { path: '/', element: <HomePage /> },
-      { path: '/tienda', element: <ShopPage /> },
-      { path: '/producto/:slug', element: <ProductPage /> },
-      { path: '/aprende', element: <LearnPage /> },
-      { path: '/nosotros', element: <AboutPage /> },
-      { path: '/contacto', element: <ContactPage /> },
-      { path: '*', element: <NotFoundPage /> },
+      { path: '/tienda', lazy: async () => ({ Component: (await import('@/pages/ShopPage')).ShopPage }) },
+      { path: '/producto/:slug', lazy: async () => ({ Component: (await import('@/pages/ProductPage')).ProductPage }) },
+      { path: '/aprende', lazy: async () => ({ Component: (await import('@/pages/LearnPage')).LearnPage }) },
+      { path: '/nosotros', lazy: async () => ({ Component: (await import('@/pages/AboutPage')).AboutPage }) },
+      { path: '/contacto', lazy: async () => ({ Component: (await import('@/pages/ContactPage')).ContactPage }) },
+      { path: '*', lazy: async () => ({ Component: (await import('@/pages/NotFoundPage')).NotFoundPage }) },
     ],
   },
 ]

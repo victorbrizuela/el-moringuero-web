@@ -12,7 +12,7 @@
   --color-tinta: #2b2118;      /* texto principal */
   --color-suave: #6f6558;      /* texto secundario */
   --color-linea: #e2dac9;      /* bordes y divisores */
-  --color-oliva: #66754d;      /* rótulos */
+  --color-oliva: #57653f;      /* rótulos */
   --color-verde: #1f4d36;      /* color de marca, botones */
   --color-verde-oscuro: #163a28;
   --color-hoja: #8db33a;       /* verde claro del logo */
@@ -99,3 +99,8 @@
 
 @keyframes acercar { from { transform: scale(1.08); } to { transform: scale(1); } }
 @keyframes desfile { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes subir { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes latido { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.35); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

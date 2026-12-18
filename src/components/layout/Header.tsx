@@ -48,7 +48,7 @@ export function Header() {
           <button onClick={open} className="relative flex h-11 items-center gap-2 rounded-full px-3 text-[0.92rem] transition-colors hover:bg-current/10" aria-label={`Tu pedido, ${count} productos`}>
             <Icon name="bag" />
             <span className="hidden sm:inline">Pedido</span>
-            {count > 0 && <span className="grid size-5 place-items-center rounded-full bg-terracota text-[0.68rem] font-semibold text-papel">{count}</span>}
+            {count > 0 && <span key={count} className="grid size-5 animate-[latido_.45s_ease-out] place-items-center rounded-full bg-terracota text-[0.68rem] font-semibold text-papel">{count}</span>}
           </button>
           <button onClick={() => setMenuOpen((v) => !v)} className="grid size-11 place-items-center rounded-full lg:hidden" aria-expanded={menuOpen} aria-controls="menu-movil" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}>
             <Icon name={menuOpen ? 'close' : 'menu'} className="size-6" />

@@ -10,6 +10,7 @@ import { Icon } from '@/components/ui/Icon'
 import { Pending, ValueOrPending } from '@/components/ui/Pending'
 import { site } from '@/config/site'
 import { listaHumana } from '@/lib/format'
+import { productBadges } from '@/lib/badges'
 import { usePageTitle } from '@/lib/usePageTitle'
 import { NotFoundPage } from './NotFoundPage'
 import { StickyBuyBar } from '@/components/product/StickyBuyBar'
@@ -21,6 +22,7 @@ export function ProductPage() {
   if (!product) return <NotFoundPage />
 
   const related = relatedProducts(product)
+  const badges = productBadges(product)
   const facts = [
     { value: product.daysSupply ? `${product.daysSupply} días` : null, label: 'rinde' },
     { value: product.dailyDose ? `${product.dailyDose} por día` : null, label: 'dosis' },
@@ -46,6 +48,13 @@ export function ProductPage() {
       <section className="contenedor grid gap-10 pb-20 md:grid-cols-[1.05fr_1fr] md:gap-16 md:pb-28">
         <div className="md:sticky md:top-28 md:self-start">
           <Gallery images={product.images} alt={product.name} />
+          {badges.length > 0 && (
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Características">
+              {badges.map((b) => (
+                <li key={b} className="flex items-center gap-1.5 rounded-full border border-linea bg-papel px-3 py-1.5 text-xs font-medium text-suave"><Icon name="leaf" className="size-3.5 text-oliva" />{b}</li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className="grid content-start gap-8">
