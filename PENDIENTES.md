@@ -8,7 +8,7 @@ Lista de lo que falta confirmar. En el sitio, cada uno aparece con una marca ama
 - Link a la tienda de Mercado Libre.
 - Zona de entrega y punto de retiro en Posadas.
 - Instagram y mail, si van a figurar.
-- Dominio (por ejemplo elmoringuero.com.ar).
+- Dominio (por ejemplo elmoringuero.com.ar). Con el dominio definido, poner la dirección completa en la imagen para compartir en redes (`og:image` de `index.html`).
 
 ## Textos
 

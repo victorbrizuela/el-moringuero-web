@@ -32,7 +32,7 @@ export function AboutPage() {
       </section>
 
       <section className="contenedor grid gap-10 py-16 md:grid-cols-2 md:py-24">
-        <h2 className="titulo-lg max-w-[14ch]">Una familia, un campo y <em>una planta</em></h2>
+        <h2 className="titulo-lg max-w-[14ch]">Un campo, una planta y <em>todo el proceso</em></h2>
         <div className="grid content-start gap-5 text-lg text-suave">
           <p>La moringa crece rápido, aguanta el calor y da hojas todo el año. Por eso se adaptó tan bien a la tierra colorada misionera.</p>
           <p>Nuestra historia, quiénes somos y cómo empezamos <Pending label="texto a completar" /></p>

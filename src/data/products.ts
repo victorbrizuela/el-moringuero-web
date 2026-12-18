@@ -16,6 +16,7 @@ export const products: Product[] = [
     availability: "available",
     featured: true,
     images: [
+      "img/productos/moringa-400-0.webp",
       "img/productos/moringa-400-1.webp",
       "img/productos/moringa-400-2.webp",
       "img/productos/moringa-400-3.webp"
