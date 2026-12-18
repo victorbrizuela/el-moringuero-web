@@ -66,6 +66,7 @@ Lista de lo que falta confirmar. En el sitio, cada uno aparece con una marca ama
 
 ## Fotos
 
+- Foto de portada en más resolución (al menos 2400 px de ancho). La actual tiene 1200 px y en pantallas grandes se ve apenas blanda.
 - Molienda y envasado en el taller (hoy el paso 4 de "Del campo al frasco" usa una foto de producto).
 - Recetas sin foto: infusión de hoja y chipa verde.
 - Tintura madre (todavía no hay foto).
