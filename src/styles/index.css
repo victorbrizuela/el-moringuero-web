@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/*
+ * Sistema de diseño "Tierra colorada suave".
+ * Todos los colores, tipografías y radios del sitio salen de acá.
+ * Si hay que cambiar un color, se cambia en este bloque y nada más.
+ */
+@theme {
+  --color-fondo: #f7f3ea;      /* fondo general, crema */
+  --color-arena: #efe8da;      /* tarjetas y marcos de foto */
+  --color-papel: #fcfaf5;      /* superficies claras */
+  --color-tinta: #2b2118;      /* texto principal */
+  --color-suave: #6f6558;      /* texto secundario */
+  --color-linea: #e2dac9;      /* bordes y divisores */
+  --color-oliva: #66754d;      /* rótulos */
+  --color-verde: #1f4d36;      /* color de marca, botones */
+  --color-verde-oscuro: #163a28;
+  --color-hoja: #8db33a;       /* verde claro del logo */
+  --color-terracota: #b0562f;  /* tierra colorada, acentos y hover */
+  --color-sol: #f2e68c;        /* amarillo del logo */
+  --color-pendiente: #fff3b8;
+
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-tile: 1.25rem;
+  --ease-suave: cubic-bezier(.2, .7, .2, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-fondo);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-sol); color: var(--color-tinta); }
+  :focus-visible { outline: 2px solid var(--color-terracota); outline-offset: 3px; border-radius: 4px; }
+}
+
+@layer components {
+  /* Contenedor de ancho máximo con márgenes laterales uniformes */
+  .contenedor { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+
+  /* Rótulo chico en mayúsculas, arriba de los títulos */
+  .rotulo { font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--color-oliva); }
+
+  /* Títulos en serif */
+  .titulo-xl { font-family: var(--font-serif); font-weight: 500; font-size: clamp(2.6rem, 6.4vw, 5.4rem); line-height: .98; letter-spacing: -.01em; }
+  .titulo-lg { font-family: var(--font-serif); font-weight: 500; font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.02; letter-spacing: -.005em; }
+  .titulo-md { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.08; }
+
+  /* Botones */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: 0 1.6rem; border-radius: 999px; font-weight: 500; font-size: .95rem; letter-spacing: .01em; transition: background-color .25s, color .25s, border-color .25s, transform .25s var(--ease-suave); white-space: nowrap; cursor: pointer; }
+  .btn:active { transform: scale(.98); }
+  .btn-primario { background: var(--color-verde); color: var(--color-papel); }
+  .btn-primario:hover { background: var(--color-verde-oscuro); }
+  .btn-claro { background: var(--color-papel); color: var(--color-tinta); }
+  .btn-claro:hover { background: #fff; }
+  .btn-contorno { border: 1px solid color-mix(in srgb, var(--color-verde) 35%, transparent); color: var(--color-verde); }
+  .btn-contorno:hover { border-color: var(--color-verde); background: var(--color-verde); color: var(--color-papel); }
+  .btn-chico { min-height: 2.5rem; padding: 0 1.1rem; font-size: .875rem; }
+  .btn[disabled] { opacity: .45; pointer-events: none; }
+
+  /* Enlace con subrayado fino */
+  .enlace { display: inline-flex; align-items: center; gap: .4rem; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: color .25s; }
+  .enlace:hover { color: var(--color-terracota); }
+
+  /* Marco de foto de producto: siempre cuadrado, mismo fondo, foto centrada.
+     El blanco de la foto se funde con el color arena. */
+  .marco-producto { position: relative; aspect-ratio: 1 / 1; background: var(--color-arena); border-radius: var(--radius-tile); overflow: hidden; isolation: isolate; }
+  .marco-producto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .7s var(--ease-suave); }
+
+  /* Chips de filtro */
+  .chip { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--color-linea); font-size: .875rem; color: var(--color-tinta); background: var(--color-papel); transition: all .2s; white-space: nowrap; }
+  .chip:hover { border-color: var(--color-verde); }
+  .chip[aria-pressed="true"] { background: var(--color-verde); border-color: var(--color-verde); color: var(--color-papel); }
+
+  /* Marca de dato pendiente */
+  .pendiente { display: inline-flex; align-items: center; gap: .3rem; background: var(--color-pendiente); border: 1px dashed #c9a400; color: #5c4a00; border-radius: 6px; padding: 0 .4rem; font: 600 .7rem/1.6 var(--font-sans); letter-spacing: 0; text-transform: none; vertical-align: middle; white-space: nowrap; }
+}
+
+/* Aparición suave al hacer scroll (ver components/ui/Reveal.tsx) */
+.revelar { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease-suave), transform .8s var(--ease-suave); }
+.revelar.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .revelar { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+@keyframes acercar { from { transform: scale(1.08); } to { transform: scale(1); } }

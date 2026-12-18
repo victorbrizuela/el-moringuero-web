@@ -1,0 +1,910 @@
+// Generado a partir del catálogo anterior. Desde ahora se edita a mano acá.
+// Un texto vacío ("") o un número en null se muestra en el sitio como "a confirmar".
+import type { Product } from '@/types/catalog'
+
+export const products: Product[] = [
+  {
+    slug: "moringa-400",
+    name: "Moringa 400 mg",
+    summary: "Hoja de moringa molida y comprimida, sin nada más.",
+    presentation: "180 comprimidos (2 potes de 90)",
+    format: "comprimidos",
+    needs: [
+      "energia"
+    ],
+    price: 24990,
+    availability: "available",
+    featured: true,
+    images: [
+      "img/productos/moringa-400-1.webp",
+      "img/productos/moringa-400-2.webp",
+      "img/productos/moringa-400-3.webp"
+    ],
+    unit: "comprimido",
+    dailyDose: 2,
+    daysSupply: 90,
+    supplyText: "180 comprimidos, 2 por día, 90 días",
+    composition: [
+      {
+        ingredient: "Hoja de Moringa oleifera",
+        perUnit: "400 mg",
+        perServing: "800 mg",
+        perDay: "800 mg"
+      }
+    ],
+    servingText: "Porción de 2 comprimidos",
+    compositionNotes: "Sin excipientes ni aditivos. Sin TACC. Sin lactosa. Apto vegano.",
+    howToTake: "2 comprimidos por día, con agua y con las comidas. Se puede tomar de forma continua.",
+    forWhom: [
+      "Querés sumar hoja de moringa a tu día sin sentirle el gusto.",
+      "Preferís un comprimido antes que medir polvo.",
+      "Buscás un aporte vegetal de vitaminas y minerales."
+    ],
+    faq: [
+      {
+        q: "¿Cuánto dura?",
+        a: "90 días tomando 2 comprimidos por día."
+      },
+      {
+        q: "¿Tiene sabor?",
+        a: "No. Los comprimidos se tragan con agua y no dejan gusto."
+      },
+      {
+        q: "¿Es apto para celíacos y veganos?",
+        a: "Sí. Sin TACC, sin lactosa y apto vegano."
+      },
+      {
+        q: "¿Se puede tomar con otros suplementos?",
+        a: "Sí. Ante cualquier duda, consultá a tu médico."
+      }
+    ],
+    rnpa: "14266847",
+    related: [
+      "pack-4-meses",
+      "combo-3-meses",
+      "moringa-vitc-comprimidos"
+    ],
+    pending: []
+  },
+  {
+    slug: "golden-mix-capsulas",
+    name: "Golden Mix",
+    summary: "Cúrcuma, jengibre, pimienta negra, moringa y vitamina C en una cápsula.",
+    presentation: "180 cápsulas de 220 mg (2 potes de 90)",
+    format: "capsulas",
+    needs: [
+      "digestion"
+    ],
+    price: 25899,
+    availability: "available",
+    featured: true,
+    images: [
+      "img/productos/golden-mix-capsulas-2.webp",
+      "img/productos/golden-mix-capsulas-1.webp"
+    ],
+    unit: "cápsula",
+    dailyDose: 3,
+    daysSupply: 60,
+    supplyText: "180 cápsulas, 3 por día, 60 días",
+    composition: [
+      {
+        ingredient: "Cúrcuma (Curcuma longa)",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      },
+      {
+        ingredient: "Jengibre",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      },
+      {
+        ingredient: "Hoja de Moringa oleifera",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      },
+      {
+        ingredient: "Pimienta negra",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      },
+      {
+        ingredient: "Vitamina C",
+        perUnit: "16 mg",
+        perServing: "48 mg",
+        perDay: "48 mg"
+      }
+    ],
+    servingText: "Porción de 3 cápsulas (660 mg)",
+    compositionNotes: "Sin TACC.",
+    howToTake: "3 cápsulas por día, 30 minutos antes o después de las comidas, con agua, infusión o jugo.",
+    forWhom: [
+      "Querés cúrcuma con pimienta negra en una sola toma.",
+      "Buscás acompañar la digestión y el bienestar de todos los días.",
+      "Preferís cápsulas, que no tienen sabor."
+    ],
+    faq: [
+      {
+        q: "¿Por qué tiene pimienta negra?",
+        a: "La piperina de la pimienta negra mejora la absorción de la curcumina, el compuesto más estudiado de la cúrcuma."
+      },
+      {
+        q: "¿Cuánto dura?",
+        a: "60 días tomando 3 cápsulas por día."
+      },
+      {
+        q: "¿Sirve para la inflamación?",
+        a: "Es un suplemento dietario, no un medicamento. Acompaña una alimentación saludable. Ante una dolencia, consultá a tu médico."
+      },
+      {
+        q: "¿Es apto para celíacos?",
+        a: "Sí, es sin TACC."
+      }
+    ],
+    rnpa: "14266849",
+    related: [
+      "curcuma-plus",
+      "combo-3-meses",
+      "golden-mix-comprimidos"
+    ],
+    pending: [
+      "Miligramos de cúrcuma, jengibre, moringa y pimienta por cápsula (la vitamina C por cápsula sale de 48 mg ÷ 3).",
+      "Confirmar la dosis diaria. La imagen V5 dice 3 cápsulas por día y el Combo 3 meses usa 1 por día."
+    ]
+  },
+  {
+    slug: "moringa-vitc-comprimidos",
+    name: "Moringa + Vitamina C",
+    summary: "Hoja de moringa con vitamina C, en comprimidos.",
+    presentation: "180 comprimidos de 400 mg (2 potes de 90)",
+    format: "comprimidos",
+    needs: [
+      "energia"
+    ],
+    price: 24645,
+    availability: "available",
+    featured: true,
+    images: [
+      "img/productos/moringa-vitc-comprimidos-1.webp",
+      "img/productos/moringa-vitc-comprimidos-2.webp"
+    ],
+    unit: "comprimido",
+    dailyDose: 2,
+    daysSupply: 90,
+    supplyText: "180 comprimidos, 2 por día, 90 días",
+    composition: [
+      {
+        ingredient: "Hoja de Moringa oleifera",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      },
+      {
+        ingredient: "Vitamina C",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      }
+    ],
+    servingText: "Porción de 2 comprimidos (800 mg)",
+    compositionNotes: "Apto vegano.",
+    howToTake: "2 comprimidos por día, con agua.",
+    forWhom: [
+      "Querés moringa y vitamina C en la misma toma.",
+      "Buscás un aporte diario para las defensas.",
+      "Preferís comprimidos, fáciles de llevar."
+    ],
+    faq: [
+      {
+        q: "¿Cuánto dura?",
+        a: "90 días tomando 2 comprimidos por día."
+      },
+      {
+        q: "¿En qué se diferencia de las cápsulas?",
+        a: "Es la misma combinación. Los comprimidos rinden 3 meses y las cápsulas vienen en un pote de 90 que rinde 30 días."
+      }
+    ],
+    rnpa: "",
+    related: [
+      "moringa-vitc-capsulas",
+      "moringa-400",
+      "hibiscus-complex"
+    ],
+    pending: [
+      "Miligramos de moringa y de vitamina C por comprimido.",
+      "RNPA de este producto (en la ficha de Mercado Libre está vacío)."
+    ]
+  },
+  {
+    slug: "moringa-vitc-capsulas",
+    name: "Moringa + Vitamina C en cápsulas",
+    summary: "Hoja de moringa con vitamina C, en cápsulas sin sabor.",
+    presentation: "90 cápsulas de 220 mg",
+    format: "capsulas",
+    needs: [
+      "energia"
+    ],
+    price: 14535,
+    availability: "available",
+    featured: false,
+    images: [
+      "img/productos/moringa-vitc-capsulas-1.webp",
+      "img/productos/moringa-vitc-capsulas-2.webp"
+    ],
+    unit: "cápsula",
+    dailyDose: 3,
+    daysSupply: 30,
+    supplyText: "90 cápsulas, 3 por día, 30 días",
+    composition: [
+      {
+        ingredient: "Hoja de Moringa oleifera",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      },
+      {
+        ingredient: "Vitamina C",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      }
+    ],
+    servingText: "Porción de 3 cápsulas (660 mg)",
+    compositionNotes: "Sin sabor.",
+    howToTake: "3 cápsulas por día, con agua.",
+    forWhom: [
+      "Querés probar la moringa con vitamina C durante un mes.",
+      "Preferís cápsulas antes que comprimidos."
+    ],
+    faq: [
+      {
+        q: "¿Cuánto dura?",
+        a: "30 días tomando 3 cápsulas por día."
+      },
+      {
+        q: "¿Tiene sabor?",
+        a: "No, las cápsulas no tienen sabor."
+      }
+    ],
+    rnpa: "",
+    related: [
+      "moringa-vitc-comprimidos",
+      "moringa-400",
+      "golden-mix-capsulas"
+    ],
+    pending: [
+      "Miligramos de moringa y de vitamina C por cápsula.",
+      "RNPA de este producto."
+    ]
+  },
+  {
+    slug: "curcuma-plus",
+    name: "Cúrcuma Plus",
+    summary: "Cúrcuma, pimienta negra, moringa y vitamina C para todos los días.",
+    presentation: "90 cápsulas de 220 mg",
+    format: "capsulas",
+    needs: [
+      "digestion"
+    ],
+    price: 16055,
+    availability: "available",
+    featured: true,
+    images: [
+      "img/productos/curcuma-plus-1.webp",
+      "img/productos/curcuma-plus-2.webp"
+    ],
+    unit: "cápsula",
+    dailyDose: 2,
+    daysSupply: 45,
+    supplyText: "90 cápsulas, 2 por día, 45 días",
+    composition: [
+      {
+        ingredient: "Cúrcuma (Curcuma longa)",
+        perUnit: "68 mg",
+        perServing: "136 mg",
+        perDay: "136 mg"
+      },
+      {
+        ingredient: "Pimienta negra",
+        perUnit: "68 mg",
+        perServing: "136 mg",
+        perDay: "136 mg"
+      },
+      {
+        ingredient: "Hoja de Moringa oleifera",
+        perUnit: "68 mg",
+        perServing: "136 mg",
+        perDay: "136 mg"
+      },
+      {
+        ingredient: "Vitamina C",
+        perUnit: "16 mg",
+        perServing: "32 mg",
+        perDay: "32 mg"
+      }
+    ],
+    servingText: "Porción de 2 cápsulas (440 mg)",
+    compositionNotes: "",
+    howToTake: "2 cápsulas por día, con un vaso de agua, preferentemente con las comidas.",
+    forWhom: [
+      "Buscás una fórmula combinada de uso diario.",
+      "Querés cúrcuma con pimienta negra y además moringa.",
+      "Te importa cuánto sale por día."
+    ],
+    faq: [
+      {
+        q: "¿Cuánta cúrcuma aporta por día?",
+        a: "136 mg tomando 2 cápsulas."
+      },
+      {
+        q: "¿Por qué tiene pimienta negra?",
+        a: "La piperina de la pimienta negra mejora la absorción de la curcumina."
+      },
+      {
+        q: "¿En qué se diferencia del Golden Mix?",
+        a: "Cúrcuma Plus tiene cuatro ingredientes. Golden Mix suma jengibre."
+      }
+    ],
+    rnpa: "14266850",
+    related: [
+      "golden-mix-capsulas",
+      "moringa-400",
+      "citrato-magnesio"
+    ],
+    pending: [
+      "Los mg por cápsula están calculados como la mitad de los valores por porción de la auditoría."
+    ]
+  },
+  {
+    slug: "citrato-magnesio",
+    name: "Citrato de Magnesio",
+    summary: "Magnesio en forma de citrato, una cápsula por día.",
+    presentation: "90 cápsulas de 350 mg",
+    format: "capsulas",
+    needs: [
+      "descanso"
+    ],
+    price: 13585,
+    availability: "available",
+    featured: true,
+    images: [
+      "img/productos/citrato-magnesio-1.webp"
+    ],
+    unit: "cápsula",
+    dailyDose: 1,
+    daysSupply: 90,
+    supplyText: "90 cápsulas, 1 por día, 90 días",
+    composition: [
+      {
+        ingredient: "Citrato de magnesio",
+        perUnit: "350 mg",
+        perServing: "350 mg",
+        perDay: "350 mg"
+      }
+    ],
+    servingText: "Porción de 1 cápsula",
+    compositionNotes: "",
+    howToTake: "1 cápsula por día con un vaso de agua. Mucha gente la toma a la noche.",
+    forWhom: [
+      "Entrenás o tenés mucha actividad física.",
+      "Querés sumar magnesio a tu rutina de la noche.",
+      "Buscás un suplemento que dure tres meses."
+    ],
+    faq: [
+      {
+        q: "¿Por qué citrato?",
+        a: "Es una sal orgánica de magnesio, una de las formas que mejor se absorbe."
+      },
+      {
+        q: "¿Cuánto dura?",
+        a: "90 días tomando 1 cápsula por día."
+      },
+      {
+        q: "¿Para qué sirve el magnesio?",
+        a: "El magnesio contribuye al funcionamiento normal de los músculos y del sistema nervioso."
+      }
+    ],
+    rnpa: "14267095",
+    related: [
+      "moringa-magnesio",
+      "moringa-400",
+      "curcuma-plus"
+    ],
+    pending: []
+  },
+  {
+    slug: "moringa-magnesio",
+    name: "Magnesio natural con moringa",
+    summary: "Hoja de moringa y magnesio en un comprimido.",
+    presentation: "90 comprimidos de 400 mg",
+    format: "comprimidos",
+    needs: [
+      "descanso",
+      "energia"
+    ],
+    price: 13585,
+    availability: "available",
+    featured: false,
+    images: [
+      "img/productos/moringa-magnesio-1.webp"
+    ],
+    unit: "comprimido",
+    dailyDose: null,
+    daysSupply: null,
+    supplyText: "",
+    composition: [
+      {
+        ingredient: "Hoja de Moringa oleifera",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      },
+      {
+        ingredient: "Magnesio",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      }
+    ],
+    servingText: "",
+    compositionNotes: "",
+    howToTake: "",
+    forWhom: [
+      "Querés moringa y magnesio en la misma toma.",
+      "Preferís comprimidos."
+    ],
+    faq: [
+      {
+        q: "¿Para qué sirve el magnesio?",
+        a: "El magnesio contribuye al funcionamiento normal de los músculos y del sistema nervioso, y ayuda a disminuir el cansancio."
+      }
+    ],
+    rnpa: "",
+    related: [
+      "citrato-magnesio",
+      "moringa-400",
+      "moringa-vitc-comprimidos"
+    ],
+    pending: [
+      "Dosis diaria y días que rinde.",
+      "Miligramos de moringa y de magnesio por comprimido.",
+      "RNPA de este producto."
+    ]
+  },
+  {
+    slug: "hibiscus-complex",
+    name: "Hibiscus Complex",
+    summary: "Flor de ibiscus, té verde y zinc en un comprimido.",
+    presentation: "90 comprimidos de 450 mg",
+    format: "comprimidos",
+    needs: [
+      "energia"
+    ],
+    price: 14448,
+    availability: "available",
+    featured: false,
+    images: [
+      "img/productos/hibiscus-1.webp",
+      "img/productos/hibiscus-2.webp"
+    ],
+    unit: "comprimido",
+    dailyDose: null,
+    daysSupply: null,
+    supplyText: "",
+    composition: [
+      {
+        ingredient: "Flor de ibiscus",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      },
+      {
+        ingredient: "Té verde",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      },
+      {
+        ingredient: "Zinc",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      }
+    ],
+    servingText: "",
+    compositionNotes: "",
+    howToTake: "",
+    forWhom: [
+      "Buscás una fórmula con antioxidantes de origen vegetal.",
+      "Querés sumar zinc a tu día."
+    ],
+    faq: [
+      {
+        q: "¿Qué aporta cada ingrediente?",
+        a: "El hibiscus y el té verde aportan polifenoles. El zinc contribuye al funcionamiento normal del sistema inmune."
+      }
+    ],
+    rnpa: "",
+    related: [
+      "moringa-vitc-comprimidos",
+      "moringa-400",
+      "golden-mix-capsulas"
+    ],
+    pending: [
+      "Dosis diaria y días que rinde.",
+      "Miligramos de cada ingrediente por comprimido.",
+      "RNPA de este producto."
+    ]
+  },
+  {
+    slug: "polvo-1kg",
+    name: "Polvo de moringa 1 kg",
+    summary: "Hoja de moringa molida para batidos, comidas y mate.",
+    presentation: "Paquete de 1 kg",
+    format: "polvo",
+    needs: [
+      "cocinar"
+    ],
+    price: 40499,
+    availability: "available",
+    featured: true,
+    images: [
+      "img/productos/polvo-1kg-1.webp"
+    ],
+    unit: "porción de 3 g",
+    dailyDose: 1,
+    daysSupply: 333,
+    supplyText: "1 kg, 3 g por día, 333 porciones",
+    composition: [
+      {
+        ingredient: "Hoja de Moringa oleifera en polvo",
+        perUnit: "3 g",
+        perServing: "3 g",
+        perDay: "3 g"
+      }
+    ],
+    servingText: "Porción de 3 g (una cucharadita)",
+    compositionNotes: "Un solo ingrediente.",
+    howToTake: "Sumá 3 g por día a batidos, ensaladas, comidas, mate o infusiones. Empezá con poca cantidad y aumentá de a poco.",
+    forWhom: [
+      "Cocinás y querés sumar moringa a tus comidas.",
+      "Tomás mate o batidos todos los días.",
+      "Buscás el formato que más rinde."
+    ],
+    faq: [
+      {
+        q: "¿Cuánto rinde?",
+        a: "333 porciones de 3 g. Con una porción por día, casi un año."
+      },
+      {
+        q: "¿A qué sabe?",
+        a: "Tiene un sabor vegetal suave, parecido al de una hoja verde seca."
+      },
+      {
+        q: "¿Cómo se guarda?",
+        a: "Bien cerrado, en un lugar fresco y seco, lejos de la luz."
+      }
+    ],
+    rnpa: "14026228",
+    related: [
+      "polvo-40g",
+      "moringa-triturada",
+      "moringa-400"
+    ],
+    pending: [
+      "Valores por porción de 3 g (proteína, calcio, hierro, fibra).",
+      "Confirmar que una porción de 3 g equivale a una cucharadita."
+    ]
+  },
+  {
+    slug: "polvo-40g",
+    name: "Polvo de moringa 40 g",
+    summary: "El polvo de moringa en frasco chico, para probar.",
+    presentation: "Frasco de 40 g",
+    format: "polvo",
+    needs: [
+      "cocinar"
+    ],
+    price: 9100,
+    availability: "out-of-stock",
+    featured: false,
+    images: [
+      "img/productos/polvo-40g-1.webp"
+    ],
+    unit: "porción de 3 g",
+    dailyDose: 1,
+    daysSupply: 13,
+    supplyText: "40 g, 3 g por día, 13 porciones",
+    composition: [
+      {
+        ingredient: "Hoja de Moringa oleifera en polvo",
+        perUnit: "3 g",
+        perServing: "3 g",
+        perDay: "3 g"
+      }
+    ],
+    servingText: "Porción de 3 g",
+    compositionNotes: "Un solo ingrediente.",
+    howToTake: "Sumá 3 g por día a infusiones, mate, comidas y postres. El rótulo indica un consumo máximo de 5 g por día.",
+    forWhom: [
+      "Querés probar el polvo antes de pasar al kilo."
+    ],
+    faq: [
+      {
+        q: "¿Cuánto rinde?",
+        a: "13 porciones de 3 g."
+      }
+    ],
+    rnpa: "14026228",
+    related: [
+      "polvo-1kg",
+      "moringa-triturada",
+      "moringa-400"
+    ],
+    pending: [
+      "Confirmar que el RNPA es el mismo que el del paquete de 1 kg."
+    ]
+  },
+  {
+    slug: "moringa-triturada",
+    name: "Moringa triturada",
+    summary: "Hojas y ramitas trituradas para mate e infusiones.",
+    presentation: "Caja de 100 g",
+    format: "hoja",
+    needs: [
+      "cocinar"
+    ],
+    price: 7206,
+    availability: "available",
+    featured: false,
+    images: [
+      "img/productos/triturada-1.webp",
+      "img/productos/triturada-2.webp"
+    ],
+    unit: "porción",
+    dailyDose: null,
+    daysSupply: null,
+    supplyText: "",
+    composition: [
+      {
+        ingredient: "Hoja de Moringa oleifera triturada",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      }
+    ],
+    servingText: "",
+    compositionNotes: "Un solo ingrediente. Apto vegano.",
+    howToTake: "En el mate, mezclada con tu yerba de siempre. En infusión, con agua caliente, dejá reposar unos minutos y colá.",
+    forWhom: [
+      "Tomás mate todos los días.",
+      "Te gustan las infusiones de sabor suave."
+    ],
+    faq: [
+      {
+        q: "¿A qué sabe?",
+        a: "Tiene un sabor suave. Se puede tomar sola o combinada con yerba."
+      }
+    ],
+    rnpa: "14266744",
+    related: [
+      "polvo-1kg",
+      "polvo-40g",
+      "moringa-400"
+    ],
+    pending: [
+      "Cantidad por mate o por taza, y cuántas porciones rinde la caja."
+    ]
+  },
+  {
+    slug: "golden-mix-comprimidos",
+    name: "Golden Mix comprimidos",
+    summary: "La fórmula Golden Mix en comprimidos de 450 mg.",
+    presentation: "180 comprimidos de 450 mg (2 frascos de 90)",
+    format: "comprimidos",
+    needs: [
+      "digestion"
+    ],
+    price: 27200,
+    availability: "out-of-stock",
+    featured: false,
+    images: [
+      "img/productos/golden-mix-comprimidos-1.webp",
+      "img/productos/golden-mix-comprimidos-2.webp"
+    ],
+    unit: "comprimido",
+    dailyDose: 3,
+    daysSupply: 60,
+    supplyText: "180 comprimidos, 3 por día, 60 días",
+    composition: [
+      {
+        ingredient: "Cúrcuma (Curcuma longa)",
+        perUnit: "135 mg",
+        perServing: "405 mg",
+        perDay: "405 mg"
+      },
+      {
+        ingredient: "Vitamina C",
+        perUnit: "",
+        perServing: "47 mg",
+        perDay: "47 mg"
+      },
+      {
+        ingredient: "Jengibre, moringa y pimienta negra",
+        perUnit: "",
+        perServing: "",
+        perDay: ""
+      }
+    ],
+    servingText: "Porción de 3 comprimidos (1.350 mg de activos)",
+    compositionNotes: "Apto vegano.",
+    howToTake: "3 comprimidos por día con un vaso de agua.",
+    forWhom: [
+      "Ya tomás Golden Mix y preferís comprimidos.",
+      "Buscás más cúrcuma por toma."
+    ],
+    faq: [
+      {
+        q: "¿Cápsulas o comprimidos?",
+        a: "Los comprimidos tienen 1.350 mg de activos por porción de 3 y rinden 60 días."
+      }
+    ],
+    rnpa: "14266849",
+    related: [
+      "golden-mix-capsulas",
+      "curcuma-plus",
+      "combo-3-meses"
+    ],
+    pending: [
+      "Verificar el RNPA. En Mercado Libre figura el mismo que el de las cápsulas.",
+      "Miligramos de jengibre, moringa y pimienta negra por porción."
+    ]
+  },
+  {
+    slug: "pack-4-meses",
+    name: "Pack 4 meses",
+    summary: "Tres potes de Moringa 400 mg para más de cuatro meses.",
+    presentation: "270 comprimidos (3 potes de 90)",
+    format: "pack",
+    needs: [
+      "energia"
+    ],
+    price: 42000,
+    availability: "available",
+    featured: true,
+    images: [
+      "img/productos/pack-4-meses-1.webp"
+    ],
+    unit: "comprimido",
+    dailyDose: 2,
+    daysSupply: 135,
+    supplyText: "270 comprimidos, 2 por día, 135 días",
+    composition: [
+      {
+        ingredient: "Hoja de Moringa oleifera",
+        perUnit: "400 mg",
+        perServing: "800 mg",
+        perDay: "800 mg"
+      }
+    ],
+    servingText: "Porción de 2 comprimidos",
+    compositionNotes: "Sin excipientes ni aditivos. Sin TACC. Sin lactosa. Apto vegano.",
+    howToTake: "2 comprimidos por día, con agua y con las comidas.",
+    forWhom: [
+      "Ya tomás moringa y querés tener para varios meses.",
+      "Comprás para dos personas."
+    ],
+    faq: [
+      {
+        q: "¿Cuánto dura?",
+        a: "135 días tomando 2 por día, más de 4 meses."
+      },
+      {
+        q: "¿Es el mismo producto que Moringa 400 mg?",
+        a: "Sí, el mismo comprimido en un pack de 3 potes."
+      }
+    ],
+    rnpa: "14266847",
+    related: [
+      "moringa-400",
+      "combo-3-meses",
+      "moringa-vitc-comprimidos"
+    ],
+    pending: []
+  },
+  {
+    slug: "combo-3-meses",
+    name: "Combo 3 meses",
+    summary: "Dos potes de Moringa 400 mg y un pote de Golden Mix.",
+    presentation: "180 comprimidos de moringa + 90 cápsulas de Golden Mix",
+    format: "pack",
+    needs: [
+      "energia",
+      "digestion"
+    ],
+    price: 44000,
+    availability: "available",
+    featured: false,
+    images: [
+      "img/productos/combo-3-meses-1.webp"
+    ],
+    unit: "toma",
+    dailyDose: null,
+    daysSupply: 90,
+    supplyText: "2 comprimidos de moringa y 1 cápsula de Golden Mix por día, 90 días",
+    composition: [
+      {
+        ingredient: "Hoja de Moringa oleifera (comprimidos)",
+        perUnit: "400 mg",
+        perServing: "800 mg",
+        perDay: "800 mg"
+      },
+      {
+        ingredient: "Golden Mix (cápsula de 220 mg)",
+        perUnit: "220 mg",
+        perServing: "220 mg",
+        perDay: "220 mg"
+      }
+    ],
+    servingText: "Rutina diaria de 2 comprimidos + 1 cápsula",
+    compositionNotes: "Sin TACC. Sin lactosa.",
+    howToTake: "Los comprimidos, con las comidas. El Golden Mix, 30 minutos antes o después de las comidas.",
+    forWhom: [
+      "Querés la moringa de todos los días y sumar cúrcuma con pimienta negra.",
+      "Buscás una rutina armada para tres meses."
+    ],
+    faq: [
+      {
+        q: "¿Cuánto dura?",
+        a: "3 meses, con 2 comprimidos de moringa y 1 cápsula de Golden Mix por día."
+      },
+      {
+        q: "¿Se pueden tomar juntos?",
+        a: "Sí, el Golden Mix se puede combinar con otros suplementos."
+      }
+    ],
+    rnpa: "14266847 (comprimidos) y 14266849 (Golden Mix)",
+    related: [
+      "moringa-400",
+      "golden-mix-capsulas",
+      "pack-4-meses"
+    ],
+    pending: [
+      "La dosis de Golden Mix del combo (1 por día) no coincide con la de la ficha de Golden Mix (3 por día)."
+    ]
+  },
+  {
+    slug: "tintura-madre",
+    name: "Tintura madre de moringa",
+    summary: "Moringa en gotas. Todavía no está a la venta.",
+    presentation: "Gotero",
+    format: "tintura",
+    needs: [],
+    price: null,
+    availability: "coming-soon",
+    featured: false,
+    images: [],
+    unit: "gota",
+    dailyDose: null,
+    daysSupply: null,
+    supplyText: "",
+    composition: [],
+    servingText: "",
+    compositionNotes: "",
+    howToTake: "",
+    forWhom: [],
+    faq: [],
+    rnpa: "",
+    related: [
+      "moringa-400",
+      "polvo-1kg",
+      "moringa-triturada"
+    ],
+    pending: [
+      "Habilitación en trámite. Completar todos los datos y la foto cuando salga."
+    ]
+  }
+]

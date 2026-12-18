@@ -1,0 +1,41 @@
+import type { Faq } from './catalog'
+export type { Faq }
+
+export interface Review {
+  text: string
+  product: string
+  source: string
+}
+
+export interface Article {
+  kicker: string
+  title: string
+  lead: string
+  image: string
+  imageAlt: string
+  readingTime: string
+  blocks: { title: string; text: string }[]
+}
+
+export interface Ingredient {
+  id: string
+  name: string
+  scientificName: string
+  color: string
+  whatItIs: string
+  use: string
+  products: string[]
+}
+
+export interface Recipe {
+  slug: string
+  name: string
+  with: string
+  time: string
+  yields: string
+  image: string | null
+  ingredients: string[]
+  steps: string[]
+  pendingAmount: string | null
+  product: string
+}

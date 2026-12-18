@@ -1,0 +1,143 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { article, generalFaq, ingredients, recipes } from '@/data/learn'
+import { getProduct } from '@/lib/catalog'
+import { asset } from '@/lib/asset'
+import { Accordion } from '@/components/ui/Accordion'
+import { Pending } from '@/components/ui/Pending'
+import { Reveal } from '@/components/ui/Reveal'
+import { SectionHeading } from '@/components/ui/SectionHeading'
+import { usePageTitle } from '@/lib/usePageTitle'
+
+export function LearnPage() {
+  usePageTitle('Aprendé')
+  return (
+    <>
+      <ArticleSection />
+      <IngredientGuide />
+      <RecipesSection />
+      <section id="preguntas" className="scroll-mt-24 py-20 md:py-28">
+        <div className="contenedor grid gap-10 md:grid-cols-[1fr_1.6fr]">
+          <div className="self-start"><SectionHeading kicker="Preguntas" title={<>Lo que más nos <em>preguntan</em></>} /></div>
+          <Accordion items={generalFaq} />
+        </div>
+      </section>
+    </>
+  )
+}
+
+function ArticleSection() {
+  return (
+    <article>
+      <header className="relative isolate flex min-h-[78svh] items-end overflow-hidden text-papel">
+        <img src={asset(article.image)} alt={article.imageAlt} className="absolute inset-0 -z-10 size-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(32,24,16,.4)_0%,rgba(32,24,16,.1)_40%,rgba(32,24,16,.8)_100%)]" />
+        <div className="contenedor grid gap-5 pt-32 pb-14">
+          <p className="rotulo !text-papel/80">Aprendé · {article.readingTime}</p>
+          <h1 className="titulo-xl max-w-[14ch]">{article.title}</h1>
+          <p className="max-w-[48ch] text-lg font-light text-papel/90">{article.lead}</p>
+        </div>
+      </header>
+      <div className="contenedor grid gap-x-16 gap-y-12 py-20 md:grid-cols-2 md:py-28">
+        {article.blocks.map((b, i) => (
+          <Reveal key={b.title} className="grid content-start gap-3 border-t border-linea pt-6">
+            <p className="font-serif text-lg text-oliva">0{i + 1}</p>
+            <h2 className="titulo-md">{b.title}</h2>
+            <p className="text-suave">{b.text}</p>
+          </Reveal>
+        ))}
+      </div>
+    </article>
+  )
+}
+
+function IngredientGuide() {
+  const [activeId, setActiveId] = useState(ingredients[0].id)
+  const active = ingredients.find((i) => i.id === activeId) ?? ingredients[0]
+  const inProducts = active.products.map(getProduct).filter(Boolean)
+  return (
+    <section id="ingredientes" className="scroll-mt-24 bg-papel py-20 md:py-28">
+      <div className="contenedor">
+        <SectionHeading kicker="Guía de ingredientes" title={<>Qué hay en <em>cada frasco</em></>}>
+          Elegí un ingrediente para ver qué es y para qué se usa.
+        </SectionHeading>
+        <div className="grid gap-8 md:grid-cols-[16rem_1fr]">
+          <div role="tablist" aria-label="Ingredientes" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] md:flex-col md:overflow-visible">
+            {ingredients.map((ing) => (
+              <button key={ing.id} role="tab" aria-selected={ing.id === activeId} onClick={() => setActiveId(ing.id)} className={`flex shrink-0 items-center gap-3 rounded-full px-4 py-2.5 text-left transition-colors md:rounded-xl ${ing.id === activeId ? 'bg-verde text-papel' : 'hover:bg-arena'}`}>
+                <span className="size-3 shrink-0 rounded-full" style={{ background: ing.color }} />
+                {ing.name}
+              </button>
+            ))}
+          </div>
+          <div role="tabpanel" className="grid content-start gap-8 rounded-[var(--radius-tile)] bg-arena p-7 md:p-10">
+            <div>
+              <h3 className="titulo-md">{active.name}</h3>
+              <p className="font-serif text-lg text-suave italic">{active.scientificName}</p>
+            </div>
+            <div className="grid gap-8 md:grid-cols-2">
+              <div className="grid content-start gap-2">
+                <h4 className="rotulo">Qué es</h4>
+                <p>{active.whatItIs}</p>
+              </div>
+              <div className="grid content-start gap-2">
+                <h4 className="rotulo">Para qué se usa</h4>
+                <p>{active.use}</p>
+              </div>
+            </div>
+            {inProducts.length > 0 && (
+              <div className="grid gap-3 border-t border-linea pt-6">
+                <h4 className="rotulo">Está en</h4>
+                <div className="flex flex-wrap gap-2">
+                  {inProducts.map((p) => (
+                    <Link key={p!.slug} to={`/producto/${p!.slug}`} className="chip">{p!.name}</Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function RecipesSection() {
+  return (
+    <section id="recetas" className="scroll-mt-24 py-20 md:py-28">
+      <div className="contenedor">
+        <SectionHeading kicker="Recetas" title={<>Ideas simples para <em>todos los días</em></>}>
+          Si es tu primera vez con moringa, empezá con poca cantidad.
+        </SectionHeading>
+        <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+          {recipes.map((r, i) => {
+            const product = getProduct(r.product)
+            return (
+              <Reveal as="article" key={r.slug} delay={(i % 3) * 80} className="grid content-start gap-5 scroll-mt-28" >
+                <div id={`receta-${r.slug}`} className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-tile)] bg-arena">
+                  {r.image ? (
+                    <img src={asset(r.image)} alt={r.name} loading="lazy" className="absolute inset-0 size-full object-cover" />
+                  ) : (
+                    <div className="absolute inset-0 grid place-items-center bg-verde p-8 text-center font-serif text-4xl text-papel/90 italic">{r.name}</div>
+                  )}
+                </div>
+                <div className="grid gap-1">
+                  <p className="rotulo !text-[0.66rem]">{r.with} · {r.time} · {r.yields}</p>
+                  <h3 className="titulo-md">{r.name}</h3>
+                </div>
+                <ul className="grid gap-1.5 text-[0.95rem]">
+                  {r.ingredients.map((x) => <li key={x} className="flex gap-2"><span className="text-oliva">·</span>{x}</li>)}
+                </ul>
+                {r.pendingAmount && <p><Pending label={r.pendingAmount} /></p>}
+                <ol className="grid gap-2 text-[0.95rem] text-suave">
+                  {r.steps.map((s, n) => <li key={s} className="flex gap-3"><span className="font-serif text-tinta">{n + 1}.</span>{s}</li>)}
+                </ol>
+                {product && <Link to={`/producto/${product.slug}`} className="enlace w-fit text-sm">{product.name}</Link>}
+              </Reveal>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}

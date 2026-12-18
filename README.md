@@ -1,0 +1,73 @@
+# El Moringuero · sitio web
+
+Sitio de El Moringuero, suplementos de moringa de cultivo propio en Misiones.
+Hecho con Vite, React, TypeScript y Tailwind CSS (el mismo stack que Bounds Nutrition).
+
+## Cómo correrlo
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+npm run build        # build para Vercel o dominio propio (rutas /tienda, /producto/...)
+npm run build:pages  # build para GitHub Pages (rutas con #, direcciones relativas)
+```
+
+## Cómo está armado
+
+La regla es que cada cosa vive en un solo lugar. Para cambiar un precio no se toca un componente, y para cambiar un color no se toca una página.
+
+```
+src/
+  config/site.ts        Datos de la marca: WhatsApp, Mercado Libre, RNE, medios de pago, modo revisión
+  data/
+    products.ts         Catálogo. Un objeto por producto (precio, fotos, composición, preguntas)
+    taxonomy.ts         Objetivos (energía, digestión...) y formatos (comprimidos, cápsulas...)
+    learn.ts            Nota "¿Qué es la moringa?", guía de ingredientes, recetas, preguntas
+    reviews.ts          Opiniones de compradores
+  types/                Tipos de TypeScript de los datos. Si falta un campo, no compila
+  lib/                  Lógica sin diseño: filtros del catálogo, precio por día, mensaje de WhatsApp
+  state/cart.tsx        El pedido (se guarda en el navegador)
+  styles/index.css      Sistema de diseño: colores, tipografías, botones, marcos de foto
+  components/
+    ui/                 Piezas base: foto de producto, títulos, acordeón, marca "a confirmar"
+    layout/             Encabezado, pie, panel del pedido
+    product/            Tarjeta, galería, tabla de composición, precio
+    home/               Secciones de la portada
+  pages/                Una por ruta: inicio, tienda, ficha, aprendé, nosotros, contacto
+  router.tsx            Rutas
+public/img/             Fotos ya normalizadas
+scripts/normalizar-fotos.py   Deja todas las fotos de producto cuadradas, centradas y del mismo tamaño
+fotos-originales/       Fotos de producto sin tocar
+```
+
+### Fotos de producto
+
+Todas las fotos de producto pasan por `scripts/normalizar-fotos.py`: se recorta el fondo sobrante, se escala el producto para que entre en el 80 % de un cuadrado de 1200 x 1200 y se centra. Así un frasco solo queda siempre con la misma altura y nada queda corrido. En el sitio se muestran siempre en el mismo marco cuadrado (`.marco-producto`), y el fondo blanco de la foto se funde con el color de la tarjeta.
+
+Para sumar una foto nueva:
+
+```bash
+cp nueva-foto.webp fotos-originales/productos/
+python3 scripts/normalizar-fotos.py fotos-originales/productos public/img/productos
+```
+
+y agregar la ruta en `images` del producto, en `src/data/products.ts`. La primera foto de la lista es la de la tarjeta.
+
+### Datos que faltan
+
+Un texto vacío o un número en `null` se muestra como "a confirmar". La lista completa está en [PENDIENTES.md](PENDIENTES.md). Antes de publicar, poner `showPending: false` en `src/config/site.ts`.
+
+### Pedidos
+
+No hay pago en línea. El cliente arma el pedido y lo manda por WhatsApp con el detalle y el total. Para el resto del país, el sitio deriva a Mercado Libre.
+
+## Publicación
+
+Todavía no está publicado. Dos opciones, ya preparadas:
+
+- **Vercel** (recomendada, igual que Bounds). Importar el repositorio en Vercel; `vercel.json` ya resuelve las rutas. Funciona con el repositorio privado y con dominio propio.
+- **GitHub Pages**. Hay un flujo en `.github/workflows/pages.yml` que solo corre a mano. En un repositorio privado necesita GitHub Pro.
+
+## Textos
+
+Son suplementos dietarios. En los textos se usa "acompaña", "aporta", "contribuye", y nunca "cura" ni "trata". Nada de cierres de venta insistentes.

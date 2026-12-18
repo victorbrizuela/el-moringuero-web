@@ -1,0 +1,79 @@
+import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { useCart } from '@/state/cart'
+import { formatPrice } from '@/lib/format'
+import { orderMessage, whatsappLink } from '@/lib/whatsapp'
+import { site } from '@/config/site'
+import { Icon } from '@/components/ui/Icon'
+import { ProductImage } from '@/components/ui/ProductImage'
+import { Pending } from '@/components/ui/Pending'
+import { listaHumana } from '@/lib/format'
+
+/** Panel lateral del pedido. El pedido se cierra por WhatsApp. */
+export function CartDrawer() {
+  const { lines, total, isOpen, close, setQuantity } = useCart()
+
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, close])
+
+  return (
+    <div className={`fixed inset-0 z-50 ${isOpen ? '' : 'pointer-events-none'}`} aria-hidden={!isOpen}>
+      <div onClick={close} className={`absolute inset-0 bg-tinta/40 transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0'}`} />
+      <aside role="dialog" aria-label="Tu pedido" className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-fondo shadow-2xl transition-transform duration-500 ease-[var(--ease-suave)] ${isOpen ? 'translate-x-0' : 'invisible translate-x-full'}`}>
+        <div className="flex items-center justify-between border-b border-linea px-6 py-5">
+          <h2 className="titulo-md">Tu pedido</h2>
+          <button onClick={close} className="grid size-11 place-items-center rounded-full hover:bg-arena" aria-label="Cerrar">
+            <Icon name="close" />
+          </button>
+        </div>
+
+        {lines.length === 0 ? (
+          <div className="grid flex-1 place-content-center gap-4 p-8 text-center">
+            <p className="font-serif text-2xl">Todavía no sumaste nada</p>
+            <p className="text-suave">Elegí tus productos en la tienda y cerramos el pedido por WhatsApp.</p>
+            <Link to="/tienda" onClick={close} className="btn btn-primario mx-auto mt-2">Ir a la tienda</Link>
+          </div>
+        ) : (
+          <>
+            <ul className="flex-1 divide-y divide-linea overflow-y-auto px-6">
+              {lines.map(({ product, quantity }) => (
+                <li key={product.slug} className="grid grid-cols-[5rem_1fr] gap-4 py-5">
+                  <ProductImage src={product.images[0]} alt={product.name} className="!rounded-xl" />
+                  <div className="grid content-between gap-2">
+                    <div>
+                      <p className="font-medium leading-snug">{product.name}</p>
+                      <p className="text-sm text-suave">{product.presentation}</p>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center rounded-full border border-linea">
+                        <button className="grid size-9 place-items-center" onClick={() => setQuantity(product.slug, quantity - 1)} aria-label="Quitar uno"><Icon name="minus" className="size-4" /></button>
+                        <span className="w-6 text-center text-sm tabular-nums">{quantity}</span>
+                        <button className="grid size-9 place-items-center" onClick={() => setQuantity(product.slug, quantity + 1)} aria-label="Sumar uno"><Icon name="plus" className="size-4" /></button>
+                      </div>
+                      <p className="tabular-nums">{formatPrice((product.price ?? 0) * quantity)}</p>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="grid gap-4 border-t border-linea bg-papel px-6 py-6">
+              <div className="flex items-baseline justify-between">
+                <span className="text-suave">Total</span>
+                <span className="font-serif text-3xl tabular-nums">{formatPrice(total)}</span>
+              </div>
+              <p className="text-sm text-suave">Coordinamos entrega y pago por WhatsApp. Aceptamos {listaHumana(site.paymentMethods)}.</p>
+              <a href={whatsappLink(orderMessage(lines, total))} target="_blank" rel="noopener" className="btn btn-primario w-full">
+                <Icon name="chat" /> Enviar pedido por WhatsApp
+              </a>
+              {!site.whatsapp && <p className="text-center"><Pending label="falta el número de WhatsApp" /></p>}
+            </div>
+          </>
+        )}
+      </aside>
+    </div>
+  )
+}
