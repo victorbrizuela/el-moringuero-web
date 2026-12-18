@@ -58,14 +58,15 @@ src/
     taxonomy.ts         Objetivos (energía, digestión...) y formatos (comprimidos, cápsulas...)
     learn.ts            Nota "¿Qué es la moringa?", guía de ingredientes, recetas, preguntas
     reviews.ts          Opiniones de compradores
+    formats-guide.ts    Guía de formatos y nutrientes de la hoja (sin cantidades)
   types/                Tipos de TypeScript de los datos. Si falta un campo, no compila
-  lib/                  Lógica sin diseño: filtros del catálogo, precio por día, mensaje de WhatsApp
+  lib/                  Lógica sin diseño: filtros del catálogo, precio por día, sellos, mensaje de WhatsApp, fotos responsivas
   state/cart.tsx        El pedido (se guarda en el navegador)
   styles/index.css      Sistema de diseño: colores, tipografías, botones, marcos de foto
   components/
     ui/                 Piezas base: foto de producto, títulos, acordeón, marca "a confirmar"
     layout/             Encabezado, pie, panel del pedido
-    product/            Tarjeta, galería, tabla de composición, precio
+    product/            Tarjeta, galería, tabla de composición, precio, barra de compra en celular, cómo comprar
     home/               Secciones de la portada
   pages/                Una por ruta: inicio, tienda, ficha, aprendé, nosotros, contacto
   router.tsx            Rutas

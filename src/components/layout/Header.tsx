@@ -4,6 +4,8 @@ import { Logo } from '@/components/ui/Logo'
 import { Icon } from '@/components/ui/Icon'
 import { useCart } from '@/state/cart'
 import { navigation } from './navigation'
+import { whatsappLink } from '@/lib/whatsapp'
+import { site } from '@/config/site'
 
 /**
  * Encabezado fijo. En la portada arranca transparente sobre la foto
@@ -68,6 +70,11 @@ export function Header() {
               </li>
             ))}
           </ul>
+          <div className="contenedor grid gap-3 pb-10">
+            <Link to="/tienda" className="btn btn-primario w-full">Ver la tienda</Link>
+            <a href={whatsappLink('Hola, les escribo desde el sitio de El Moringuero.')} target="_blank" rel="noopener" className="btn btn-contorno w-full"><Icon name="chat" />Escribinos por WhatsApp</a>
+            <p className="pt-4 text-center text-sm text-suave">Moringa de cultivo propio en {site.origin}</p>
+          </div>
         </nav>
       )}
     </header>
