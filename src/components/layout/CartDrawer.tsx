@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '@/state/cart'
 import { formatPrice } from '@/lib/format'
@@ -12,21 +12,28 @@ import { listaHumana } from '@/lib/format'
 /** Panel lateral del pedido. El pedido se cierra por WhatsApp. */
 export function CartDrawer() {
   const { lines, total, isOpen, close, setQuantity } = useCart()
+  const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (!isOpen) return
+    // Al abrir, el foco pasa al panel para que se pueda usar con teclado y lector de pantalla.
+    const previous = document.activeElement as HTMLElement | null
+    closeRef.current?.focus()
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      previous?.focus()
+    }
   }, [isOpen, close])
 
   return (
     <div className={`fixed inset-0 z-50 ${isOpen ? '' : 'pointer-events-none'}`} aria-hidden={!isOpen}>
       <div onClick={close} className={`absolute inset-0 bg-tinta/40 transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0'}`} />
-      <aside role="dialog" aria-label="Tu pedido" className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-fondo shadow-2xl transition-transform duration-500 ease-[var(--ease-suave)] ${isOpen ? 'translate-x-0' : 'invisible translate-x-full'}`}>
+      <aside role="dialog" aria-modal="true" aria-label="Tu pedido" className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-fondo shadow-2xl transition-transform duration-500 ease-[var(--ease-suave)] ${isOpen ? 'translate-x-0' : 'invisible translate-x-full'}`}>
         <div className="flex items-center justify-between border-b border-linea px-6 py-5">
           <h2 className="titulo-md">Tu pedido</h2>
-          <button onClick={close} className="grid size-11 place-items-center rounded-full hover:bg-arena" aria-label="Cerrar">
+          <button ref={closeRef} onClick={close} className="grid size-11 place-items-center rounded-full hover:bg-arena" aria-label="Cerrar">
             <Icon name="close" />
           </button>
         </div>

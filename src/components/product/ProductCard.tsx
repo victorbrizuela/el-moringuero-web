@@ -32,9 +32,9 @@ export function ProductCard({ product }: { product: Product }) {
   )
 }
 
-export function ProductGrid({ products }: { products: Product[] }) {
+export function ProductGrid({ products, columns = 4 }: { products: Product[]; columns?: 3 | 4 }) {
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 lg:grid-cols-4">
+    <div className={`grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 ${columns === 3 ? 'md:grid-cols-3' : 'lg:grid-cols-4'}`}>
       {products.map((p) => (
         <ProductCard key={p.slug} product={p} />
       ))}

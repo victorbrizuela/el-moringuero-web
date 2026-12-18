@@ -132,7 +132,7 @@ export function ProductPage() {
         <section className="border-t border-linea bg-papel py-20">
           <div className="contenedor">
             <h2 className="titulo-md mb-10">También te puede interesar</h2>
-            <ProductGrid products={related} />
+            <ProductGrid products={related} columns={3} />
           </div>
         </section>
       )}
