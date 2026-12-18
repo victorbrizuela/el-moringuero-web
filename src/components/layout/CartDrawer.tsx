@@ -1,31 +1,34 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '@/state/cart'
-import { formatPrice } from '@/lib/format'
+import { formatPrice, listaHumana } from '@/lib/format'
 import { orderMessage, whatsappLink } from '@/lib/whatsapp'
 import { site } from '@/config/site'
 import { Icon } from '@/components/ui/Icon'
 import { ProductImage } from '@/components/ui/ProductImage'
 import { Pending } from '@/components/ui/Pending'
-import { listaHumana } from '@/lib/format'
 
 /** Panel lateral del pedido. El pedido se cierra por WhatsApp. */
 export function CartDrawer() {
   const { lines, total, isOpen, close, setQuantity } = useCart()
   const closeRef = useRef<HTMLButtonElement>(null)
 
+  // Cerrar con Escape. close se lee desde una ref para que el efecto dependa solo de isOpen.
+  const closeFn = useRef(close)
+  closeFn.current = close
+
   useEffect(() => {
     if (!isOpen) return
-    // Al abrir, el foco pasa al panel para que se pueda usar con teclado y lector de pantalla.
+    // Al abrir, el foco pasa al panel; al cerrar, vuelve a donde estaba.
     const previous = document.activeElement as HTMLElement | null
     closeRef.current?.focus()
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeFn.current()
     window.addEventListener('keydown', onKey)
     return () => {
       window.removeEventListener('keydown', onKey)
       previous?.focus()
     }
-  }, [isOpen, close])
+  }, [isOpen])
 
   return (
     <div className={`fixed inset-0 z-50 ${isOpen ? '' : 'pointer-events-none'}`} aria-hidden={!isOpen}>
