@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { getProduct, relatedProducts, formatName, needName } from '@/lib/catalog'
+import { getProduct, relatedProducts, formatName, needName, doseText, supplyDaysText } from '@/lib/catalog'
 import { Gallery } from '@/components/product/Gallery'
 import { PriceTag } from '@/components/product/PriceTag'
 import { AddToCartButton } from '@/components/product/AddToCartButton'
@@ -24,8 +24,8 @@ export function ProductPage() {
   const related = relatedProducts(product)
   const badges = productBadges(product)
   const facts = [
-    { value: product.daysSupply ? `${product.daysSupply} días` : null, label: 'rinde' },
-    { value: product.dailyDose ? `${product.dailyDose} por día` : null, label: 'dosis' },
+    { value: supplyDaysText(product) ? `${supplyDaysText(product)} días` : null, label: 'rinde' },
+    { value: doseText(product) ? `${doseText(product)} por día` : null, label: 'dosis' },
     { value: formatName(product.format), label: 'formato' },
   ]
 
@@ -75,6 +75,7 @@ export function ProductPage() {
               </div>
             ))}
           </dl>
+          {product.supplyText && <p className="-mt-5 text-sm text-suave">{product.supplyText}</p>}
 
           <div id="comprar" className="flex flex-col gap-3 sm:flex-row">
             <AddToCartButton product={product} className="sm:flex-1" />

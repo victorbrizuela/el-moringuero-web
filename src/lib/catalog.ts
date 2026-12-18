@@ -24,10 +24,24 @@ export function relatedProducts(p: Product) {
   return p.related.map(getProduct).filter((x): x is Product => Boolean(x))
 }
 
-/** Precio por día, solo cuando hay precio y duración. */
-export function pricePerDay(p: Product) {
+/** Precio por día, solo cuando hay precio y duración. Si la dosis es un rango, devuelve desde y hasta. */
+export function pricePerDay(p: Product): { min: number; max: number } | null {
   if (p.price === null || !p.daysSupply) return null
-  return Math.round(p.price / p.daysSupply)
+  const max = Math.round(p.price / p.daysSupply)
+  const min = p.daysSupplyMax ? Math.round(p.price / p.daysSupplyMax) : max
+  return { min, max }
+}
+
+/** "3" o "2 a 3" */
+export function doseText(p: Product) {
+  if (!p.dailyDose) return null
+  return p.dailyDoseMin ? `${p.dailyDoseMin} a ${p.dailyDose}` : String(p.dailyDose)
+}
+
+/** "60" o "60 a 90" */
+export function supplyDaysText(p: Product) {
+  if (!p.daysSupply) return null
+  return p.daysSupplyMax ? `${p.daysSupply} a ${p.daysSupplyMax}` : String(p.daysSupply)
 }
 
 export function needName(id: NeedId) {

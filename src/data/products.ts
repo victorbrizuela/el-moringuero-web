@@ -85,8 +85,10 @@ export const products: Product[] = [
     ],
     unit: "cápsula",
     dailyDose: 3,
+    dailyDoseMin: 2,
     daysSupply: 60,
-    supplyText: "180 cápsulas, 3 por día, 60 días",
+    daysSupplyMax: 90,
+    supplyText: "180 cápsulas, 2 a 3 por día, 60 a 90 días",
     composition: [
       {
         ingredient: "Cúrcuma (Curcuma longa)",
@@ -115,13 +117,13 @@ export const products: Product[] = [
       {
         ingredient: "Vitamina C",
         perUnit: "16 mg",
-        perServing: "48 mg",
-        perDay: "48 mg"
+        perServing: "32 a 48 mg",
+        perDay: "32 a 48 mg"
       }
     ],
-    servingText: "Porción de 3 cápsulas (660 mg)",
+    servingText: "Porción de 2 a 3 cápsulas (440 a 660 mg)",
     compositionNotes: "Sin TACC.",
-    howToTake: "3 cápsulas por día, 30 minutos antes o después de las comidas, con agua, infusión o jugo.",
+    howToTake: "2 a 3 cápsulas por día, 30 minutos antes o después de las comidas, con agua, infusión o jugo.",
     forWhom: [
       "Querés cúrcuma con pimienta negra en una sola toma.",
       "Buscás acompañar la digestión y el bienestar de todos los días.",
@@ -134,7 +136,7 @@ export const products: Product[] = [
       },
       {
         q: "¿Cuánto dura?",
-        a: "60 días tomando 3 cápsulas por día."
+        a: "Entre 60 y 90 días, según tomes 3 o 2 cápsulas por día."
       },
       {
         q: "¿Sirve para la inflamación?",
@@ -152,8 +154,7 @@ export const products: Product[] = [
       "golden-mix-comprimidos"
     ],
     pending: [
-      "Miligramos de cúrcuma, jengibre, moringa y pimienta por cápsula (la vitamina C por cápsula sale de 48 mg ÷ 3).",
-      "Confirmar la dosis diaria. La imagen V5 dice 3 cápsulas por día y el Combo 3 meses usa 1 por día."
+      "Miligramos de cúrcuma, jengibre, moringa y pimienta por cápsula (la vitamina C por cápsula sale de 48 mg ÷ 3)."
     ]
   },
   {
@@ -834,8 +835,8 @@ export const products: Product[] = [
     ],
     unit: "toma",
     dailyDose: null,
-    daysSupply: 90,
-    supplyText: "2 comprimidos de moringa y 1 cápsula de Golden Mix por día, 90 días",
+    daysSupply: null,
+    supplyText: "La moringa rinde 90 días con 2 comprimidos por día. El Golden Mix rinde de 30 a 45 días con 2 a 3 cápsulas por día.",
     composition: [
       {
         ingredient: "Hoja de Moringa oleifera (comprimidos)",
@@ -846,21 +847,21 @@ export const products: Product[] = [
       {
         ingredient: "Golden Mix (cápsula de 220 mg)",
         perUnit: "220 mg",
-        perServing: "220 mg",
-        perDay: "220 mg"
+        perServing: "440 a 660 mg",
+        perDay: "440 a 660 mg"
       }
     ],
-    servingText: "Rutina diaria de 2 comprimidos + 1 cápsula",
+    servingText: "Rutina diaria de 2 comprimidos de moringa y 2 a 3 cápsulas de Golden Mix",
     compositionNotes: "Sin TACC. Sin lactosa.",
     howToTake: "Los comprimidos, con las comidas. El Golden Mix, 30 minutos antes o después de las comidas.",
     forWhom: [
       "Querés la moringa de todos los días y sumar cúrcuma con pimienta negra.",
-      "Buscás una rutina armada para tres meses."
+      "Buscás una rutina armada con las dos cosas."
     ],
     faq: [
       {
         q: "¿Cuánto dura?",
-        a: "3 meses, con 2 comprimidos de moringa y 1 cápsula de Golden Mix por día."
+        a: "La moringa rinde 90 días con 2 comprimidos por día. El Golden Mix rinde de 30 a 45 días con 2 a 3 cápsulas por día."
       },
       {
         q: "¿Se pueden tomar juntos?",
@@ -874,7 +875,7 @@ export const products: Product[] = [
       "pack-4-meses"
     ],
     pending: [
-      "La dosis de Golden Mix del combo (1 por día) no coincide con la de la ficha de Golden Mix (3 por día)."
+      "Con 2 a 3 cápsulas por día, el pote de Golden Mix del combo rinde de 30 a 45 días y la moringa 90. Definir si el combo lleva más Golden Mix o si cambia el nombre \"3 meses\"."
     ]
   },
   {

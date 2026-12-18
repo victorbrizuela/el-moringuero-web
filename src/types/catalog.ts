@@ -39,8 +39,12 @@ export interface Product {
   /** La primera foto es la que se usa en la tarjeta. Todas son cuadradas (ver scripts/normalizar-fotos.py). */
   images: string[]
   unit: string
+  /** Dosis diaria. Si la dosis es un rango (por ejemplo 2 a 3), acá va la mayor y en dailyDoseMin la menor. */
   dailyDose: number | null
+  dailyDoseMin?: number
+  /** Días que rinde con dailyDose. Si hay rango, daysSupplyMax son los días con dailyDoseMin. */
   daysSupply: number | null
+  daysSupplyMax?: number
   supplyText: string
   composition: CompositionRow[]
   servingText: string

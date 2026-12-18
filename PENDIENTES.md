@@ -1,10 +1,10 @@
 # Datos pendientes
 
-Lista de lo que falta confirmar. En el sitio, cada uno aparece con una marca amarilla "a confirmar" mientras `showPending` esté en `true` (en `src/config/site.ts`).
+Lista de lo que falta confirmar. Los precios y el contacto son de ejemplo por ahora. En el sitio, cada uno aparece con una marca amarilla "a confirmar" mientras `showPending` esté en `true` (en `src/config/site.ts`).
 
 ## Datos de la marca (`src/config/site.ts`)
 
-- Número de WhatsApp para recibir los pedidos.
+- Número de WhatsApp para recibir los pedidos (va a ser un chip nuevo; mientras tanto queda vacío).
 - Link a la tienda de Mercado Libre.
 - Zona de entrega y punto de retiro en Posadas.
 - Instagram y mail, si van a figurar.
@@ -21,7 +21,6 @@ Lista de lo que falta confirmar. En el sitio, cada uno aparece con una marca ama
 
 **Golden Mix**
 - Miligramos de cúrcuma, jengibre, moringa y pimienta por cápsula (la vitamina C por cápsula sale de 48 mg ÷ 3).
-- Confirmar la dosis diaria. La imagen V5 dice 3 cápsulas por día y el Combo 3 meses usa 1 por día.
 
 **Moringa + Vitamina C**
 - Miligramos de moringa y de vitamina C por comprimido.
@@ -59,7 +58,7 @@ Lista de lo que falta confirmar. En el sitio, cada uno aparece con una marca ama
 - Miligramos de jengibre, moringa y pimienta negra por porción.
 
 **Combo 3 meses**
-- La dosis de Golden Mix del combo (1 por día) no coincide con la de la ficha de Golden Mix (3 por día).
+- Con 2 a 3 cápsulas por día, el pote de Golden Mix del combo rinde de 30 a 45 días y la moringa 90. Definir si el combo lleva más Golden Mix o si cambia el nombre "3 meses".
 
 **Tintura madre de moringa**
 - Habilitación en trámite. Completar todos los datos y la foto cuando salga.
