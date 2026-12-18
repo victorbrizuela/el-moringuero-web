@@ -63,7 +63,7 @@ export function CartDrawer() {
             <div className="grid gap-4 border-t border-linea bg-papel px-6 py-6">
               <div className="flex items-baseline justify-between">
                 <span className="text-suave">Total</span>
-                <span className="font-serif text-3xl tabular-nums">{formatPrice(total)}</span>
+                <span className="cifra font-serif text-3xl">{formatPrice(total)}</span>
               </div>
               <p className="text-sm text-suave">Coordinamos entrega y pago por WhatsApp. Aceptamos {listaHumana(site.paymentMethods)}.</p>
               <a href={whatsappLink(orderMessage(lines, total))} target="_blank" rel="noopener" className="btn btn-primario w-full">

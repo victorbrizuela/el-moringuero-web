@@ -1,8 +1,12 @@
 import { useEffect } from 'react'
 import { site } from '@/config/site'
 
-export function usePageTitle(title?: string) {
+const defaultDescription = 'Suplementos de moringa de cultivo propio en Misiones. Comprimidos, cápsulas, polvo y hoja triturada.'
+
+/** Título de la pestaña y descripción para buscadores, por página. */
+export function usePageTitle(title?: string, description?: string) {
   useEffect(() => {
     document.title = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`
-  }, [title])
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description ?? defaultDescription)
+  }, [title, description])
 }

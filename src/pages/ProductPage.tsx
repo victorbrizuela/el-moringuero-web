@@ -9,6 +9,7 @@ import { Accordion } from '@/components/ui/Accordion'
 import { Icon } from '@/components/ui/Icon'
 import { Pending, ValueOrPending } from '@/components/ui/Pending'
 import { site } from '@/config/site'
+import { listaHumana } from '@/lib/format'
 import { usePageTitle } from '@/lib/usePageTitle'
 import { NotFoundPage } from './NotFoundPage'
 import { StickyBuyBar } from '@/components/product/StickyBuyBar'
@@ -16,7 +17,7 @@ import { StickyBuyBar } from '@/components/product/StickyBuyBar'
 export function ProductPage() {
   const { slug = '' } = useParams()
   const product = getProduct(slug)
-  usePageTitle(product?.name)
+  usePageTitle(product?.name, product ? `${product.summary} ${product.presentation}.` : undefined)
   if (!product) return <NotFoundPage />
 
   const related = relatedProducts(product)
@@ -61,7 +62,7 @@ export function ProductPage() {
             {facts.map((f, i) => (
               <div key={f.label} className={`grid min-w-0 gap-1 px-3 md:px-4 ${i ? 'border-l border-linea' : ''}`}>
                 <dt className="order-2 text-xs text-suave">{f.label}</dt>
-                <dd className="font-serif text-lg leading-tight break-words md:text-2xl"><ValueOrPending value={f.value} /></dd>
+                <dd className="cifra font-serif text-lg leading-tight break-words md:text-2xl"><ValueOrPending value={f.value} /></dd>
               </div>
             ))}
           </dl>
@@ -72,6 +73,13 @@ export function ProductPage() {
               <a href={site.mercadoLibreUrl} target="_blank" rel="noopener" className="btn btn-contorno sm:flex-1">Ver en Mercado Libre</a>
             ) : null}
           </div>
+
+          <ul className="grid gap-3 text-sm text-suave sm:grid-cols-2">
+            <li className="flex items-center gap-3"><Icon name="truck" className="size-5 shrink-0 text-oliva" />Envío a todo el país por Mercado Libre</li>
+            <li className="flex items-center gap-3"><Icon name="pin" className="size-5 shrink-0 text-oliva" />Envío o retiro en Posadas</li>
+            <li className="flex items-center gap-3"><Icon name="chat" className="size-5 shrink-0 text-oliva" />Cerrás el pedido por WhatsApp</li>
+            <li className="flex items-center gap-3"><Icon name="seal" className="size-5 shrink-0 text-oliva" />Pagás con {listaHumana(site.paymentMethods)}</li>
+          </ul>
 
           {product.forWhom.length > 0 && (
             <div className="grid gap-4 border-t border-linea pt-8">

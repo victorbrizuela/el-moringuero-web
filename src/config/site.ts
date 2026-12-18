@@ -17,9 +17,6 @@ export const site = {
   pickupPoint: '',
   paymentMethods: ['Mercado Pago', 'transferencia', 'efectivo al retirar'],
 
-  /** Los precios cargados son de ejemplo. */
-  examplePrices: true,
-
   /** Muestra las marcas "a confirmar". Pasar a false antes de publicar. */
   showPending: true,
 } as const

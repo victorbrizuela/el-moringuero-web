@@ -8,7 +8,7 @@ export function PriceTag({ product, size = 'md' }: { product: Product; size?: 'm
   const perDay = pricePerDay(product)
   return (
     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      <p className={size === 'lg' ? 'font-serif text-4xl tabular-nums' : 'font-medium tabular-nums'}>{formatPrice(product.price)}</p>
+      <p className={size === 'lg' ? 'cifra font-serif text-4xl' : 'cifra font-medium'}>{formatPrice(product.price)}</p>
       {perDay !== null && <p className="text-sm text-suave tabular-nums">{formatPrice(perDay)} por día</p>}
     </div>
   )
