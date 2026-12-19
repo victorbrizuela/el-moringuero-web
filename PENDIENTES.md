@@ -75,3 +75,8 @@ Lista de lo que falta confirmar. Los precios y el contacto son de ejemplo por ah
 - Número de WhatsApp donde llegan los pedidos y los comprobantes (`site.whatsapp`).
 - Links de pago de Mercado Pago, si se quieren por producto (`payment.mercadoPagoLinks`). Si no, se manda el link por WhatsApp con cada pedido.
 - El descuento por transferencia está en 5 % (`payment.transferDiscount`).
+
+## Próximas etapas (pedidas por Victor, después de la portada)
+
+- **Envíos con Correo Argentino:** cotizar el envío real en el pedido con la cuenta de Correo Argentino de la empresa (sin Tiendanube ni Shopify), y si se puede, que el Correo genere la etiqueta. Necesita un servidor chico (función en Vercel) con las credenciales cargadas como variables de entorno; nunca en este repositorio, que es público. Datos que van a hacer falta: código postal de origen, peso y medidas de cada producto y de la caja, y las credenciales de la API de Correo Argentino. Revisar la documentación oficial de la API antes de armarlo.
+- **Editor visual:** una sección donde se puedan cambiar textos, fotos y el orden de los bloques sin tocar código. No es prioridad.
