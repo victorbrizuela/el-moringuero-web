@@ -6,8 +6,9 @@ import type { Product } from '@/types/catalog'
 
 /** Foto del ingrediente solo. Mientras no haya foto, un recuadro arena con el nombre. */
 function IngredientPhoto({ ingredient, large = false }: { ingredient: Ingredient; large?: boolean }) {
+  const credit = large && ingredient.image ? ingredient.credit : undefined
   return (
-    <div className={`relative aspect-square overflow-hidden bg-arena ${large ? 'rounded-none md:aspect-auto md:h-full' : 'rounded-xl'}`}>
+    <figure className={`relative aspect-square overflow-hidden bg-arena ${large ? 'rounded-none md:aspect-auto md:h-full' : 'rounded-xl'}`}>
       {ingredient.image ? (
         <img
           src={asset(ingredient.image)}
@@ -29,7 +30,12 @@ function IngredientPhoto({ ingredient, large = false }: { ingredient: Ingredient
           <span className={`font-serif leading-tight text-suave ${large ? 'text-3xl' : 'text-[0.95rem] md:text-xl'}`}>{ingredient.name}</span>
         </div>
       )}
-    </div>
+      {credit && (
+        <figcaption className="absolute right-0 bottom-0 max-w-full truncate rounded-tl-md bg-tinta/55 px-1.5 py-0.5 text-[0.6rem] leading-tight text-papel">
+          <a href={credit.url} target="_blank" rel="noopener" className="hover:underline">Foto: {credit.author}, {credit.license}</a>
+        </figcaption>
+      )}
+    </figure>
   )
 }
 
@@ -96,6 +102,11 @@ export function IngredientsSection({ product }: { product: Product }) {
                 <h3 className="titulo-sm">{ingredient.name}</h3>
                 <p className="text-[0.85rem] tracking-[0.08em] text-suave uppercase">{ingredient.detail}</p>
                 <p className="mt-1">{ingredient.intro}</p>
+                {ingredient.image && ingredient.credit && (
+                  <p className="text-[0.75rem] text-suave">
+                    Foto: <a href={ingredient.credit.url} target="_blank" rel="noopener" className="hover:underline">{ingredient.credit.author}, {ingredient.credit.license}</a>
+                  </p>
+                )}
               </div>
               <div className="col-span-2 md:col-span-1 md:col-start-2">
                 <IngredientPoints ingredient={ingredient} />

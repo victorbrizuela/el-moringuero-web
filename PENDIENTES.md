@@ -88,7 +88,7 @@ Lista de lo que falta confirmar. Los precios y el contacto son de ejemplo por ah
 
 ## Ingredientes (sección "Qué tiene adentro" de cada ficha)
 
-- Fotos de cada ingrediente solo: ver la lista y el formato al final de FUENTES-INGREDIENTES.md.
+- Fotos de ingredientes: cúrcuma, jengibre, pimienta y té verde puestas (Wikimedia, ver CREDITOS-FOTOS.md). Falta el ibiscus.
 - Mg de magnesio elemental del Citrato de Magnesio y del Magnesio natural con moringa (para confirmar que es "fuente" de magnesio).
 - Mg de vitamina C de Moringa + Vitamina C.
 - Mg de zinc y de té verde del Hibiscus Complex.

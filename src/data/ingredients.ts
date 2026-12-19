@@ -70,6 +70,8 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     id: 'curcuma',
     name: 'Cúrcuma',
     detail: 'Raíz de Curcuma longa',
+    image: 'img/ingredientes/curcuma.webp',
+    credit: { author: 'Maina Tudu', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Turmeric_of_India.jpg' },
     question: '¿Por qué la cúrcuma?',
     intro: 'La raíz que le da el color dorado a la mezcla.',
     points: [
@@ -98,6 +100,8 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     id: 'pimienta',
     name: 'Pimienta negra',
     detail: 'Granos de Piper nigrum',
+    image: 'img/ingredientes/pimienta.webp',
+    credit: { author: 'Ryan Snyder', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Black_Peppercorns_(4422070187).jpg' },
     question: '¿Por qué la pimienta negra?',
     intro: 'Está en la mezcla por la piperina, el compuesto que le da el picor.',
     points: [
@@ -112,6 +116,8 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     id: 'jengibre',
     name: 'Jengibre',
     detail: 'Raíz de Zingiber officinale',
+    image: 'img/ingredientes/jengibre.webp',
+    credit: { author: 'Horacio Cambeiro', license: 'CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:Jengibre.jpg' },
     question: '¿Por qué el jengibre?',
     intro: 'Una raíz de sabor fuerte y picante.',
     points: [
@@ -226,6 +232,8 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     id: 'te-verde',
     name: 'Té verde',
     detail: 'Hoja de Camellia sinensis sin fermentar',
+    image: 'img/ingredientes/te-verde.webp',
+    credit: { author: 'Editor at Large', license: 'CC BY-SA 2.5', url: 'https://commons.wikimedia.org/wiki/File:Leaves_of_green_tea.jpg' },
     question: '¿Por qué el té verde?',
     intro: 'La misma hoja del té, sin fermentar.',
     points: [

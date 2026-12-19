@@ -33,8 +33,8 @@ export interface Ingredient {
   image?: string
   /** Para vitaminas y minerales, en lugar de foto: un recuadro con su símbolo (Mg, Zn, C). */
   symbol?: string
-  /** Autor y licencia de la foto, si no es propia. Ver CREDITOS-FOTOS.md. */
-  credit?: string
+  /** Autor y licencia de la foto, si no es propia. Se muestra debajo de la foto (lo pide la licencia). */
+  credit?: { author: string; license: string; url: string }
   /** Título cuando el producto tiene un solo ingrediente, por ejemplo "¿Por qué el magnesio?". */
   question: string
   intro: string
