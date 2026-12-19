@@ -248,8 +248,10 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     id: 'ibiscus',
     name: 'Flor de ibiscus',
     detail: 'Hibiscus sabdariffa',
+    image: 'img/ingredientes/ibiscus.webp',
+    credit: { author: 'Horacio Cambeiro', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Roselle_flower_(Hibiscus_Sabdariffa)_in_Capioví,_Misiones.jpg' },
     question: '¿Por qué el ibiscus?',
-    intro: 'La flor roja que también se usa para preparar infusiones.',
+    intro: 'También se la conoce como rosella. La de la foto crece en Capioví, Misiones.',
     points: [],
   },
 }
