@@ -101,10 +101,11 @@ No hay pago en línea. El cliente arma el pedido y lo manda por WhatsApp con el 
 
 ## Publicación
 
-Todavía no está publicado. Dos opciones, ya preparadas:
+Publicado en GitHub Pages: https://victorbrizuela.github.io/el-moringuero-web/
 
-- **Vercel** (recomendada, igual que Bounds). Importar el repositorio en Vercel; `vercel.json` ya resuelve las rutas. Funciona con el repositorio privado y con dominio propio.
-- **GitHub Pages**. Hay un flujo en `.github/workflows/pages.yml` que solo corre a mano. En un repositorio privado necesita GitHub Pro.
+Cada cambio que se sube a `main` se publica solo, con el flujo `.github/workflows/pages.yml` (usa `npm run build:pages`, con rutas con #).
+
+Más adelante se puede pasar a **Vercel** con dominio propio: importar el repositorio en Vercel, que usa `npm run build` y `vercel.json` para las rutas limpias.
 
 ## Textos
 

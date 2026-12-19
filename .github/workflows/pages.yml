@@ -1,9 +1,11 @@
-# Publica el sitio en GitHub Pages. Solo corre a mano (pestaña Actions > Publicar en GitHub Pages > Run workflow).
-# Antes de usarlo hay que activar Pages en Settings > Pages con la fuente "GitHub Actions".
-# Ojo: en un repositorio privado, GitHub Pages pide un plan pago (GitHub Pro).
+# Publica el sitio en GitHub Pages cada vez que se sube un cambio a main.
+# También se puede correr a mano (pestaña Actions > Publicar en GitHub Pages > Run workflow).
+# Requiere Pages activado en Settings > Pages con la fuente "GitHub Actions".
 name: Publicar en GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
