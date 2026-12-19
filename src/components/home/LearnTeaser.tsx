@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import { article, recipes } from '@/data/learn'
-import { asset, sizes, srcSet } from '@/lib/asset'
+import { asset } from '@/lib/asset'
 import { Reveal } from '@/components/ui/Reveal'
 
-/** Notas y recetas: una nota grande con foto y, al lado, recetas en fila. */
+/** Notas y recetas: la nota principal en un recuadro de color y, al lado, recetas con foto. */
 export function LearnTeaser() {
   const withPhoto = recipes.filter((r) => r.image).slice(0, 3)
   return (
@@ -15,15 +15,13 @@ export function LearnTeaser() {
         </div>
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
           <Reveal>
-            <Link to="/aprende" className="group grid gap-5">
-              <div className="foto-ambiente aspect-[16/10]">
-                <img src={asset('img/cultivo/ramas-cosechadas.webp')} srcSet={srcSet('img/cultivo/ramas-cosechadas.webp')} sizes={sizes.half} alt="Ramas de moringa recién cosechadas" loading="lazy" className="transition-transform duration-700 group-hover:scale-[1.03]" />
+            <Link to="/aprende" className="group grid h-full content-between gap-10 rounded-2xl bg-lima-suave p-8 md:p-12">
+              <div className="grid gap-4">
+                <p className="pastilla bg-papel w-fit">Nota · {article.readingTime}</p>
+                <h3 className="titulo-lg max-w-[16ch] transition-colors group-hover:text-verde">{article.title}</h3>
+                <p className="bajada max-w-[46ch]">{article.lead}</p>
               </div>
-              <div className="grid gap-2">
-                <p className="pastilla pastilla-lima w-fit">Nota · {article.readingTime}</p>
-                <h3 className="titulo-md transition-colors group-hover:text-verde">{article.title}</h3>
-                <p className="max-w-[56ch] text-suave">{article.lead}</p>
-              </div>
+              <span className="enlace w-fit">Leer la nota</span>
             </Link>
           </Reveal>
           <div className="grid content-start gap-6">

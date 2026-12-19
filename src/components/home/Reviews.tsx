@@ -17,7 +17,7 @@ export function Reviews() {
             <p className="rotulo">Opiniones de compradores</p>
             <h2 className="titulo-md">Leé lo que dicen quienes ya nos compraron</h2>
           </div>
-          <a href={mercadoLibreLink} target="_blank" rel="noopener" className="btn btn-contorno">Ver opiniones en Mercado Libre</a>
+          <a href={mercadoLibreLink} target="_blank" rel="noopener" className="btn btn-contorno max-md:w-full max-md:whitespace-normal max-md:text-center">Ver opiniones en Mercado Libre</a>
         </div>
       </section>
     )

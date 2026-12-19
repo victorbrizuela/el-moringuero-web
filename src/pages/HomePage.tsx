@@ -1,35 +1,28 @@
 import { Hero } from '@/components/home/Hero'
+import { NeedTiles } from '@/components/home/NeedTiles'
 import { ProductExplorer } from '@/components/home/ProductExplorer'
+import { IngredientStrip } from '@/components/home/IngredientStrip'
+import { FarmStory } from '@/components/home/FarmStory'
 import { BuyDirect } from '@/components/home/BuyDirect'
 import { Reviews } from '@/components/home/Reviews'
-import { WhyUs } from '@/components/home/WhyUs'
-import { Process } from '@/components/home/Process'
-import { FieldToJar } from '@/components/home/FieldToJar'
-import { FarmBanner } from '@/components/home/FarmBanner'
 import { LearnTeaser } from '@/components/home/LearnTeaser'
-import { ProductCarousel } from '@/components/product/ProductCarousel'
-import { catalog, sortForShop } from '@/lib/catalog'
 import { usePageTitle } from '@/lib/usePageTitle'
 
-/** Portada. El orden de las secciones sigue el de la referencia de diseño. */
+/**
+ * Portada. Arriba lo que se compra (objetivos y más elegidos), después los ingredientes,
+ * el campo y cómo comprar. Las fotos grandes del campo quedan para una sola banda.
+ */
 export function HomePage() {
   usePageTitle()
   return (
     <>
       <Hero />
+      <NeedTiles />
       <ProductExplorer />
+      <IngredientStrip />
+      <FarmStory />
       <BuyDirect />
       <Reviews />
-      <WhyUs />
-      <Process />
-      <FieldToJar />
-      <FarmBanner />
-      <section className="seccion">
-        <div className="contenedor">
-          <h2 className="titulo-lg mb-10">Toda la línea</h2>
-          <ProductCarousel products={sortForShop(catalog).filter((p) => p.availability !== 'coming-soon')} label="Todos los productos" />
-        </div>
-      </section>
       <LearnTeaser />
     </>
   )
