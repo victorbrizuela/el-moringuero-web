@@ -1,7 +1,6 @@
 import { Hero } from '@/components/home/Hero'
 import { ProductExplorer } from '@/components/home/ProductExplorer'
 import { BuyDirect } from '@/components/home/BuyDirect'
-import { PhotoStrip } from '@/components/home/PhotoStrip'
 import { Reviews } from '@/components/home/Reviews'
 import { WhyUs } from '@/components/home/WhyUs'
 import { Process } from '@/components/home/Process'
@@ -20,7 +19,6 @@ export function HomePage() {
       <Hero />
       <ProductExplorer />
       <BuyDirect />
-      <PhotoStrip src="img/cultivo/ramas-cosechadas.webp" alt="Ramas de moringa recién cosechadas" />
       <Reviews />
       <WhyUs />
       <Process />
