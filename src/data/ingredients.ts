@@ -87,11 +87,11 @@ export const ingredients: Record<IngredientId, Ingredient> = {
       },
       {
         title: 'Acompaña a las articulaciones',
-        text: 'En varios ensayos con personas con dolor articular, el extracto de cúrcuma ayudó a reducir el dolor.',
+        text: 'En varios ensayos con personas con dolor articular, el extracto de cúrcuma ayudó a reducir el dolor y las molestias ligadas a la inflamación.',
         source: {
           label: 'Daily, Yang y Park, Journal of Medicinal Food, 2016',
           url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5003001/',
-          quote: 'these RCTs provide scientific evidence that supports the efficacy of turmeric extract (about 1000 mg/day of curcumin)',
+          quote: 'turmeric extract can reduce arthritis symptoms (mainly pain and inflammation-related symptoms) / these RCTs provide scientific evidence that supports the efficacy of turmeric extract (about 1000 mg/day of curcumin)',
         },
       },
     ],

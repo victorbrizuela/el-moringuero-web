@@ -38,9 +38,10 @@ Lo que dejé afuera: la revisión dice que la hoja mostró beneficios en coleste
 
 Ojo con las dosis. La EMA indica 0,5 a 1 g de cúrcuma en polvo, 2 a 3 veces por día. Cúrcuma Plus aporta 136 mg por día y Golden Mix comprimidos 405 mg por día; Golden Mix cápsulas no tiene los mg de cúrcuma cargados. El texto habla de la cúrcuma como ingrediente, no promete el efecto a la dosis de nuestros productos. El estudio de la piperina usó 2 g de curcumina con 20 mg de piperina, bastante más que lo nuestro.
 
-**Acompaña a las articulaciones.** En varios ensayos con personas con dolor articular, el extracto de cúrcuma ayudó a reducir el dolor. (Sumado el 19/12 con el OK de Victor.)
+**Acompaña a las articulaciones.** En varios ensayos con personas con dolor articular, el extracto de cúrcuma ayudó a reducir el dolor y las molestias ligadas a la inflamación. (Sumado el 19/12 con el OK de Victor.)
 - Fuente: Daily, Yang y Park, *Journal of Medicinal Food*, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC5003001/
-- Pasaje: "these RCTs provide scientific evidence that supports the efficacy of turmeric extract (about 1000 mg/day of curcumin)"
+- Pasajes: "turmeric extract can reduce arthritis symptoms (mainly pain and inflammation-related symptoms)" (discusión) / "these RCTs provide scientific evidence that supports the efficacy of turmeric extract (about 1000 mg/day of curcumin)" (resumen)
+- La pregunta frecuente "¿Ayuda con la inflamación?" del Golden Mix usa esta misma fuente y la monografía del jengibre.
 
 Antes había quedado afuera, por esto: Hay una revisión de 8 ensayos (Daily y otros, *J Med Food*, 2016, https://pmc.ncbi.nlm.nih.gov/articles/PMC5003001/) que dice "these RCTs provide scientific evidence that supports the efficacy of turmeric extract (about 1000 mg/day of curcumin)" para dolor por artritis. Es en personas con artritis (una enfermedad), con extracto de curcumina en dosis muy por encima de lo que tiene el polvo de raíz, y los propios autores dicen que la evidencia no alcanza para conclusiones definitivas. Si igual lo querés, se puede sumar.
 

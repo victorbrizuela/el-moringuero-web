@@ -24,7 +24,7 @@ export const article: Article = {
     },
     {
       title: "Qué aporta",
-      text: "La hoja de moringa aporta proteína vegetal, vitaminas A y C, calcio, hierro y compuestos antioxidantes. Es un alimento que suma nutrientes a tu dieta. No reemplaza una alimentación variada ni un tratamiento médico."
+      text: "La hoja de moringa aporta proteína vegetal, vitaminas A y C, calcio, hierro y compuestos antioxidantes. Es un alimento que suma nutrientes a tu dieta."
     },
     {
       title: "Cómo se toma",
@@ -234,11 +234,11 @@ export const recipes: Recipe[] = [
 export const generalFaq: Faq[] = [
   {
     q: "¿La moringa es un medicamento?",
-    a: "No. Nuestros productos son suplementos dietarios. Suplementan dietas insuficientes y no reemplazan un tratamiento médico."
+    a: "No, son suplementos dietarios. Suman nutrientes a lo que ya comés."
   },
   {
     q: "¿Quién tiene que consultar antes de tomarla?",
-    a: "Si estás embarazada, amamantando, tomás medicación o tenés una condición de salud, consultá a tu médico antes de empezar."
+    a: "Si estás embarazada, amamantando, tomás medicación o tenés una condición de salud, conviene que lo charles con tu médico antes de empezar."
   },
   {
     q: "¿Tienen registro?",

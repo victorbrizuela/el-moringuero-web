@@ -59,7 +59,7 @@ export const products: Product[] = [
       },
       {
         q: "¿Se puede tomar con otros suplementos?",
-        a: "Sí. Ante cualquier duda, consultá a tu médico."
+        a: "Sí, se puede combinar con otros suplementos."
       }
     ],
     rnpa: "14266847",
@@ -145,8 +145,8 @@ export const products: Product[] = [
         a: "Entre 60 y 90 días, según tomes 3 o 2 cápsulas por día."
       },
       {
-        q: "¿Sirve para la inflamación?",
-        a: "Es un suplemento dietario, no un medicamento. Acompaña una alimentación saludable. Ante una dolencia, consultá a tu médico."
+        q: "¿Ayuda con la inflamación?",
+        a: "Puede ayudar. En estudios con personas con dolor articular, la cúrcuma ayudó a reducir el dolor y las molestias ligadas a la inflamación. El jengibre, además, se usa tradicionalmente para aliviar dolores articulares leves."
       }
     ],
     rnpa: "14266849",
