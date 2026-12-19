@@ -1,5 +1,6 @@
 import { Hero } from '@/components/home/Hero'
 import { NeedTiles } from '@/components/home/NeedTiles'
+import { EditorialSplit } from '@/components/home/EditorialSplit'
 import { ProductExplorer } from '@/components/home/ProductExplorer'
 import { IngredientStrip } from '@/components/home/IngredientStrip'
 import { FarmStory } from '@/components/home/FarmStory'
@@ -9,8 +10,8 @@ import { LearnTeaser } from '@/components/home/LearnTeaser'
 import { usePageTitle } from '@/lib/usePageTitle'
 
 /**
- * Portada. Arriba lo que se compra (objetivos y más elegidos), después los ingredientes,
- * el campo y cómo comprar. Las fotos grandes del campo quedan para una sola banda.
+ * Portada. Foto grande arriba, después lo que se compra, y entre medio bloques editoriales
+ * con foto y mucho aire, como la referencia de diseño. Las fotos salen de scripts/editorial.py.
  */
 export function HomePage() {
   usePageTitle()
@@ -18,12 +19,22 @@ export function HomePage() {
     <>
       <Hero />
       <NeedTiles />
+      <EditorialSplit
+        image="img/editorial/polvo-cuenco.webp"
+        alt="Moringa en polvo en un cuenco, con una cuchara de madera"
+        eyebrow="Nuestra moringa"
+        title="Hoja de moringa, molida y nada más"
+        cta={{ to: '/producto/moringa-400', label: 'Ver Moringa 400' }}
+      >
+        <p>Cosechamos la hoja, la secamos a la sombra y la molemos. En los comprimidos de Moringa 400 no hay excipientes ni aditivos.</p>
+        <p>También la tenés en polvo para cocinar y combinada con cúrcuma, jengibre, vitamina C o magnesio.</p>
+      </EditorialSplit>
       <ProductExplorer />
       <IngredientStrip />
       <FarmStory />
+      <LearnTeaser />
       <BuyDirect />
       <Reviews />
-      <LearnTeaser />
     </>
   )
 }

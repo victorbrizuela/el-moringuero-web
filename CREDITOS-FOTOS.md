@@ -1,15 +1,25 @@
 # Créditos de fotos de terceros
 
-Las fotos de producto y del campo son propias. Las fotos de ingredientes de abajo vienen de Wikimedia Commons, con licencias que permiten uso comercial siempre que se cite al autor y la licencia. El sitio muestra el crédito debajo de cada foto, con link a la página original.
+Las fotos de producto son de El Moringuero. Las fotos de portada, bandas, Nosotros, Aprendé e ingredientes son de Pexels y Unsplash. Sus licencias permiten uso comercial sin pedir permiso ni citar al autor; igual se anota el origen de cada una.
 
-Las fotos se recortaron en cuadrado y se redujeron a 1200 y 600 px. Las de licencia "BY-SA" exigen que la versión recortada se comparta con la misma licencia.
+Los originales están en `fotos-originales/stock/` y las versiones web salen de `scripts/editorial.py`, que recorta y aplica el mismo tratamiento de color a todas.
 
-| Archivo en el sitio | Original | Autor | Licencia |
-|---|---|---|---|
-| img/ingredientes/curcuma.webp | https://commons.wikimedia.org/wiki/File:Turmeric_of_India.jpg | Maina Tudu | CC BY-SA 4.0 |
-| img/ingredientes/jengibre.webp | https://commons.wikimedia.org/wiki/File:Jengibre.jpg | Horacio Cambeiro | CC BY 4.0 |
-| img/ingredientes/pimienta.webp | https://commons.wikimedia.org/wiki/File:Black_Peppercorns_(4422070187).jpg | Ryan Snyder | CC BY 2.0 |
-| img/ingredientes/ibiscus.webp | https://commons.wikimedia.org/wiki/File:Roselle_flower_(Hibiscus_Sabdariffa)_in_Capioví,_Misiones.jpg | Horacio Cambeiro | CC BY-SA 3.0 |
-| img/ingredientes/te-verde.webp | https://commons.wikimedia.org/wiki/File:Leaves_of_green_tea.jpg | Editor at Large | CC BY-SA 2.5 |
+| Archivo en el sitio | Original |
+|---|---|
+| img/editorial/portada | https://www.pexels.com/photo/37911579/ |
+| img/editorial/hojas-oscuras | https://www.pexels.com/photo/37911594/ |
+| img/editorial/hojas-sol | https://unsplash.com/photos (photo-1790053101987-edded0e97537) |
+| img/editorial/polvo-cuenco | https://www.pexels.com/photo/8474061/ |
+| img/editorial/te-moringa | https://www.pexels.com/photo/38343375/ |
+| img/editorial/hojas-taza | https://www.pexels.com/photo/39392011/ |
+| img/editorial/hoja-sola | https://www.pexels.com/photo/7022648/ |
+| img/editorial/textura-polvo | https://www.pexels.com/photo/11664114/ |
+| img/editorial/capsulas | https://unsplash.com/photos (photo-1664956618021-73c47736845e) |
+| img/ingredientes/moringa | https://www.pexels.com/photo/30726910/ |
+| img/ingredientes/curcuma | https://unsplash.com/photos (photo-1615485500834-bc10199bc727) |
+| img/ingredientes/jengibre | https://unsplash.com/photos (photo-1630623093145-f606591c2546) |
+| img/ingredientes/pimienta | https://unsplash.com/photos (photo-1649952052743-5e8f37c348c5) |
+| img/ingredientes/ibiscus | https://unsplash.com/photos (photo-1563636680-28d36aeb83a4) |
+| img/ingredientes/te-verde | https://unsplash.com/photos (photo-1760074057726-53a88633cf67) |
 
-La vitamina C, el magnesio y el zinc no usan foto: muestran un recuadro con su símbolo.
+Licencias: https://www.pexels.com/license/ y https://unsplash.com/license

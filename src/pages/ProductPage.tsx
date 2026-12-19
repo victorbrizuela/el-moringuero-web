@@ -188,7 +188,7 @@ export function ProductPage() {
               <Link to="/nosotros" className="enlace w-fit text-lima hover:!text-papel">Conocé el campo</Link>
             </div>
             <div className="foto-ambiente min-h-[20rem]">
-              <img src={asset('img/cultivo/surcos.webp')} srcSet={srcSet('img/cultivo/surcos.webp')} sizes={sizes.half} alt="Surcos de moringa en el campo" loading="lazy" />
+              <img src={asset('img/editorial/hojas-oscuras.webp')} srcSet={srcSet('img/editorial/hojas-oscuras.webp')} sizes={sizes.half} alt="Hojas de moringa a contraluz" loading="lazy" />
             </div>
           </section>
         </>

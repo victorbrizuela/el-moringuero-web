@@ -13,13 +13,13 @@ const steps: { icon: IconName; title: string; text: string }[] = [
 export function FarmStory() {
   return (
     <section className="grid bg-verde-oscuro text-papel md:grid-cols-2">
-      <div className="foto-ambiente min-h-[20rem] md:min-h-[34rem]">
-        <img src={asset('img/cultivo/surcos.webp')} srcSet={srcSet('img/cultivo/surcos.webp')} sizes={sizes.half} alt="Surcos de moringa en nuestro campo" loading="lazy" />
+      <div className="foto-ambiente aspect-[4/5] md:aspect-auto md:min-h-[44rem]">
+        <img src={asset('img/editorial/hojas-taza.webp')} srcSet={srcSet('img/editorial/hojas-taza.webp')} sizes={sizes.half} alt="Hojas de moringa sobre la mesa, junto a una taza" loading="lazy" />
       </div>
-      <div className="grid content-center gap-8 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20">
+      <div className="grid content-center gap-8 px-[clamp(1.25rem,6vw,7rem)] py-16 md:py-24">
         <div className="grid gap-4">
           <p className="rotulo !text-lima">De nuestro campo</p>
-          <h2 className="titulo-lg max-w-[18ch]">Moringa que podés rastrear hasta la planta</h2>
+          <h2 className="max-w-[14ch] font-serif text-[clamp(2.3rem,4.2vw,3.8rem)] leading-[1.05]">Moringa que podés rastrear hasta la planta</h2>
         </div>
         <ul className="grid gap-6">
           {steps.map((s) => (

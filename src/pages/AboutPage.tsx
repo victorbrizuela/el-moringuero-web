@@ -7,9 +7,9 @@ import { Process } from '@/components/home/Process'
 import { usePageTitle } from '@/lib/usePageTitle'
 
 const photos = [
-  { src: 'img/cultivo/surcos.webp', alt: 'Surcos de moringa en el campo', caption: 'Los surcos, en primavera' },
-  { src: 'img/cultivo/ejemplares-7-anios.webp', alt: 'Árboles de moringa de siete años', caption: 'Ejemplares de 7 años' },
-  { src: 'img/cultivo/ramas-cosechadas.webp', alt: 'Ramas de moringa recién cosechadas', caption: 'Ramas recién cosechadas' },
+  { src: 'img/editorial/hojas-oscuras.webp', alt: 'Hojas de moringa a contraluz', caption: 'La hoja de moringa' },
+  { src: 'img/editorial/hojas-sol.webp', alt: 'Ramas de moringa al sol', caption: 'Hoja fresca, antes de secarse' },
+  { src: 'img/editorial/polvo-cuenco.webp', alt: 'Moringa en polvo en un cuenco', caption: 'Hoja seca y molida' },
 ]
 
 export function AboutPage() {

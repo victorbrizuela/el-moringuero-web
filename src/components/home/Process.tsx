@@ -13,7 +13,7 @@ export function Process() {
   return (
     <section className="grid bg-verde-oscuro text-papel md:grid-cols-2">
       <div className="foto-ambiente min-h-[22rem] md:min-h-full">
-        <img src={asset('img/cultivo/secado.webp')} srcSet={srcSet('img/cultivo/secado.webp')} sizes={sizes.half} alt="Ramas de moringa colgadas para secar en el invernadero" loading="lazy" />
+        <img src={asset('img/editorial/hojas-sol.webp')} srcSet={srcSet('img/editorial/hojas-sol.webp')} sizes={sizes.half} alt="Ramas de moringa al sol" loading="lazy" />
       </div>
       <ol className="grid gap-2 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20">
         {processSteps.map((s, i) => (

@@ -119,8 +119,6 @@ Sin puntos. No encontré una monografía ni una declaración autorizada; se mues
 
 La página de ANMAT sobre suplementos dietarios (https://www.argentina.gob.ar/anmat/comunidad/que-son-los-suplementos-dietarios) cita la Disposición 4980/2005: la publicidad no puede atribuir "acciones y/o propiedades terapéuticas" ni decir que el producto "diagnostica, cura, calma, mitiga, alivia, previene o protege de una determinada enfermedad". Los textos de arriba hablan de funciones normales y molestias leves, no de enfermedades. Los que más se acercan al límite son los de jengibre ("náuseas de los viajes", "dolores leves de las articulaciones") y el de la cúrcuma con la digestión, porque vienen de monografías de medicamentos herbarios. Si querés ir más a lo seguro, son los primeros para suavizar.
 
-## Fotos que faltan
+## Fotos
 
-Van en `public/img/ingredientes/<id>.webp`, cuadradas de 1200 x 1200, con una copia de 600 px que termine en `-600.webp`. Después se agrega `image: 'img/ingredientes/<id>.webp'` en `src/data/ingredients.ts`.
-
-Ids: `curcuma`, `pimienta`, `jengibre`, `vitamina-c`, `magnesio`, `zinc`, `te-verde`, `ibiscus`. La moringa ya usa la foto propia.
+Las fotos de ingredientes son de stock con licencia libre (Pexels y Unsplash), con el mismo tratamiento de color. Origen de cada una en CREDITOS-FOTOS.md. Vitamina C, magnesio y zinc no llevan foto: muestran un recuadro con su símbolo.

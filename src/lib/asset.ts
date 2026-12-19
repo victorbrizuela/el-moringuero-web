@@ -3,13 +3,18 @@ export function asset(path: string) {
   return import.meta.env.BASE_URL + path.replace(/^\//, '')
 }
 
-/** Carpetas que tienen versión chica de 600 px (ver scripts/variantes.py). */
-const WITH_SMALL = ['img/productos/', 'img/cultivo/']
+/** Carpetas que tienen versión chica de 600 px (ver scripts/variantes.py y scripts/editorial.py). */
+const WITH_SMALL = ['img/productos/', 'img/cultivo/', 'img/ingredientes/', 'img/editorial/']
 
-/** srcSet con la versión de 600 px y la original, para que el navegador elija según la pantalla. */
-export function srcSet(path: string) {
+/**
+ * srcSet con la versión de 600 px y la original, para que el navegador elija según la pantalla.
+ * Con `wide`, la original mide 2000 px y además hay una de 1200 (fotos a todo el ancho).
+ */
+export function srcSet(path: string, wide = false) {
   if (!WITH_SMALL.some((dir) => path.startsWith(dir))) return undefined
-  return `${asset(path.replace(/\.webp$/, '-600.webp'))} 600w, ${asset(path)} 1200w`
+  const small = `${asset(path.replace(/\.webp$/, '-600.webp'))} 600w`
+  if (wide) return `${small}, ${asset(path.replace(/\.webp$/, '-1200.webp'))} 1200w, ${asset(path)} 2000w`
+  return `${small}, ${asset(path)} 1200w`
 }
 
 /** Tamaños típicos de las fotos en pantalla, para acompañar a srcSet. */

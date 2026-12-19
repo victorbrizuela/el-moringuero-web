@@ -6,8 +6,8 @@ export const article: Article = {
   kicker: "Nota de tapa",
   title: "¿Qué es la moringa?",
   lead: "Un árbol de hojas chiquitas que crece feliz en el calor de Misiones. Te contamos de dónde viene, a qué sabe y cómo se toma.",
-  image: "img/cultivo/hojas.webp",
-  imageAlt: "Una mano sostiene una rama de moringa en el cultivo, con la tierra colorada de fondo",
+  image: "img/editorial/hojas-sol.webp",
+  imageAlt: "Ramas de moringa al sol",
   readingTime: "3 minutos de lectura",
   blocks: [
     {
@@ -24,7 +24,7 @@ export const article: Article = {
     },
     {
       title: "Qué aporta",
-      text: "La hoja de moringa aporta proteína vegetal, vitaminas A y C, calcio, hierro y compuestos antioxidantes. Es un alimento que suma nutrientes a tu dieta."
+      text: "La hoja de moringa reúne vitaminas, ácidos fenólicos y flavonoides como la quercetina y el kaempferol. Varios de esos compuestos actúan como antioxidantes. Es una forma simple de sumar nutrientes a lo que ya comés."
     },
     {
       title: "Cómo se toma",
@@ -44,7 +44,7 @@ export const ingredients: Ingredient[] = [
     scientificName: "Moringa oleifera",
     color: "#5E9130",
     whatItIs: "La hoja seca y molida del árbol de moringa. Es la base de toda la línea y la cultivamos nosotros en Misiones.",
-    use: "Aporta proteína vegetal, vitaminas A y C, calcio y hierro. Se usa para sumar nutrientes a la alimentación de todos los días.",
+    use: "Reúne vitaminas y compuestos vegetales con acción antioxidante, como la quercetina. Se usa para sumar nutrientes a la alimentación de todos los días.",
     products: [
       "moringa-400",
       "polvo-1kg",
@@ -58,7 +58,7 @@ export const ingredients: Ingredient[] = [
     scientificName: "Curcuma longa",
     color: "#E09A1F",
     whatItIs: "Una raíz de color naranja intenso, pariente del jengibre. Su compuesto más estudiado es la curcumina.",
-    use: "La curcumina es conocida por su acción antioxidante. Se usa como acompañamiento del bienestar digestivo y articular.",
+    use: "Se usa tradicionalmente para aliviar molestias digestivas leves. En estudios con personas con dolor articular, el extracto de cúrcuma ayudó a reducir el dolor.",
     products: [
       "golden-mix-capsulas",
       "curcuma-plus",
@@ -109,7 +109,7 @@ export const ingredients: Ingredient[] = [
     scientificName: "Hibiscus sabdariffa",
     color: "#B3274C",
     whatItIs: "La flor seca del ibiscus, también llamada rosella o flor de Jamaica. Da una infusión roja y algo ácida.",
-    use: "Aporta polifenoles, que son antioxidantes de origen vegetal. En Hibiscus Complex va junto con té verde y zinc.",
+    use: "Sus flores secas se usan para preparar un té rojo y ácido. En Hibiscus Complex va junto con té verde y zinc.",
     products: [
       "hibiscus-complex"
     ]
@@ -135,7 +135,7 @@ export const recipes: Recipe[] = [
     with: "Polvo de moringa",
     time: "5 minutos",
     yields: "1 vaso",
-    image: "img/recetas/batido.webp",
+    image: "img/editorial/textura-polvo.webp",
     ingredients: [
       "1 banana madura",
       "1 vaso de leche o bebida vegetal",
@@ -156,7 +156,7 @@ export const recipes: Recipe[] = [
     with: "Moringa triturada",
     time: "2 minutos",
     yields: "1 mate",
-    image: "img/recetas/mate.webp",
+    image: "img/editorial/hojas-taza.webp",
     ingredients: [
       "Tu yerba de siempre",
       "Moringa triturada",
@@ -176,7 +176,7 @@ export const recipes: Recipe[] = [
     with: "Moringa triturada",
     time: "6 minutos",
     yields: "1 taza",
-    image: null,
+    image: "img/editorial/te-moringa.webp",
     ingredients: [
       "Moringa triturada",
       "1 taza de agua caliente",
@@ -196,7 +196,7 @@ export const recipes: Recipe[] = [
     with: "Polvo de moringa",
     time: "3 minutos",
     yields: "1 ensalada",
-    image: "img/recetas/ensalada.webp",
+    image: "img/editorial/polvo-cuenco.webp",
     ingredients: [
       "3 cucharadas de aceite de oliva",
       "Jugo de medio limón",
@@ -216,7 +216,7 @@ export const recipes: Recipe[] = [
     with: "Polvo de moringa",
     time: "Lo que lleve tu chipa",
     yields: "Una tanda",
-    image: null,
+    image: "img/editorial/hojas-sol.webp",
     ingredients: [
       "Tu receta de chipa de siempre",
       "Polvo de moringa"

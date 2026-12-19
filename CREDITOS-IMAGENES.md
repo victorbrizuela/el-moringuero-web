@@ -1,6 +1,6 @@
 # Origen de las imágenes
 
-Las fotos de producto, campo y recetas son de El Moringuero. Las de ingredientes vienen de Wikimedia Commons: autor y licencia de cada una en CREDITOS-FOTOS.md.
+Las fotos de producto son de El Moringuero. Las de portada, bandas, Nosotros, Aprendé e ingredientes son de stock con licencia libre: origen de cada una en CREDITOS-FOTOS.md. Las fotos propias del campo y de recetas quedan guardadas pero sin usar.
 
 | Carpeta | Qué son | De dónde salen |
 | --- | --- | --- |

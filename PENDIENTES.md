@@ -1,11 +1,21 @@
 # Datos pendientes
 
-Lista de lo que falta confirmar. Los precios y el contacto son de ejemplo por ahora. En el sitio, cada uno aparece con una marca amarilla "a confirmar" mientras `showPending` esté en `true` (en `src/config/site.ts`).
+## Resumen: lo que falta de Victor
+
+1. Datos para cobrar: alias, CBU, titular y banco de la cuenta, y el número de WhatsApp donde llegan pedidos y comprobantes.
+2. Links de pago de Mercado Pago, si se quieren por producto.
+3. Opiniones reales: copiar 5 o 6 de Mercado Libre con nombre y fecha (o crear la credencial de desarrollador, ver "Mercado Libre").
+4. Miligramos que faltan en las etiquetas (lista en "Por producto" e "Ingredientes").
+5. RNPA que faltan: Moringa + Vitamina C (las dos), Magnesio natural con moringa, Hibiscus Complex; verificar el de Golden Mix comprimidos.
+6. Texto de Nosotros: la historia de la familia, quiénes son y cómo empezaron.
+7. Fotos propias en buena resolución, si se quieren volver a usar fotos del campo (ver "Fotos").
+8. Dominio, Instagram y mail, si van a figurar.
+
+Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemplo por ahora. En el sitio, cada uno aparece con una marca amarilla "a confirmar" mientras `showPending` esté en `true` (en `src/config/site.ts`).
 
 ## Datos de la marca (`src/config/site.ts`)
 
 - Número de WhatsApp para recibir los pedidos (va a ser un chip nuevo; mientras tanto queda vacío).
-- Link a la tienda de Mercado Libre.
 - Zona de entrega y punto de retiro en Posadas.
 - Instagram y mail, si van a figurar.
 - Dominio (por ejemplo elmoringuero.com.ar). Con el dominio definido, poner la dirección completa en la imagen para compartir en redes (`og:image` de `index.html`).
@@ -64,15 +74,16 @@ Lista de lo que falta confirmar. Los precios y el contacto son de ejemplo por ah
 
 ## Fotos
 
-- Foto de portada en más resolución (al menos 2400 px de ancho). La actual tiene 1200 px y en pantallas grandes se ve apenas blanda.
-- Fotos de ambiente (el frasco en una escena del campo o de la cocina). Hay lugares preparados en la portada (franja debajo de los beneficios y nota de Aprendé) y en cada ficha ("Por qué elegirlo"). Para una ficha se carga en `ambientImage` del producto. Las fotos de producto de las grillas siguen limpias, sobre fondo blanco.
-- Recetas sin foto: infusión de hoja y chipa verde.
+- Desde el 19/12 la portada, Nosotros, Aprendé y las bandas usan fotos de stock con licencia libre (Pexels y Unsplash), tratadas con el mismo color con `scripts/editorial.py`. Las únicas fotos propias que quedan son las de producto. Origen de cada una en CREDITOS-FOTOS.md.
+- Las fotos propias del campo siguen en `public/img/cultivo/`, sin usar. Si se quieren volver a usar, hacen falta los originales en alta resolución (las que hay tienen 1200 px y se ven blandas y apagadas a pantalla completa).
+- Fotos de producto en escena (el frasco en la cocina o en una mesa con luz natural): es lo que más subiría la calidad. Para una ficha se carga en `ambientImage` del producto.
+- Fotos de producto nuevas, con luz pareja y sin flash: las actuales son de las publicaciones de Mercado Libre.
 - Tintura madre (todavía no hay foto).
 
 ## Mercado Libre
 
-- Link a la tienda de Mercado Libre (`site.mercadoLibreUrl`). Mientras falte, los botones llevan a una búsqueda de la marca en Mercado Libre.
-- Opiniones: copiarlas tal cual de Mercado Libre, con nombre y fecha como figuran (`src/data/reviews.ts`). Sin esos datos la sección no se muestra.
+- Opiniones: copiarlas tal cual de Mercado Libre, con nombre y fecha como figuran (`src/data/reviews.ts`). Sin esos datos la sección muestra solo el botón a la tienda.
+- Traerlas solas por la API: hace falta crear una aplicación en el portal de desarrolladores de Mercado Libre con la cuenta de la tienda. El permiso vence a las pocas horas y el código para renovarlo es de un solo uso (cada renovación da uno nuevo que hay que guardar), así que un secreto fijo en GitHub no alcanza: conviene una función en Vercel con almacenamiento propio, la misma que va a hacer falta para Correo Argentino. Fuente: developers.mercadolibre.com.co/en_us/authentication-and-authorization.
 
 ## Pagos
 
@@ -88,7 +99,7 @@ Lista de lo que falta confirmar. Los precios y el contacto son de ejemplo por ah
 
 ## Ingredientes (sección "Qué tiene adentro" de cada ficha)
 
-- Fotos de ingredientes: cúrcuma, jengibre, pimienta, té verde e ibiscus puestas (Wikimedia, ver CREDITOS-FOTOS.md).
+- Fotos de ingredientes: de stock con licencia libre (ver CREDITOS-FOTOS.md). Vitamina C, magnesio y zinc muestran un recuadro con su símbolo.
 - Mg de magnesio elemental del Citrato de Magnesio y del Magnesio natural con moringa (para confirmar que es "fuente" de magnesio).
 - Mg de vitamina C de Moringa + Vitamina C.
 - Mg de zinc y de té verde del Hibiscus Complex.
