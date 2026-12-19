@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="bg-verde text-papel/85">
       <div className="contenedor grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:py-20">
         <div className="col-span-2 grid content-start gap-5 md:col-span-1">
-          <Logo variant="claro" className="h-10 w-auto" />
+          <Logo variant="claro" className="h-20 w-auto" />
           <p className="max-w-[34ch] font-light">Moringa de cultivo propio en {site.origin}. Industria Argentina.</p>
           <p className="text-sm text-papel/60">RNE {site.rne}</p>
         </div>

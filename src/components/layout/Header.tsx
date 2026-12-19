@@ -35,7 +35,7 @@ export function Header() {
     <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${overHero ? 'text-papel' : 'border-b border-linea/70 bg-fondo/92 text-tinta backdrop-blur-md'}`}>
       <div className="contenedor flex h-16 items-center justify-between gap-6 md:h-20">
         <Link to="/" aria-label="El Moringuero, inicio" className="shrink-0">
-          <Logo variant={overHero ? 'claro' : 'color'} className="h-8 w-auto md:h-10" />
+          <Logo variant={overHero ? 'claro' : 'color'} className="h-12 w-auto md:h-16" />
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-8 text-[0.92rem] lg:flex">
