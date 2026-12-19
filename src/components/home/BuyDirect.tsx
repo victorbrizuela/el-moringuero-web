@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/ui/Reveal'
 import { Link } from 'react-router-dom'
 import { Icon, type IconName } from '@/components/ui/Icon'
 
@@ -18,11 +19,11 @@ export function BuyDirect() {
           <span className="mt-6 block text-[0.8em] leading-snug">Mejor precio pagando por transferencia<br />y te asesoramos en cada pedido</span>
         </h2>
         <ul className="grid w-full max-w-5xl grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-          {items.map((it) => (
-            <li key={it.label} className="grid justify-items-center gap-4">
+          {items.map((it, i) => (
+            <Reveal as="li" key={it.label} delay={i * 90} className="grid justify-items-center gap-4">
               <span className="grid size-24 place-items-center rounded-full bg-lima-suave text-verde md:size-28"><Icon name={it.icon} className="size-14 md:size-16" /></span>
               <span className="max-w-[14ch] text-[1.05rem] font-bold leading-snug">{it.label}</span>
-            </li>
+            </Reveal>
           ))}
         </ul>
         <Link to="/tienda" className="btn btn-primario">Armar mi pedido</Link>

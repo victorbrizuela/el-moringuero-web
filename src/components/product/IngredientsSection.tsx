@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/ui/Reveal'
 import { getIngredient } from '@/data/ingredients'
 import { asset, srcSet } from '@/lib/asset'
 import { Icon } from '@/components/ui/Icon'
@@ -69,7 +70,7 @@ function IngredientRow({ ingredient, flip, heading }: { ingredient: Ingredient; 
       <div className={`aspect-[4/3] md:aspect-auto md:min-h-[38rem] ${flip ? 'md:order-2' : ''}`}>
         <IngredientPhoto ingredient={ingredient} large />
       </div>
-      <div className="grid content-center gap-5 px-[clamp(1.25rem,6vw,7rem)] py-12 md:py-20">
+      <Reveal className="grid content-center gap-5 px-[clamp(1.25rem,6vw,7rem)] py-12 md:py-20">
         {heading ? (
           <>
             <p className="rotulo">Qué tiene adentro</p>
@@ -88,7 +89,7 @@ function IngredientRow({ ingredient, flip, heading }: { ingredient: Ingredient; 
           </p>
         )}
         <div className="max-w-[40rem]"><IngredientPoints ingredient={ingredient} firstOpen /></div>
-      </div>
+      </Reveal>
     </div>
   )
 }

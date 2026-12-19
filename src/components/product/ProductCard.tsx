@@ -14,9 +14,9 @@ export function ProductCard({ product }: { product: Product }) {
       <Link to={href} className="relative block" aria-label={product.name}>
         <ProductImage src={product.images[0]} hoverSrc={product.images[1]} alt={product.name} className="[&_img]:group-hover:scale-[1.04]" />
         {product.availability !== 'available' ? (
-          <span className="pastilla pastilla-lima absolute top-3 left-3 !normal-case">{badge[product.availability]}</span>
+          <span className="pastilla pastilla-lima absolute top-2 left-2 max-md:min-h-[1.35rem] max-md:px-2 max-md:text-[.66rem] md:top-3 md:left-3 !normal-case">{badge[product.availability]}</span>
         ) : product.featured ? (
-          <span className="pastilla pastilla-lima absolute top-3 left-3">Más elegido</span>
+          <span className="pastilla pastilla-lima absolute top-2 left-2 max-md:min-h-[1.35rem] max-md:px-2 max-md:text-[.66rem] md:top-3 md:left-3">Más elegido</span>
         ) : null}
       </Link>
       <div className="flex flex-1 flex-col gap-2 pt-5">

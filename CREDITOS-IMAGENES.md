@@ -4,8 +4,7 @@ Las fotos de producto son de El Moringuero. Las de portada, bandas, Nosotros, Ap
 
 | Carpeta | Qué son | De dónde salen |
 | --- | --- | --- |
-| `public/img/productos/` | Fotos de producto | Publicaciones de El Moringuero en Mercado Libre, normalizadas con `scripts/normalizar-fotos.py`. `moringa-400-0` es el frasco izquierdo recortado de `moringa-400-1`, para que la tarjeta muestre un solo frasco como las demás |
-| `public/img/cultivo/` | Campo, cosecha y secado | Fotos propias del cultivo en Olegario Víctor Andrade. `hojas-portada` es `hojas` con más color y contraste, para la portada |
+| `public/img/productos/` | Fotos de producto | Publicaciones de El Moringuero en Mercado Libre, preparadas con `scripts/fotos-producto.py` (fondo quitado, misma escala, sombra). `moringa-400-0` es el frasco izquierdo recortado de `moringa-400-1`, para que la tarjeta muestre un solo frasco como las demás |
 | `public/img/recetas/` | Batido, mate y ensalada | Videos propios de la marca (cuadros sacados del video) |
 | `public/img/logo/` | Logo en vector | Redibujado a partir del logo de la carta de autorización de marca (`fotos-originales/original-carta-de-marca.jpg`) |
 

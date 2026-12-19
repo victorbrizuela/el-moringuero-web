@@ -4,7 +4,7 @@ export function asset(path: string) {
 }
 
 /** Carpetas que tienen versión chica de 600 px (ver scripts/variantes.py y scripts/editorial.py). */
-const WITH_SMALL = ['img/productos/', 'img/cultivo/', 'img/ingredientes/', 'img/editorial/']
+const WITH_SMALL = ['img/productos/', 'img/ingredientes/', 'img/editorial/']
 
 /**
  * srcSet con la versión de 600 px y la original, para que el navegador elija según la pantalla.

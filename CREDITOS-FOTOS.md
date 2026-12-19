@@ -12,7 +12,6 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/editorial/polvo-cuenco | https://www.pexels.com/photo/8474061/ |
 | img/editorial/te-moringa | https://www.pexels.com/photo/38343375/ |
 | img/editorial/hojas-taza | https://www.pexels.com/photo/39392011/ |
-| img/editorial/hoja-sola | https://www.pexels.com/photo/7022648/ |
 | img/editorial/textura-polvo | https://www.pexels.com/photo/11664114/ |
 | img/editorial/capsulas | https://unsplash.com/photos (photo-1664956618021-73c47736845e) |
 | img/ingredientes/moringa | https://www.pexels.com/photo/30726910/ |

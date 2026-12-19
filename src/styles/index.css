@@ -94,10 +94,10 @@
   .enlace { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color .25s; }
   .enlace:hover { color: var(--color-terracota); }
 
-  /* Marco de foto de producto: cuadrado, fondo arena, foto centrada.
-     El blanco de la foto se funde con el arena. */
+  /* Marco de foto de producto: cuadrado y arena. Las fotos vienen con fondo transparente,
+     el producto ya ubicado sobre su línea de piso y con sombra (scripts/fotos-producto.py). */
   .marco-producto { position: relative; aspect-ratio: 1 / 1; background: var(--color-arena); overflow: hidden; isolation: isolate; }
-  .marco-producto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 6%; mix-blend-mode: multiply; transition: transform .7s var(--ease-suave); }
+  .marco-producto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .7s var(--ease-suave); }
 
   /* Lugar para una foto de ambiente (producto en contexto). Mientras no haya foto, queda el arena. */
   .foto-ambiente { position: relative; overflow: hidden; background: var(--color-arena); }

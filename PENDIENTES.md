@@ -75,7 +75,7 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 ## Fotos
 
 - Desde el 19/12 la portada, Nosotros, Aprendé y las bandas usan fotos de stock con licencia libre (Pexels y Unsplash), tratadas con el mismo color con `scripts/editorial.py`. Las únicas fotos propias que quedan son las de producto. Origen de cada una en CREDITOS-FOTOS.md.
-- Las fotos propias del campo siguen en `public/img/cultivo/`, sin usar. Si se quieren volver a usar, hacen falta los originales en alta resolución (las que hay tienen 1200 px y se ven blandas y apagadas a pantalla completa).
+- Las fotos propias del campo se sacaron del sitio (quedan en el historial del repo). Si se quieren volver a usar, hacen falta los originales en alta resolución (las que hay tienen 1200 px y se ven blandas y apagadas a pantalla completa).
 - Fotos de producto en escena (el frasco en la cocina o en una mesa con luz natural): es lo que más subiría la calidad. Para una ficha se carga en `ambientImage` del producto.
 - Fotos de producto nuevas, con luz pareja y sin flash: las actuales son de las publicaciones de Mercado Libre.
 - Tintura madre (todavía no hay foto).

@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/ui/Reveal'
 import { Link } from 'react-router-dom'
 import { site } from '@/config/site'
 import { asset, sizes, srcSet } from '@/lib/asset'
@@ -16,7 +17,7 @@ export function FarmStory() {
       <div className="foto-ambiente aspect-[4/5] md:aspect-auto md:min-h-[44rem]">
         <img src={asset('img/editorial/hojas-taza.webp')} srcSet={srcSet('img/editorial/hojas-taza.webp')} sizes={sizes.half} alt="Hojas de moringa sobre la mesa, junto a una taza" loading="lazy" />
       </div>
-      <div className="grid content-center gap-8 px-[clamp(1.25rem,6vw,7rem)] py-16 md:py-24">
+      <Reveal className="grid content-center gap-8 px-[clamp(1.25rem,6vw,7rem)] py-16 md:py-24">
         <div className="grid gap-4">
           <p className="rotulo !text-lima">De nuestro campo</p>
           <h2 className="max-w-[14ch] font-serif text-[clamp(2.3rem,4.2vw,3.8rem)] leading-[1.05]">Moringa que podés rastrear hasta la planta</h2>
@@ -33,7 +34,7 @@ export function FarmStory() {
           ))}
         </ul>
         <Link to="/nosotros" className="enlace w-fit text-lima hover:!text-papel">Conocé el campo</Link>
-      </div>
+      </Reveal>
     </section>
   )
 }

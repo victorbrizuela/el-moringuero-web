@@ -11,6 +11,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 ORIG = RAIZ / 'fotos-originales' / 'stock'
 
 # nombre: (archivo, carpeta, proporción ancho/alto, foco x, foco y, saturación, anchos)
+# Solo la portada, que va a todo el ancho, lleva la versión de 2000 px (ver srcSet con `wide`).
 FOTOS = {
     'portada':      ('px-37911579', 'editorial', 16 / 9, .55, .45, 1.08, (600, 1200, 2000)),
     'hojas-oscuras': ('px-37911594', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
@@ -18,8 +19,7 @@ FOTOS = {
     'polvo-cuenco': ('px-8474061', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
     'te-moringa':   ('px-38343375', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
     'hojas-taza':   ('px-39392011', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
-    'hoja-sola':    ('px-7022648', 'editorial', 16 / 9, .5, .5, 1.0, (600, 1200, 2000)),
-    'textura-polvo': ('px-11664114', 'editorial', 16 / 9, .5, .5, .95, (600, 1200, 2000)),
+    'textura-polvo': ('px-11664114', 'editorial', 16 / 9, .5, .5, .95, (600, 1200)),
     'capsulas':     ('un-1664956618021-73c47736845e', 'editorial', 4 / 5, .62, .55, 1.0, (600, 1200)),
     # Ingredientes, cuadradas
     'moringa':      ('px-30726910', 'ingredientes', 1, .5, .4, 1.0, (600, 1200)),
@@ -61,5 +61,5 @@ for nombre, (archivo, carpeta, prop, fx, fy, sat, anchos) in FOTOS.items():
     for ancho in anchos:
         alto = round(ancho / prop)
         sufijo = '' if ancho == mayor else f'-{ancho}'
-        im.resize((ancho, alto), Image.LANCZOS).save(destino / f'{nombre}{sufijo}.webp', 'WEBP', quality=82)
+        im.resize((ancho, alto), Image.LANCZOS).save(destino / f'{nombre}{sufijo}.webp', 'WEBP', quality=80, method=6)
     print(nombre, im.size)

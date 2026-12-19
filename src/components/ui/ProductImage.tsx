@@ -1,6 +1,6 @@
 import { asset, sizes, srcSet } from '@/lib/asset'
 
-/** Foto de producto en marco cuadrado uniforme. Todas las fotos vienen normalizadas a 1200 x 1200. */
+/** Foto de producto en marco cuadrado uniforme. Todas las fotos vienen a 1200 x 1200, con fondo transparente y sombra. */
 export function ProductImage({ src, hoverSrc, alt, className = '', eager = false, size = sizes.quarter }: { src?: string; hoverSrc?: string; alt: string; className?: string; eager?: boolean; size?: string }) {
   return (
     <div className={`marco-producto ${className}`}>

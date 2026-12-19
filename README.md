@@ -72,21 +72,20 @@ src/
   router.tsx            Rutas
 public/img/             Fotos ya normalizadas, cada una con su versión chica (-600) para celulares
 public/og.jpg           Imagen que aparece al compartir el link
-scripts/normalizar-fotos.py   Deja todas las fotos de producto cuadradas, centradas y del mismo tamaño
+scripts/fotos-producto.py     Recorta las fotos de producto, las pone a la misma escala y les agrega sombra
 scripts/variantes.py    Genera las versiones chicas de las fotos
 fotos-originales/       Fotos de producto sin tocar
 ```
 
 ### Fotos de producto
 
-Todas las fotos de producto pasan por `scripts/normalizar-fotos.py`: se recorta el fondo sobrante, se escala el producto para que entre en el 80 % de un cuadrado de 1200 x 1200 y se centra. Así un frasco solo queda siempre con la misma altura y nada queda corrido. En el sitio se muestran siempre en el mismo marco cuadrado (`.marco-producto`), y el fondo blanco de la foto se funde con el color de la tarjeta.
+Todas las fotos de producto pasan por `scripts/fotos-producto.py`: se saca el fondo (las de fondo blanco se recortan solas), se escala el producto con la misma regla para todas (alto máximo 76 % y ancho máximo 86 % de un cuadrado de 1200 x 1200), se apoya sobre la misma línea de piso y se le agrega una sombra suave de contacto. Salen con fondo transparente, así el color lo pone el sitio: el marco `.marco-producto` es siempre arena. El script ya escribe la versión de 600 px.
 
 Para sumar una foto nueva:
 
 ```bash
 cp nueva-foto.webp fotos-originales/productos/
-python3 scripts/normalizar-fotos.py fotos-originales/productos public/img/productos
-python3 scripts/variantes.py public/img/productos
+python3 scripts/fotos-producto.py fotos-originales/productos public/img/productos
 ```
 
 y agregar la ruta en `images` del producto, en `src/data/products.ts`. La primera foto de la lista es la de la tarjeta.

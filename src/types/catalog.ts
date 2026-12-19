@@ -37,7 +37,7 @@ export interface Product {
   price: number | null
   availability: Availability
   featured: boolean
-  /** La primera foto es la que se usa en la tarjeta. Todas son cuadradas (ver scripts/normalizar-fotos.py). */
+  /** La primera foto es la que se usa en la tarjeta. Todas son cuadradas y con fondo transparente (ver scripts/fotos-producto.py). */
   images: string[]
   /** Foto de ambiente (el producto en una escena). Si falta, la ficha usa una foto del campo. */
   ambientImage?: string

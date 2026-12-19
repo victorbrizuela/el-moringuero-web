@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/ui/Reveal'
 import { Link } from 'react-router-dom'
 import { needs } from '@/data/taxonomy'
 import { productsByNeed, isPurchasable } from '@/lib/catalog'
@@ -14,11 +15,11 @@ export function NeedTiles() {
           <h2 className="titulo-lg">¿Qué estás buscando?</h2>
         </div>
         <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-6 lg:grid-cols-4">
-          {needs.map((need) => {
+          {needs.map((need, i) => {
             const list = productsByNeed(need.id).filter(isPurchasable)
             const cover = list.find((p) => p.featured) ?? list[0]
             return (
-              <li key={need.id}>
+              <Reveal as="li" key={need.id} delay={i * 90}>
                 <Link to={`/tienda?para=${need.id}`} className="group grid gap-3">
                   <ProductImage src={cover?.images[0]} alt="" className="rounded-2xl [&_img]:group-hover:scale-[1.04]" />
                   <h3 className="flex items-center justify-between gap-3 text-[1.1rem] leading-snug font-bold group-hover:underline md:text-[1.2rem]">
@@ -27,7 +28,7 @@ export function NeedTiles() {
                   </h3>
                   <p className="text-[0.95rem] text-suave">{need.description}</p>
                 </Link>
-              </li>
+              </Reveal>
             )
           })}
         </ul>
