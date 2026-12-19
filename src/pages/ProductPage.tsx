@@ -19,8 +19,9 @@ import { useCart } from '@/state/cart'
 import type { Product } from '@/types/catalog'
 import { NotFoundPage } from './NotFoundPage'
 import { StickyBuyBar } from '@/components/product/StickyBuyBar'
+import { IngredientsSection } from '@/components/product/IngredientsSection'
 
-const hasMoringa = (p: Product) => p.composition.some((c) => /moringa/i.test(c.ingredient))
+const hasMoringa = (p: Product) => p.ingredients.includes('moringa')
 
 export function ProductPage() {
   const { slug = '' } = useParams()
@@ -32,22 +33,35 @@ export function ProductPage() {
   const related = relatedProducts(product)
   const badges = productBadges(product)
   const moringa = hasMoringa(product)
-  const ambient = product.ambientImage ?? (moringa ? 'img/cultivo/hojas.webp' : 'img/cultivo/surcos.webp')
+  const ambient = product.ambientImage
   const dose = doseText(product)
   const days = supplyDaysText(product)
   const countable = ['comprimido', 'cápsula', 'gota'].includes(product.unit)
+  const summary = (
+    <div className="grid gap-2 text-[1.05rem]">
+      <p>{product.summary}</p>
+      {((dose && countable) || days) && (
+        <p>
+          {dose && countable && <>{dose === '1' ? 'Se toma' : 'Se toman'} <strong>{dose} {dose === '1' ? product.unit : `${product.unit}s`}</strong> por día. </>}
+          {days && <>Un envase rinde <strong>{days} días</strong>.</>}
+        </p>
+      )}
+      {product.supplyText && !days && <p className="text-suave">{product.supplyText}</p>}
+    </div>
+  )
   const badge = product.availability === 'out-of-stock' ? 'Sin stock' : product.availability === 'coming-soon' ? 'Próximamente' : product.featured ? 'Más elegido' : undefined
 
   return (
     <>
-      <section className="contenedor grid gap-8 pt-6 pb-16 md:grid-cols-[1.05fr_1fr] md:gap-14 md:pt-10 md:pb-24 lg:gap-20">
+      {/* Primera pantalla: todo lo necesario para comprar. Lo demás va debajo. */}
+      <section className="contenedor grid gap-5 pt-4 pb-14 md:grid-cols-[1.05fr_1fr] md:gap-14 md:pt-8 md:pb-20 lg:gap-20">
         <div className="md:sticky md:top-28 md:self-start">
           <Gallery images={product.images} alt={product.name} badge={badge} />
         </div>
 
-        <div className="grid content-start gap-6">
-          <div className="grid gap-3">
-            <nav aria-label="Ruta" className="flex flex-wrap items-center gap-1.5 text-[0.92rem]">
+        <div className="grid content-start gap-4 md:gap-5">
+          <div className="grid gap-2 md:gap-3">
+            <nav aria-label="Ruta" className="hidden flex-wrap items-center gap-1.5 text-[0.92rem] md:flex">
               <Link to="/" className="hover:underline">Inicio</Link>
               <span aria-hidden="true">/</span>
               <Link to="/tienda" className="hover:underline">Productos</Link>
@@ -55,28 +69,15 @@ export function ProductPage() {
               <span>{product.name}</span>
             </nav>
             <h1 className="titulo-lg">{product.name}</h1>
-            {product.needs[0] && (
-              <Link to={`/tienda?para=${product.needs[0]}`} className="pastilla pastilla-menta w-fit">{needName(product.needs[0])}</Link>
-            )}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="chip !min-h-8 max-md:!text-[0.85rem]" aria-label="Presentación">{product.presentation}</span>
+              {product.needs[0] && (
+                <Link to={`/tienda?para=${product.needs[0]}`} className="pastilla pastilla-menta">{needName(product.needs[0])}</Link>
+              )}
+            </div>
           </div>
 
-          <hr className="border-dorado" />
-
-          <div className="grid gap-3 text-[1.05rem]">
-            <p>{product.summary}</p>
-            {((dose && countable) || days) && (
-              <p>
-                {dose && countable && <>Se toman <strong>{dose} {product.unit}s</strong> por día. </>}
-                {days && <>Un envase rinde <strong>{days} días</strong>.</>}
-              </p>
-            )}
-            {product.supplyText && !days && <p className="text-suave">{product.supplyText}</p>}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="rotulo !text-[0.78rem]">Presentación</span>
-            <span className="chip" aria-current="true">{product.presentation}</span>
-          </div>
+          <div className="hidden md:block">{summary}</div>
 
           {product.availability === 'available' && <PaymentChoice price={product.price} />}
 
@@ -87,6 +88,8 @@ export function ProductPage() {
               label={product.price !== null ? `Agregar al pedido · ${formatPrice(priceWith(product.price, payment))}` : 'Agregar al pedido'}
             />
           </div>
+
+          <div className="md:hidden">{summary}</div>
 
           {badges.length > 0 && (
             <ul className="mx-auto flex flex-wrap justify-center gap-x-8 gap-y-2" aria-label="Características">
@@ -100,10 +103,10 @@ export function ProductPage() {
           <p className="text-center font-bold">Envíos a todo el país · Retiro en Posadas</p>
           <p className="-mt-3 text-center text-[0.95rem] text-suave">¿Preferís comprar por Mercado Libre? <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace">Ver en Mercado Libre</a></p>
 
-          <div className="mt-2">
-            <details className="group border-b border-tinta/25" open>
+          <div>
+            <details className="group border-y border-tinta/25">
               <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[1rem] font-bold tracking-[0.12em] uppercase [&::-webkit-details-marker]:hidden">
-                Modo de uso e ingredientes
+                Modo de uso y composición
                 <Icon name="down" className="size-5 transition-transform duration-300 group-open:rotate-180" />
               </summary>
               <div className="grid gap-6 pb-8">
@@ -129,13 +132,17 @@ export function ProductPage() {
 
       <StickyBuyBar product={product} watchId="comprar" />
 
-      {/* Para quién es y preguntas, al lado de una foto de ambiente */}
+      <IngredientsSection product={product} />
+
+      {/* Para quién es y preguntas. La foto de ambiente aparece solo si el producto tiene una propia. */}
       {(product.forWhom.length > 0 || product.faq.length > 0) && (
-        <section className="grid bg-arena md:grid-cols-2">
-          <div className="foto-ambiente min-h-[22rem] md:min-h-[36rem]">
-            <img src={asset(ambient)} srcSet={srcSet(ambient)} sizes={sizes.half} alt="" loading="lazy" />
-          </div>
-          <div className="grid content-center gap-6 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20">
+        <section className={ambient ? 'grid md:grid-cols-2' : 'seccion'}>
+          {ambient && (
+            <div className="foto-ambiente min-h-[22rem] md:min-h-[36rem]">
+              <img src={asset(ambient)} srcSet={srcSet(ambient)} sizes={sizes.half} alt="" loading="lazy" />
+            </div>
+          )}
+          <div className={ambient ? 'grid content-center gap-6 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20' : 'contenedor grid max-w-[52rem] gap-6'}>
             <h2 className="titulo-lg">Por qué elegirlo</h2>
             {product.forWhom.length > 0 && (
               <ul className="grid gap-3">

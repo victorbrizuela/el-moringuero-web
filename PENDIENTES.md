@@ -85,3 +85,11 @@ Lista de lo que falta confirmar. Los precios y el contacto son de ejemplo por ah
 
 - **Envíos con Correo Argentino:** cotizar el envío real en el pedido con la cuenta de Correo Argentino de la empresa (sin Tiendanube ni Shopify), y si se puede, que el Correo genere la etiqueta. Necesita un servidor chico (función en Vercel) con las credenciales cargadas como variables de entorno; nunca en este repositorio, que es público. Datos que van a hacer falta: código postal de origen, peso y medidas de cada producto y de la caja, y las credenciales de la API de Correo Argentino. Revisar la documentación oficial de la API antes de armarlo.
 - **Editor visual:** una sección donde se puedan cambiar textos, fotos y el orden de los bloques sin tocar código. No es prioridad.
+
+## Ingredientes (sección "Qué tiene adentro" de cada ficha)
+
+- Fotos de cada ingrediente solo: ver la lista y el formato al final de FUENTES-INGREDIENTES.md.
+- Mg de magnesio elemental del Citrato de Magnesio y del Magnesio natural con moringa (para confirmar que es "fuente" de magnesio).
+- Mg de vitamina C de Moringa + Vitamina C.
+- Mg de zinc y de té verde del Hibiscus Complex.
+- Mg de cúrcuma y de jengibre del Golden Mix en cápsulas.

@@ -25,6 +25,9 @@ export const products: Product[] = [
     dailyDose: 2,
     daysSupply: 90,
     supplyText: "180 comprimidos, 2 por día, 90 días",
+    ingredients: [
+      "moringa"
+    ],
     composition: [
       {
         ingredient: "Hoja de Moringa oleifera",
@@ -89,6 +92,13 @@ export const products: Product[] = [
     daysSupply: 60,
     daysSupplyMax: 90,
     supplyText: "180 cápsulas, 2 a 3 por día, 60 a 90 días",
+    ingredients: [
+      "curcuma",
+      "jengibre",
+      "moringa",
+      "pimienta",
+      "vitamina-c"
+    ],
     composition: [
       {
         ingredient: "Cúrcuma (Curcuma longa)",
@@ -131,10 +141,6 @@ export const products: Product[] = [
     ],
     faq: [
       {
-        q: "¿Por qué tiene pimienta negra?",
-        a: "La piperina de la pimienta negra mejora la absorción de la curcumina, el compuesto más estudiado de la cúrcuma."
-      },
-      {
         q: "¿Cuánto dura?",
         a: "Entre 60 y 90 días, según tomes 3 o 2 cápsulas por día."
       },
@@ -173,6 +179,10 @@ export const products: Product[] = [
     dailyDose: 2,
     daysSupply: 90,
     supplyText: "180 comprimidos, 2 por día, 90 días",
+    ingredients: [
+      "moringa",
+      "vitamina-c"
+    ],
     composition: [
       {
         ingredient: "Hoja de Moringa oleifera",
@@ -236,6 +246,10 @@ export const products: Product[] = [
     dailyDose: 3,
     daysSupply: 30,
     supplyText: "90 cápsulas, 3 por día, 30 días",
+    ingredients: [
+      "moringa",
+      "vitamina-c"
+    ],
     composition: [
       {
         ingredient: "Hoja de Moringa oleifera",
@@ -298,6 +312,12 @@ export const products: Product[] = [
     dailyDose: 2,
     daysSupply: 45,
     supplyText: "90 cápsulas, 2 por día, 45 días",
+    ingredients: [
+      "curcuma",
+      "pimienta",
+      "moringa",
+      "vitamina-c"
+    ],
     composition: [
       {
         ingredient: "Cúrcuma (Curcuma longa)",
@@ -338,10 +358,6 @@ export const products: Product[] = [
         a: "136 mg tomando 2 cápsulas."
       },
       {
-        q: "¿Por qué tiene pimienta negra?",
-        a: "La piperina de la pimienta negra mejora la absorción de la curcumina."
-      },
-      {
         q: "¿En qué se diferencia del Golden Mix?",
         a: "Cúrcuma Plus tiene cuatro ingredientes. Golden Mix suma jengibre."
       }
@@ -375,6 +391,9 @@ export const products: Product[] = [
     dailyDose: 1,
     daysSupply: 90,
     supplyText: "90 cápsulas, 1 por día, 90 días",
+    ingredients: [
+      "magnesio"
+    ],
     composition: [
       {
         ingredient: "Citrato de magnesio",
@@ -399,10 +418,6 @@ export const products: Product[] = [
       {
         q: "¿Cuánto dura?",
         a: "90 días tomando 1 cápsula por día."
-      },
-      {
-        q: "¿Para qué sirve el magnesio?",
-        a: "El magnesio contribuye al funcionamiento normal de los músculos y del sistema nervioso."
       }
     ],
     rnpa: "14267095",
@@ -433,6 +448,10 @@ export const products: Product[] = [
     dailyDose: null,
     daysSupply: null,
     supplyText: "",
+    ingredients: [
+      "magnesio",
+      "moringa"
+    ],
     composition: [
       {
         ingredient: "Hoja de Moringa oleifera",
@@ -455,10 +474,6 @@ export const products: Product[] = [
       "Preferís comprimidos."
     ],
     faq: [
-      {
-        q: "¿Para qué sirve el magnesio?",
-        a: "El magnesio contribuye al funcionamiento normal de los músculos y del sistema nervioso, y ayuda a disminuir el cansancio."
-      }
     ],
     rnpa: "",
     related: [
@@ -492,6 +507,11 @@ export const products: Product[] = [
     dailyDose: null,
     daysSupply: null,
     supplyText: "",
+    ingredients: [
+      "ibiscus",
+      "te-verde",
+      "zinc"
+    ],
     composition: [
       {
         ingredient: "Flor de ibiscus",
@@ -520,10 +540,6 @@ export const products: Product[] = [
       "Querés sumar zinc a tu día."
     ],
     faq: [
-      {
-        q: "¿Qué aporta cada ingrediente?",
-        a: "El hibiscus y el té verde aportan polifenoles. El zinc contribuye al funcionamiento normal del sistema inmune."
-      }
     ],
     rnpa: "",
     related: [
@@ -556,6 +572,9 @@ export const products: Product[] = [
     dailyDose: 1,
     daysSupply: 333,
     supplyText: "1 kg, 3 g por día, 333 porciones",
+    ingredients: [
+      "moringa"
+    ],
     composition: [
       {
         ingredient: "Hoja de Moringa oleifera en polvo",
@@ -616,6 +635,9 @@ export const products: Product[] = [
     dailyDose: 1,
     daysSupply: 13,
     supplyText: "40 g, 3 g por día, 13 porciones",
+    ingredients: [
+      "moringa"
+    ],
     composition: [
       {
         ingredient: "Hoja de Moringa oleifera en polvo",
@@ -666,6 +688,9 @@ export const products: Product[] = [
     dailyDose: null,
     daysSupply: null,
     supplyText: "",
+    ingredients: [
+      "moringa"
+    ],
     composition: [
       {
         ingredient: "Hoja de Moringa oleifera triturada",
@@ -717,6 +742,13 @@ export const products: Product[] = [
     dailyDose: 3,
     daysSupply: 60,
     supplyText: "180 comprimidos, 3 por día, 60 días",
+    ingredients: [
+      "curcuma",
+      "vitamina-c",
+      "jengibre",
+      "moringa",
+      "pimienta"
+    ],
     composition: [
       {
         ingredient: "Cúrcuma (Curcuma longa)",
@@ -780,6 +812,9 @@ export const products: Product[] = [
     dailyDose: 2,
     daysSupply: 135,
     supplyText: "270 comprimidos, 2 por día, 135 días",
+    ingredients: [
+      "moringa"
+    ],
     composition: [
       {
         ingredient: "Hoja de Moringa oleifera",
@@ -833,6 +868,13 @@ export const products: Product[] = [
     dailyDose: null,
     daysSupply: null,
     supplyText: "La moringa rinde 90 días con 2 comprimidos por día. El Golden Mix rinde de 30 a 45 días con 2 a 3 cápsulas por día.",
+    ingredients: [
+      "moringa",
+      "curcuma",
+      "jengibre",
+      "pimienta",
+      "vitamina-c"
+    ],
     composition: [
       {
         ingredient: "Hoja de Moringa oleifera (comprimidos)",
@@ -889,6 +931,9 @@ export const products: Product[] = [
     dailyDose: null,
     daysSupply: null,
     supplyText: "",
+    ingredients: [
+      "moringa"
+    ],
     composition: [],
     servingText: "",
     compositionNotes: "",

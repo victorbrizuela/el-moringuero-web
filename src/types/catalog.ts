@@ -1,3 +1,4 @@
+import type { IngredientId } from './ingredients'
 export type NeedId = 'energia' | 'digestion' | 'descanso' | 'cocinar'
 export type FormatId = 'comprimidos' | 'capsulas' | 'polvo' | 'hoja' | 'tintura' | 'pack'
 export type Availability = 'available' | 'out-of-stock' | 'coming-soon'
@@ -48,6 +49,8 @@ export interface Product {
   daysSupply: number | null
   daysSupplyMax?: number
   supplyText: string
+  /** Ingredientes en el orden de la etiqueta. Cada uno se muestra en la ficha con su foto y qué aporta (src/data/ingredients.ts). */
+  ingredients: IngredientId[]
   composition: CompositionRow[]
   servingText: string
   compositionNotes: string

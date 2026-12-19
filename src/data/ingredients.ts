@@ -1,0 +1,237 @@
+// Qué aporta cada ingrediente. Cada punto tiene que estar respaldado por la fuente que lo acompaña.
+// Regla: se puede decir "ayuda a", "contribuye a", "acompaña"; no se dice que cura ni que trata enfermedades.
+// Las fuentes completas, con el pasaje citado y las observaciones de dosis, están en FUENTES-INGREDIENTES.md.
+import type { Ingredient, IngredientId, IngredientSource } from '@/types/ingredients'
+
+const fuentes = {
+  moringaRevision: {
+    label: 'Vergara-Jiménez y otros, Antioxidants, 2017',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5745501/',
+    quote: '',
+  },
+  emaCurcuma: {
+    label: 'Agencia Europea de Medicamentos, monografía de Curcuma longa',
+    url: 'https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-curcuma-longa-l-rhizoma-revision-1_en.pdf',
+    quote: 'relief of digestive disturbances, such as feelings of fullness, slow digestion and flatulence',
+  },
+  piperina: {
+    label: 'Shoba y otros, Planta Medica, 1998',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/9619120/',
+    quote:
+      'in humans after a dose of 2 g curcumin alone, serum levels were either undetectable or very low. Concomitant administration of piperine 20 mg produced much higher concentrations from 0.25 to 1 h post drug',
+  },
+  emaJengibre: {
+    label: 'Agencia Europea de Medicamentos, monografía de Zingiber officinale',
+    url: 'https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-zingiber-officinale-roscoe-rhizoma-revision-1_en.pdf',
+    quote: '',
+  },
+  ue432: {
+    label: 'Reglamento (UE) 432/2012, declaraciones autorizadas',
+    url: 'https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32012R0432',
+    quote: '',
+  },
+  emaTeVerde: {
+    label: 'Agencia Europea de Medicamentos, monografía de Camellia sinensis',
+    url: 'https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-camellia-sinensis-l-kuntze-non-fermentatum-folium_en.pdf',
+    quote: 'Traditional herbal medicinal product for relief of fatigue and sensation of weakness.',
+  },
+} satisfies Record<string, IngredientSource>
+
+const con = (base: IngredientSource, quote: string): IngredientSource => ({ ...base, quote })
+
+export const ingredients: Record<IngredientId, Ingredient> = {
+  moringa: {
+    id: 'moringa',
+    name: 'Hoja de moringa',
+    detail: 'Moringa oleifera',
+    image: 'img/cultivo/hojas.webp',
+    question: '¿Por qué la hoja de moringa?',
+    intro: 'La hoja de un árbol que cultivamos, cosechamos y secamos nosotros en Misiones.',
+    points: [
+      {
+        title: 'Muchos nutrientes en una sola hoja',
+        text: 'La hoja de moringa reúne vitaminas, ácidos fenólicos y flavonoides. Entre los flavonoides se destacan la quercetina y el kaempferol.',
+        source: con(
+          fuentes.moringaRevision,
+          'numerous bioactive components, including vitamins, phenolic acids, flavonoids, isothiocyanates, tannins and saponins […] The main flavonoids found in MO leaves are myrecytin, quercetin and kaempferol',
+        ),
+      },
+      {
+        title: 'Suma antioxidantes de origen vegetal',
+        text: 'Los compuestos fenólicos de la hoja, como la quercetina, actúan como antioxidantes. Es una forma simple de sumarlos a lo que ya comés.',
+        source: con(
+          fuentes.moringaRevision,
+          'Quercetin is a strong antioxidant […] Phenolic compounds are known to act as primary antioxidants',
+        ),
+      },
+    ],
+  },
+  curcuma: {
+    id: 'curcuma',
+    name: 'Cúrcuma',
+    detail: 'Raíz de Curcuma longa',
+    question: '¿Por qué la cúrcuma?',
+    intro: 'La raíz que le da el color dorado a la mezcla.',
+    points: [
+      {
+        title: 'Acompaña la digestión',
+        text: 'Se usa tradicionalmente para aliviar molestias digestivas leves, como la sensación de pesadez, la digestión lenta y los gases.',
+        source: fuentes.emaCurcuma,
+      },
+      {
+        title: 'Rinde más junto con la pimienta negra',
+        text: 'La curcumina sola se absorbe poco. En un estudio con personas, tomarla con piperina, el compuesto de la pimienta negra, hizo que llegara mucha más curcumina a la sangre.',
+        source: fuentes.piperina,
+      },
+    ],
+  },
+  pimienta: {
+    id: 'pimienta',
+    name: 'Pimienta negra',
+    detail: 'Granos de Piper nigrum',
+    question: '¿Por qué la pimienta negra?',
+    intro: 'Está en la mezcla por la piperina, el compuesto que le da el picor.',
+    points: [
+      {
+        title: 'Ayuda a aprovechar la cúrcuma',
+        text: 'La piperina hace que el cuerpo absorba mucha más curcumina. Por eso las juntamos en la misma toma.',
+        source: fuentes.piperina,
+      },
+    ],
+  },
+  jengibre: {
+    id: 'jengibre',
+    name: 'Jengibre',
+    detail: 'Raíz de Zingiber officinale',
+    question: '¿Por qué el jengibre?',
+    intro: 'Una raíz de sabor fuerte y picante.',
+    points: [
+      {
+        title: 'Ayuda con las náuseas de los viajes',
+        text: 'Su uso para prevenir las náuseas y los vómitos del mareo en viajes está bien documentado.',
+        source: con(fuentes.emaJengibre, 'Herbal medicinal product for the prevention of nausea and vomiting in motion sickness.'),
+      },
+      {
+        title: 'Acompaña la digestión',
+        text: 'Se usa tradicionalmente para aliviar molestias digestivas leves, como la hinchazón y los gases.',
+        source: con(
+          fuentes.emaJengibre,
+          'Traditional herbal medicinal product for symptomatic treatment of mild, spasmodic gastrointestinal complaints including bloating and flatulence.',
+        ),
+      },
+      {
+        title: 'Alivia dolores leves de las articulaciones',
+        text: 'También se usa tradicionalmente para aliviar dolores articulares leves.',
+        source: con(fuentes.emaJengibre, 'Traditional herbal medicinal product used for relief of minor articular pain.'),
+      },
+    ],
+  },
+  'vitamina-c': {
+    id: 'vitamina-c',
+    name: 'Vitamina C',
+    detail: 'Ácido ascórbico',
+    question: '¿Por qué la vitamina C?',
+    intro: 'Va en una cantidad medida en cada toma.',
+    points: [
+      {
+        title: 'Contribuye a las defensas',
+        text: 'La vitamina C contribuye al funcionamiento normal del sistema inmunitario.',
+        source: con(fuentes.ue432, 'Vitamin C contributes to the normal function of the immune system'),
+      },
+      {
+        title: 'Ayuda a reducir el cansancio',
+        text: 'Contribuye a disminuir el cansancio y la fatiga.',
+        source: con(fuentes.ue432, 'Vitamin C contributes to the reduction of tiredness and fatigue'),
+      },
+      {
+        title: 'Piel, encías y huesos',
+        text: 'Contribuye a la formación normal de colágeno, que hace falta para el buen estado de la piel, las encías y los huesos.',
+        source: con(
+          fuentes.ue432,
+          'Vitamin C contributes to normal collagen formation for the normal function of skin / gums / bones',
+        ),
+      },
+    ],
+  },
+  magnesio: {
+    id: 'magnesio',
+    name: 'Magnesio',
+    detail: 'Mineral',
+    question: '¿Por qué el magnesio?',
+    intro: 'Un mineral que el cuerpo usa todos los días.',
+    points: [
+      {
+        title: 'Ayuda a reducir el cansancio',
+        text: 'El magnesio contribuye a disminuir el cansancio y la fatiga.',
+        source: con(fuentes.ue432, 'Magnesium contributes to a reduction of tiredness and fatigue'),
+      },
+      {
+        title: 'Músculos y nervios',
+        text: 'Contribuye al funcionamiento normal de los músculos y del sistema nervioso.',
+        source: con(
+          fuentes.ue432,
+          'Magnesium contributes to normal muscle function / Magnesium contributes to normal functioning of the nervous system',
+        ),
+      },
+      {
+        title: 'Huesos y dientes',
+        text: 'Contribuye a mantener los huesos y los dientes en condiciones normales.',
+        source: con(
+          fuentes.ue432,
+          'Magnesium contributes to the maintenance of normal bones / Magnesium contributes to the maintenance of normal teeth',
+        ),
+      },
+    ],
+  },
+  zinc: {
+    id: 'zinc',
+    name: 'Zinc',
+    detail: 'Mineral',
+    question: '¿Por qué el zinc?',
+    intro: 'Un mineral que el cuerpo usa todos los días, en poca cantidad.',
+    points: [
+      {
+        title: 'Contribuye a las defensas',
+        text: 'El zinc contribuye al funcionamiento normal del sistema inmunitario.',
+        source: con(fuentes.ue432, 'Zinc contributes to the normal function of the immune system'),
+      },
+      {
+        title: 'Piel, pelo y uñas',
+        text: 'Contribuye a mantener la piel, el pelo y las uñas en condiciones normales.',
+        source: con(
+          fuentes.ue432,
+          'Zinc contributes to the maintenance of normal skin / normal hair / normal nails',
+        ),
+      },
+      {
+        title: 'Protege las células',
+        text: 'Contribuye a proteger las células frente al daño oxidativo.',
+        source: con(fuentes.ue432, 'Zinc contributes to the protection of cells from oxidative stress'),
+      },
+    ],
+  },
+  'te-verde': {
+    id: 'te-verde',
+    name: 'Té verde',
+    detail: 'Hoja de Camellia sinensis sin fermentar',
+    question: '¿Por qué el té verde?',
+    intro: 'La misma hoja del té, sin fermentar.',
+    points: [
+      {
+        title: 'Ayuda con el cansancio',
+        text: 'Se usa tradicionalmente para aliviar el cansancio y la sensación de debilidad.',
+        source: fuentes.emaTeVerde,
+      },
+    ],
+  },
+  ibiscus: {
+    id: 'ibiscus',
+    name: 'Flor de ibiscus',
+    detail: 'Hibiscus sabdariffa',
+    question: '¿Por qué el ibiscus?',
+    intro: 'La flor roja que también se usa para preparar infusiones.',
+    points: [],
+  },
+}
+
+export const getIngredient = (id: IngredientId) => ingredients[id]
