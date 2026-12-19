@@ -18,6 +18,11 @@ function IngredientPhoto({ ingredient, large = false }: { ingredient: Ingredient
           decoding="async"
           className="absolute inset-0 size-full object-cover"
         />
+      ) : ingredient.symbol ? (
+        <div className="absolute inset-0 grid place-content-center bg-verde-oscuro text-center text-papel" aria-hidden="true">
+          <span className={`font-serif leading-none ${large ? 'text-[9rem]' : 'text-[2.6rem] md:text-[4.5rem]'}`}>{ingredient.symbol}</span>
+          <span className={`rotulo !text-lima ${large ? 'mt-4' : 'mt-1 !text-[0.6rem] md:!text-[0.7rem]'}`}>{ingredient.name}</span>
+        </div>
       ) : (
         <div className="absolute inset-0 grid place-content-center gap-1 p-3 text-center" aria-hidden="true">
           <Icon name="sprout" className={`mx-auto text-dorado ${large ? 'size-10' : 'size-6 md:size-8'}`} />

@@ -83,6 +83,15 @@ export const ingredients: Record<IngredientId, Ingredient> = {
         text: 'La curcumina sola se absorbe poco. En un estudio con personas, tomarla con piperina, el compuesto de la pimienta negra, hizo que llegara mucha más curcumina a la sangre.',
         source: fuentes.piperina,
       },
+      {
+        title: 'Acompaña a las articulaciones',
+        text: 'En varios ensayos con personas con dolor articular, el extracto de cúrcuma ayudó a reducir el dolor.',
+        source: {
+          label: 'Daily, Yang y Park, Journal of Medicinal Food, 2016',
+          url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5003001/',
+          quote: 'these RCTs provide scientific evidence that supports the efficacy of turmeric extract (about 1000 mg/day of curcumin)',
+        },
+      },
     ],
   },
   pimienta: {
@@ -130,6 +139,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     id: 'vitamina-c',
     name: 'Vitamina C',
     detail: 'Ácido ascórbico',
+    symbol: 'C',
     question: '¿Por qué la vitamina C?',
     intro: 'Va en una cantidad medida en cada toma.',
     points: [
@@ -157,6 +167,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     id: 'magnesio',
     name: 'Magnesio',
     detail: 'Mineral',
+    symbol: 'Mg',
     question: '¿Por qué el magnesio?',
     intro: 'Un mineral que el cuerpo usa todos los días.',
     points: [
@@ -187,6 +198,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     id: 'zinc',
     name: 'Zinc',
     detail: 'Mineral',
+    symbol: 'Zn',
     question: '¿Por qué el zinc?',
     intro: 'Un mineral que el cuerpo usa todos los días, en poca cantidad.',
     points: [
