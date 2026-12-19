@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { reviews } from '@/data/reviews'
+import { mercadoLibreLink } from '@/config/site'
 import { getProduct } from '@/lib/catalog'
 import { Reveal } from '@/components/ui/Reveal'
 
@@ -7,7 +8,20 @@ import { Reveal } from '@/components/ui/Reveal'
 export function Reviews() {
   // Solo se muestran opiniones copiadas de Mercado Libre con nombre y fecha; sin eso parecen inventadas.
   const real = reviews.filter((r) => r.author && r.date)
-  if (real.length === 0) return null
+  if (real.length === 0) {
+    // Mientras no estén copiadas, se manda a leerlas en la tienda de Mercado Libre.
+    return (
+      <section className="seccion lisa">
+        <div className="contenedor flex flex-col items-start justify-between gap-5 border-y border-linea py-10 md:flex-row md:items-center">
+          <div className="grid gap-2">
+            <p className="rotulo">Opiniones de compradores</p>
+            <h2 className="titulo-md">Leé lo que dicen quienes ya nos compraron</h2>
+          </div>
+          <a href={mercadoLibreLink} target="_blank" rel="noopener" className="btn btn-contorno">Ver opiniones en Mercado Libre</a>
+        </div>
+      </section>
+    )
+  }
   return (
     <section className="seccion">
       <div className="contenedor">

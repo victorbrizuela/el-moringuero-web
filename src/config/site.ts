@@ -13,7 +13,7 @@ export const site = {
   instagram: '',
   email: '',
   /** Link a la tienda de Mercado Libre. Mientras esté vacío se usa una búsqueda de la marca (ver mercadoLibreLink). */
-  mercadoLibreUrl: '',
+  mercadoLibreUrl: 'https://www.mercadolibre.com.ar/pagina/elmoringuero2048',
   deliveryArea: '',
   pickupPoint: '',
   paymentMethods: ['Mercado Pago', 'transferencia', 'efectivo al retirar'],
