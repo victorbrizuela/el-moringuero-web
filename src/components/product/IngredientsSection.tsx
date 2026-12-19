@@ -8,7 +8,7 @@ import type { Product } from '@/types/catalog'
 function IngredientPhoto({ ingredient, large = false }: { ingredient: Ingredient; large?: boolean }) {
   const credit = large && ingredient.image ? ingredient.credit : undefined
   return (
-    <figure className={`relative aspect-square overflow-hidden bg-arena ${large ? 'rounded-none md:aspect-auto md:h-full' : 'rounded-xl'}`}>
+    <figure className={`relative overflow-hidden bg-arena ${large ? 'size-full' : 'aspect-square rounded-xl'}`}>
       {ingredient.image ? (
         <img
           src={asset(ingredient.image)}
@@ -62,58 +62,64 @@ function IngredientPoints({ ingredient, firstOpen }: { ingredient: Ingredient; f
   )
 }
 
+/** Un ingrediente por fila: foto grande de un lado y, del otro, nombre, presentación y lo que aporta. */
+function IngredientRow({ ingredient, flip, heading }: { ingredient: Ingredient; flip: boolean; heading?: string }) {
+  return (
+    <div className="grid md:grid-cols-2">
+      <div className={`aspect-[4/3] md:aspect-auto md:min-h-[38rem] ${flip ? 'md:order-2' : ''}`}>
+        <IngredientPhoto ingredient={ingredient} large />
+      </div>
+      <div className="grid content-center gap-5 px-[clamp(1.25rem,6vw,7rem)] py-12 md:py-20">
+        {heading ? (
+          <>
+            <p className="rotulo">Qué tiene adentro</p>
+            <h2 id="ingredientes" className="max-w-[14ch] font-serif text-[clamp(2.3rem,4.2vw,3.6rem)] leading-[1.05]">{heading}</h2>
+          </>
+        ) : (
+          <div className="grid gap-2">
+            <h3 className="font-serif text-[clamp(2rem,3.4vw,3rem)] leading-[1.05]">{ingredient.name}</h3>
+            <p className="text-[0.85rem] tracking-[0.12em] text-suave uppercase">{ingredient.detail}</p>
+          </div>
+        )}
+        <p className="bajada max-w-[44ch]">{ingredient.intro}</p>
+        {ingredient.image && ingredient.credit && (
+          <p className="text-[0.75rem] text-suave">
+            Foto: <a href={ingredient.credit.url} target="_blank" rel="noopener" className="hover:underline">{ingredient.credit.author}, {ingredient.credit.license}</a>
+          </p>
+        )}
+        <div className="max-w-[40rem]"><IngredientPoints ingredient={ingredient} firstOpen /></div>
+      </div>
+    </div>
+  )
+}
+
 /**
- * Qué tiene adentro cada producto: un ingrediente por fila, con su foto y lo que aporta.
- * Con un solo ingrediente se arma a dos columnas, foto a un lado y texto al otro.
+ * Qué tiene adentro cada producto: un ingrediente por fila, con su foto grande y lo que aporta,
+ * alternando el lado de la foto como en la referencia de diseño. En el celular la foto va arriba.
+ * Con un solo ingrediente, el título de la sección es la pregunta del ingrediente ("¿Por qué el magnesio?").
  */
 export function IngredientsSection({ product }: { product: Product }) {
   const list = product.ingredients.map(getIngredient)
   if (list.length === 0) return null
 
   if (list.length === 1) {
-    const ingredient = list[0]
     return (
-      <section className="grid bg-arena md:grid-cols-2" aria-labelledby="ingredientes">
-        <div className="md:min-h-[34rem]">
-          <IngredientPhoto ingredient={ingredient} large />
-        </div>
-        <div className="grid content-center gap-5 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20">
-          <p className="rotulo">Qué tiene adentro</p>
-          <h2 id="ingredientes" className="titulo-lg">{ingredient.question}</h2>
-          <p className="bajada max-w-[46ch]">{ingredient.intro}</p>
-          <IngredientPoints ingredient={ingredient} firstOpen />
-        </div>
+      <section className="bg-arena" aria-labelledby="ingredientes">
+        <IngredientRow ingredient={list[0]} flip={false} heading={list[0].question} />
       </section>
     )
   }
 
   return (
-    <section className="seccion bg-arena" aria-labelledby="ingredientes">
-      <div className="contenedor grid gap-10 md:gap-14">
-        <div className="grid gap-3">
-          <p className="rotulo">Qué tiene adentro</p>
-          <h2 id="ingredientes" className="titulo-lg">Lo que aporta cada ingrediente</h2>
-        </div>
-        <ul className="grid gap-x-14 gap-y-10 lg:grid-cols-2">
-          {list.map((ingredient) => (
-            <li key={ingredient.id} className="grid grid-cols-[6.5rem_1fr] gap-x-5 gap-y-4 md:grid-cols-[11rem_1fr] md:gap-x-8">
-              <IngredientPhoto ingredient={ingredient} />
-              <div className="grid content-start gap-1.5">
-                <h3 className="titulo-sm">{ingredient.name}</h3>
-                <p className="text-[0.85rem] tracking-[0.08em] text-suave uppercase">{ingredient.detail}</p>
-                <p className="mt-1">{ingredient.intro}</p>
-                {ingredient.image && ingredient.credit && (
-                  <p className="text-[0.75rem] text-suave">
-                    Foto: <a href={ingredient.credit.url} target="_blank" rel="noopener" className="hover:underline">{ingredient.credit.author}, {ingredient.credit.license}</a>
-                  </p>
-                )}
-              </div>
-              <div className="col-span-2 md:col-span-1 md:col-start-2">
-                <IngredientPoints ingredient={ingredient} />
-              </div>
-            </li>
-          ))}
-        </ul>
+    <section className="bg-arena" aria-labelledby="ingredientes">
+      <div className="contenedor grid gap-3 pt-20 pb-6 md:pt-28 md:pb-10">
+        <p className="rotulo">Qué tiene adentro</p>
+        <h2 id="ingredientes" className="font-serif text-[clamp(2.3rem,4.2vw,3.8rem)] leading-[1.05]">Lo que aporta cada ingrediente</h2>
+      </div>
+      <div className="grid">
+        {list.map((ingredient, i) => (
+          <IngredientRow key={ingredient.id} ingredient={ingredient} flip={i % 2 === 1} />
+        ))}
       </div>
     </section>
   )

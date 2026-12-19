@@ -97,7 +97,7 @@ Un texto vacío o un número en `null` se muestra como "a confirmar". La lista c
 
 ### Pedidos
 
-No hay pago en línea. El cliente arma el pedido y lo manda por WhatsApp con el detalle y el total. Para el resto del país, el sitio deriva a Mercado Libre.
+No hay pago en línea. El cliente arma el pedido, elige transferencia (5 % de descuento) o Mercado Pago, y lo manda por WhatsApp con el detalle y el total. También hay un link a la tienda de Mercado Libre para quien prefiera comprar ahí.
 
 ## Publicación
 
@@ -105,7 +105,22 @@ Publicado en GitHub Pages: https://victorbrizuela.github.io/el-moringuero-web/
 
 Cada cambio que se sube a `main` se publica solo, con el flujo `.github/workflows/pages.yml` (usa `npm run build:pages`, con rutas con #).
 
-Más adelante se puede pasar a **Vercel** con dominio propio: importar el repositorio en Vercel, que usa `npm run build` y `vercel.json` para las rutas limpias.
+### Vercel
+
+El mismo repositorio sirve para Vercel sin tocar nada. Las dos publicaciones conviven: GitHub Pages sigue en su dirección, con rutas con #, y Vercel publica en la raíz de su dominio con rutas limpias (`/tienda`, `/producto/moringa-400`).
+
+1. Entrar a vercel.com con la cuenta de GitHub y elegir **Add New > Project**.
+2. Importar el repositorio `el-moringuero-web`. Si no aparece, darle permiso a Vercel sobre ese repositorio en la pantalla que abre GitHub.
+3. Dejar todo como lo propone: Vercel lee `vercel.json` (framework Vite, `npm run build`, carpeta `dist`). No hace falta cargar variables de entorno para el sitio.
+4. **Deploy.** Queda en una dirección del tipo `el-moringuero-web.vercel.app`, y se vuelve a publicar solo con cada cambio en `main`.
+5. Dominio propio (opcional): en el proyecto, **Settings > Domains**, agregar el dominio y cargar en el proveedor del dominio los registros DNS que indica Vercel.
+
+Cómo se separan las dos publicaciones:
+
+- `npm run build` (Vercel): base `/` y rutas limpias. `vercel.json` manda todas las rutas a `index.html` para que la app las resuelva, y deja en caché por un año los archivos de `/assets/`, que cambian de nombre en cada build.
+- `npm run build:pages` (GitHub Pages): base relativa `./` y rutas con # (`.env.pages` define `VITE_ROUTER=hash`), porque Pages no reescribe rutas.
+
+Más adelante, las funciones con claves (cotización de Correo Argentino, opiniones de Mercado Libre) van como funciones de Vercel en una carpeta `api/`, con las claves cargadas en **Settings > Environment Variables** de Vercel, nunca en el repositorio.
 
 ## Textos
 
