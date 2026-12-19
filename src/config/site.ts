@@ -12,6 +12,7 @@ export const site = {
   whatsapp: '',
   instagram: '',
   email: '',
+  /** Link a la tienda de Mercado Libre. Mientras esté vacío se usa una búsqueda de la marca (ver mercadoLibreLink). */
   mercadoLibreUrl: '',
   deliveryArea: '',
   pickupPoint: '',
@@ -35,3 +36,6 @@ export const site = {
 
 export const legalNotice =
   'Suplementos dietarios. No son medicamentos. Suplementan dietas insuficientes. Consulte a su médico y/o farmacéutico. No usar en embarazo o lactancia sin indicación médica.'
+
+/** Link a Mercado Libre: el de la tienda si está cargado; si no, una búsqueda de la marca en Mercado Libre (provisorio). */
+export const mercadoLibreLink = site.mercadoLibreUrl || 'https://listado.mercadolibre.com.ar/el-moringuero'

@@ -250,6 +250,6 @@ export const generalFaq: Faq[] = [
   },
   {
     q: "¿Cómo compro?",
-    a: "Armás el pedido en la tienda y lo mandás por WhatsApp. Ahí coordinamos la entrega en Posadas y el pago. Para el resto del país, enviamos por Mercado Libre."
+    a: "Armás el pedido en la tienda y lo mandás por WhatsApp. Ahí coordinamos el pago y el envío a cualquier punto del país, o el retiro en Posadas. También podés comprarnos en Mercado Libre."
   }
 ]

@@ -7,6 +7,9 @@ export interface Review {
   /** Ficha del producto opinado */
   slug: string
   source: string
+  /** Nombre y fecha tal como figuran en Mercado Libre. Sin estos datos la opinión no se muestra. */
+  author?: string
+  date?: string
 }
 
 export interface Article {

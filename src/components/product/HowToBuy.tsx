@@ -3,7 +3,7 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 const steps: { icon: IconName; title: string; text: string }[] = [
   { icon: 'basket', title: 'Armá tu pedido', text: 'Sumá los productos que quieras desde la tienda.' },
   { icon: 'chat', title: 'Mandalo por WhatsApp', text: 'El mensaje sale armado, con el detalle, el medio de pago y el total.' },
-  { icon: 'truck', title: 'Coordinamos la entrega', text: 'Envío o retiro en Posadas. Para el resto del país, por Mercado Libre.' },
+  { icon: 'truck', title: 'Coordinamos la entrega', text: 'Enviamos a todo el país o retirás en Posadas.' },
 ]
 
 /** Cómo se compra, en tres pasos con íconos en círculos lima. */

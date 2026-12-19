@@ -16,5 +16,5 @@ export const navigation = [
 export const announcements = [
   { highlight: 'Cultivo propio', text: 'en Olegario Víctor Andrade, Misiones', to: '/nosotros' },
   { highlight: 'Transferencia con 5 % off', text: 'en todos los productos', to: '/tienda' },
-  { highlight: 'Retiro en Posadas', text: 'o envío a todo el país por Mercado Libre', to: '/contacto' },
+  { highlight: 'Envíos a todo el país', text: 'o retiro en Posadas', to: '/contacto' },
 ]

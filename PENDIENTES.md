@@ -69,6 +69,11 @@ Lista de lo que falta confirmar. Los precios y el contacto son de ejemplo por ah
 - Recetas sin foto: infusión de hoja y chipa verde.
 - Tintura madre (todavía no hay foto).
 
+## Mercado Libre
+
+- Link a la tienda de Mercado Libre (`site.mercadoLibreUrl`). Mientras falte, los botones llevan a una búsqueda de la marca en Mercado Libre.
+- Opiniones: copiarlas tal cual de Mercado Libre, con nombre y fecha como figuran (`src/data/reviews.ts`). Sin esos datos la sección no se muestra.
+
 ## Pagos
 
 - Datos de la cuenta para transferir: alias, CBU, titular y banco (`src/config/site.ts`, `payment.transfer`). Mientras estén vacíos, el sitio muestra "a confirmar".

@@ -9,7 +9,7 @@ import { ProductImage } from '@/components/ui/ProductImage'
 import { Accordion } from '@/components/ui/Accordion'
 import { Icon } from '@/components/ui/Icon'
 import { Pending, ValueOrPending } from '@/components/ui/Pending'
-import { site } from '@/config/site'
+import { site, mercadoLibreLink } from '@/config/site'
 import { asset, sizes, srcSet } from '@/lib/asset'
 import { formatPrice } from '@/lib/format'
 import { priceWith } from '@/lib/payment'
@@ -97,7 +97,8 @@ export function ProductPage() {
           )}
 
           <hr className="border-dorado" />
-          <p className="text-center font-bold">Retiro en Posadas o envío a todo el país por Mercado Libre</p>
+          <p className="text-center font-bold">Envíos a todo el país · Retiro en Posadas</p>
+          <p className="-mt-3 text-center text-[0.95rem] text-suave">¿Preferís comprar por Mercado Libre? <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace">Ver en Mercado Libre</a></p>
 
           <div className="mt-2">
             <details className="group border-b border-tinta/25" open>

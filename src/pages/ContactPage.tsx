@@ -1,8 +1,8 @@
-import { site } from '@/config/site'
+import { site, mercadoLibreLink } from '@/config/site'
 import { whatsappLink } from '@/lib/whatsapp'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { PageHeader } from '@/components/ui/PageHeader'
-import { Pending, ValueOrPending } from '@/components/ui/Pending'
+import { Pending } from '@/components/ui/Pending'
 import { usePageTitle } from '@/lib/usePageTitle'
 import { HowToBuy } from '@/components/product/HowToBuy'
 import { PaymentInfo } from '@/components/product/PaymentInfo'
@@ -14,15 +14,15 @@ export function ContactPage() {
   usePageTitle('Contacto')
   const channels: { icon: IconName; title: string; body: React.ReactNode; action?: React.ReactNode }[] = [
     {
-      icon: 'pin',
-      title: 'En Posadas',
-      body: <>Armás el pedido en este sitio y lo cerramos por WhatsApp, con envío o retiro. Zona de entrega <ValueOrPending value={site.deliveryArea} />.</>,
+      icon: 'basket',
+      title: 'En esta página',
+      body: 'Armás el pedido acá y lo cerramos por WhatsApp. Enviamos a todo el país o retirás en Posadas.',
     },
     {
       icon: 'truck',
-      title: 'En el resto del país',
-      body: 'Enviamos a toda la Argentina por Mercado Libre.',
-      action: site.mercadoLibreUrl ? <a href={site.mercadoLibreUrl} target="_blank" rel="noopener" className="enlace">Ir a Mercado Libre</a> : <Pending label="link de la tienda de Mercado Libre" />,
+      title: 'En Mercado Libre',
+      body: 'También podés comprarnos en Mercado Libre.',
+      action: <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace">Ir a Mercado Libre</a>,
     },
     {
       icon: 'chat',
