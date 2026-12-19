@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { reviews } from '@/data/reviews'
 import { getProduct } from '@/lib/catalog'
-import { ProductImage } from '@/components/ui/ProductImage'
 import { Reveal } from '@/components/ui/Reveal'
 
 /** Opiniones: foto del producto arriba, la frase del comprador en negrita y un enlace al producto. */
@@ -17,10 +16,9 @@ export function Reviews() {
           {reviews.map((r, i) => {
             const p = getProduct(r.slug)
             return (
-              <Reveal as="figure" key={i} delay={i * 80} className="flex flex-col">
-                <ProductImage src={p?.images[0]} alt={r.product} />
-                <blockquote className="pt-5 text-[1.25rem] leading-snug font-bold">“{r.text}”</blockquote>
-                <figcaption className="mt-5 flex items-center gap-3">
+              <Reveal as="figure" key={i} delay={i * 80} className="flex h-full flex-col bg-arena p-7 md:p-8">
+                <blockquote className="font-serif text-[1.7rem] leading-[1.2]">“{r.text}”</blockquote>
+                <figcaption className="mt-auto flex items-center gap-3 pt-8">
                   <span className="grid size-11 place-items-center rounded-full bg-lima-suave text-sm font-bold">ML</span>
                   <span className="grid text-[0.9rem] leading-tight">
                     <span className="font-bold">Opinión de un comprador</span>
