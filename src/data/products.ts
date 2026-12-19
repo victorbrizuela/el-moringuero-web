@@ -34,7 +34,7 @@ export const products: Product[] = [
       }
     ],
     servingText: "Porción de 2 comprimidos",
-    compositionNotes: "Sin excipientes ni aditivos. Sin TACC. Sin lactosa. Apto vegano.",
+    compositionNotes: "Sin excipientes ni aditivos. Sin lactosa. Apto vegano.",
     howToTake: "2 comprimidos por día, con agua y con las comidas. Se puede tomar de forma continua.",
     forWhom: [
       "Querés sumar hoja de moringa a tu día sin sentirle el gusto.",
@@ -51,8 +51,8 @@ export const products: Product[] = [
         a: "No. Los comprimidos se tragan con agua y no dejan gusto."
       },
       {
-        q: "¿Es apto para celíacos y veganos?",
-        a: "Sí. Sin TACC, sin lactosa y apto vegano."
+        q: "¿Es apto para veganos?",
+        a: "Sí. No tiene lactosa y es apto vegano."
       },
       {
         q: "¿Se puede tomar con otros suplementos?",
@@ -122,7 +122,7 @@ export const products: Product[] = [
       }
     ],
     servingText: "Porción de 2 a 3 cápsulas (440 a 660 mg)",
-    compositionNotes: "Sin TACC.",
+    compositionNotes: "",
     howToTake: "2 a 3 cápsulas por día, 30 minutos antes o después de las comidas, con agua, infusión o jugo.",
     forWhom: [
       "Querés cúrcuma con pimienta negra en una sola toma.",
@@ -141,10 +141,6 @@ export const products: Product[] = [
       {
         q: "¿Sirve para la inflamación?",
         a: "Es un suplemento dietario, no un medicamento. Acompaña una alimentación saludable. Ante una dolencia, consultá a tu médico."
-      },
-      {
-        q: "¿Es apto para celíacos?",
-        a: "Sí, es sin TACC."
       }
     ],
     rnpa: "14266849",
@@ -793,7 +789,7 @@ export const products: Product[] = [
       }
     ],
     servingText: "Porción de 2 comprimidos",
-    compositionNotes: "Sin excipientes ni aditivos. Sin TACC. Sin lactosa. Apto vegano.",
+    compositionNotes: "Sin excipientes ni aditivos. Sin lactosa. Apto vegano.",
     howToTake: "2 comprimidos por día, con agua y con las comidas.",
     forWhom: [
       "Ya tomás moringa y querés tener para varios meses.",
@@ -852,7 +848,7 @@ export const products: Product[] = [
       }
     ],
     servingText: "Rutina diaria de 2 comprimidos de moringa y 2 a 3 cápsulas de Golden Mix",
-    compositionNotes: "Sin TACC. Sin lactosa.",
+    compositionNotes: "Sin lactosa.",
     howToTake: "Los comprimidos, con las comidas. El Golden Mix, 30 minutos antes o después de las comidas.",
     forWhom: [
       "Querés la moringa de todos los días y sumar cúrcuma con pimienta negra.",

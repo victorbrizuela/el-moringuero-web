@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { useCart, type PaymentMethod } from '@/state/cart'
 import { formatPrice } from '@/lib/format'
 import { priceWith, transferDiscountText } from '@/lib/payment'
@@ -8,6 +9,8 @@ import { priceWith, transferDiscountText } from '@/lib/payment'
  */
 export function PaymentChoice({ price, compact = false }: { price: number | null; compact?: boolean }) {
   const { payment, setPayment } = useCart()
+  // Nombre propio por instancia: la ficha y el panel del pedido muestran la elección a la vez y no pueden compartir grupo.
+  const name = useId()
   const options: { id: PaymentMethod; title: string; note: string }[] = [
     { id: 'transferencia', title: 'Transferencia', note: `${transferDiscountText} de descuento. Mandás el comprobante por WhatsApp.` },
     { id: 'mercadopago', title: 'Mercado Pago', note: 'Tarjeta, débito o dinero en cuenta, con el link que te pasamos.' },
@@ -20,7 +23,7 @@ export function PaymentChoice({ price, compact = false }: { price: number | null
         const best = o.id === 'transferencia'
         return (
           <label key={o.id} className={`grid cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-4 rounded-2xl border px-5 transition-colors ${compact ? 'py-3' : 'py-4'} ${best ? 'bg-lima-suave' : 'bg-arena/60'} ${selected ? 'border-tinta' : 'border-tinta/30 hover:border-tinta/70'}`}>
-            <input type="radio" name="pago" checked={selected} onChange={() => setPayment(o.id)} className="size-5 accent-[var(--color-verde-oscuro)]" />
+            <input type="radio" name={name} checked={selected} onChange={() => setPayment(o.id)} className="size-5 accent-[var(--color-verde-oscuro)]" />
             <span className="grid gap-0.5">
               <span className="flex flex-wrap items-center gap-2 text-[1.1rem] font-bold">
                 {o.title}

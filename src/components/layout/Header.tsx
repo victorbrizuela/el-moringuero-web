@@ -40,7 +40,8 @@ export function Header() {
     <>
       <AnnouncementBar />
       <header className={`sticky top-0 z-40 bg-fondo transition-shadow ${compact || menuOpen ? 'shadow-[0_1px_0_var(--color-linea)]' : ''}`}>
-        <div className={`contenedor grid grid-cols-[1fr_auto_1fr] items-center transition-[height] duration-300 ${compact ? 'h-16' : 'h-[4.5rem] md:h-28'}`}>
+        {/* El alto de la fila es fijo: si cambiara al hacer scroll, la página se movería y el encabezado temblaría. Solo el logo se achica, con transform. */}
+        <div className="contenedor grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center md:h-24">
           <div className="flex items-center">
             <button onClick={() => setMenuOpen((v) => !v)} className="-ml-2 grid size-11 place-items-center" aria-expanded={menuOpen} aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}>
               <Icon name={menuOpen ? 'close' : 'menu'} className="size-6" />
@@ -49,7 +50,7 @@ export function Header() {
           </div>
 
           <Link to="/" aria-label="El Moringuero, inicio" className="shrink-0">
-            <Logo className={`w-auto transition-[height] duration-300 ${compact ? 'h-11' : 'h-12 md:h-[4.6rem]'}`} />
+            <Logo className={`h-12 w-auto origin-center transition-transform duration-300 md:h-[4.6rem] ${compact ? 'md:scale-[.78]' : ''}`} />
           </Link>
 
           <div className="flex items-center justify-end">

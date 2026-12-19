@@ -245,10 +245,6 @@ export const generalFaq: Faq[] = [
     a: "Sí. El establecimiento tiene RNE 14001431 y cada producto muestra su RNPA en la ficha."
   },
   {
-    q: "¿Son aptos para celíacos?",
-    a: ""
-  },
-  {
     q: "¿Comprimidos, cápsulas o polvo?",
     a: "Los comprimidos y las cápsulas no tienen sabor y son fáciles de llevar. El polvo rinde más y sirve para cocinar. La hoja triturada es para mate e infusiones."
   },

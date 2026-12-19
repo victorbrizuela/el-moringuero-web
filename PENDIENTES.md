@@ -14,7 +14,6 @@ Lista de lo que falta confirmar. Los precios y el contacto son de ejemplo por ah
 
 - Nosotros: la historia de la familia, quiénes son y cómo empezaron, y fotos del equipo trabajando.
 - Confirmar que el cultivo es "sin agroquímicos" (lo dice la nota de Aprendé).
-- Confirmar si todos los productos son sin TACC (la pregunta frecuente está vacía).
 - Los precios cargados son de ejemplo.
 
 ## Por producto (`src/data/products.ts`)

@@ -41,7 +41,7 @@ export function ProductPage() {
   return (
     <>
       <section className="contenedor grid gap-8 pt-6 pb-16 md:grid-cols-[1.05fr_1fr] md:gap-14 md:pt-10 md:pb-24 lg:gap-20">
-        <div className="md:sticky md:top-24 md:self-start">
+        <div className="md:sticky md:top-28 md:self-start">
           <Gallery images={product.images} alt={product.name} badge={badge} />
         </div>
 

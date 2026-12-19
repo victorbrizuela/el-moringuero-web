@@ -36,7 +36,7 @@ export function ShopPage() {
         {activeNeed ? activeNeed.description : 'Comprimidos, cápsulas, polvo y hoja triturada. Hechos con la moringa de nuestro campo.'}
       </PageHeader>
 
-      <div className="sticky top-16 z-30 border-y border-linea bg-fondo/95 backdrop-blur">
+      <div className="sticky top-[4.5rem] z-30 border-y md:top-24 border-linea bg-fondo/95 backdrop-blur">
         <div className="contenedor flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]">
           <button className="chip" aria-pressed={!need && !format} onClick={() => setParams({}, { replace: true })}>Todos</button>
           {needs.map((n) => (
