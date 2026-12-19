@@ -32,11 +32,11 @@ export function ShopPage() {
 
   return (
     <>
-      <PageHeader kicker="Tienda" title={activeNeed ? activeNeed.name : <>Toda la <em>moringa</em></>}>
+      <PageHeader kicker="Tienda" title={activeNeed ? activeNeed.name : 'Todos los productos'}>
         {activeNeed ? activeNeed.description : 'Comprimidos, cápsulas, polvo y hoja triturada. Hechos con la moringa de nuestro campo.'}
       </PageHeader>
 
-      <div className="sticky top-16 z-30 border-y border-linea bg-fondo/95 backdrop-blur md:top-20">
+      <div className="sticky top-16 z-30 border-y border-linea bg-fondo/95 backdrop-blur">
         <div className="contenedor flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]">
           <button className="chip" aria-pressed={!need && !format} onClick={() => setParams({}, { replace: true })}>Todos</button>
           {needs.map((n) => (
@@ -55,14 +55,12 @@ export function ShopPage() {
           <ProductGrid products={list} />
         ) : (
           <div className="grid justify-items-center gap-4 py-20 text-center">
-            <p className="font-serif text-3xl">No hay productos con esa combinación</p>
+            <p className="titulo-md">No hay productos con esa combinación</p>
             <button className="btn btn-contorno" onClick={() => setParams({}, { replace: true })}>Ver todos</button>
           </div>
         )}
-        <div className="mt-20 md:mt-28">
-          <HowToBuy />
-        </div>
       </section>
+      <HowToBuy />
     </>
   )
 }

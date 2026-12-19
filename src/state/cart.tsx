@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { getProduct } from '@/lib/catalog'
+import { priceWith } from '@/lib/payment'
 import type { Product } from '@/types/catalog'
 
 export interface CartLine {
@@ -7,10 +8,17 @@ export interface CartLine {
   quantity: number
 }
 
+export type PaymentMethod = 'mercadopago' | 'transferencia'
+
 interface CartState {
   lines: CartLine[]
   count: number
+  /** Total a precio de lista */
   total: number
+  /** Total con el descuento del medio de pago elegido */
+  totalToPay: number
+  payment: PaymentMethod
+  setPayment: (m: PaymentMethod) => void
   isOpen: boolean
   add: (slug: string) => void
   setQuantity: (slug: string, quantity: number) => void
@@ -19,6 +27,7 @@ interface CartState {
 }
 
 const STORAGE_KEY = 'el-moringuero:pedido'
+const PAYMENT_KEY = 'el-moringuero:pago'
 const CartContext = createContext<CartState | null>(null)
 
 function readStorage(): Record<string, number> {
@@ -32,6 +41,11 @@ function readStorage(): Record<string, number> {
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<Record<string, number>>(readStorage)
   const [isOpen, setOpen] = useState(false)
+  const [payment, setPayment] = useState<PaymentMethod>(() => (localStorage.getItem(PAYMENT_KEY) === 'mercadopago' ? 'mercadopago' : 'transferencia'))
+
+  useEffect(() => {
+    localStorage.setItem(PAYMENT_KEY, payment)
+  }, [payment])
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
@@ -55,17 +69,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const lines = Object.entries(items)
       .map(([slug, quantity]) => ({ product: getProduct(slug), quantity }))
       .filter((l): l is CartLine => Boolean(l.product))
+    const total = lines.reduce((n, l) => n + l.quantity * (l.product.price ?? 0), 0)
     return {
       lines,
       count: lines.reduce((n, l) => n + l.quantity, 0),
-      total: lines.reduce((n, l) => n + l.quantity * (l.product.price ?? 0), 0),
+      total,
+      totalToPay: priceWith(total, payment),
+      payment,
+      setPayment,
       isOpen,
       add,
       setQuantity,
       open: () => setOpen(true),
       close: () => setOpen(false),
     }
-  }, [items, isOpen, add, setQuantity])
+  }, [items, isOpen, add, setQuantity, payment])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

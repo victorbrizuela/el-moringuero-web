@@ -5,8 +5,8 @@ export function CompositionTable({ product }: { product: Product }) {
   if (product.composition.length === 0) return null
   return (
     <div className="grid gap-3">
-      <div>
-        <table className="w-full border-collapse text-[0.9rem] md:text-[0.95rem]">
+      <div className="-mx-1 overflow-x-auto px-1">
+        <table className="w-full min-w-[22rem] border-collapse text-[0.9rem] md:text-[0.95rem]">
           <thead>
             <tr className="text-left text-[0.68rem] font-semibold tracking-[0.14em] text-suave uppercase">
               <th className="pb-3 font-semibold">Qué contiene</th>

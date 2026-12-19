@@ -1,39 +1,54 @@
 import { Link } from 'react-router-dom'
 import { Logo } from '@/components/ui/Logo'
+import { Icon } from '@/components/ui/Icon'
 import { legalNotice, site } from '@/config/site'
 import { needs } from '@/data/taxonomy'
+import { whatsappLink } from '@/lib/whatsapp'
 
 export function Footer() {
   return (
-    <footer className="bg-verde text-papel/85">
-      <div className="contenedor grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:py-20">
-        <div className="col-span-2 grid content-start gap-5 md:col-span-1">
-          <Logo variant="claro" className="h-20 w-auto" />
-          <p className="max-w-[34ch] font-light">Moringa de cultivo propio en {site.origin}. Industria Argentina.</p>
-          <p className="text-sm text-papel/60">RNE {site.rne}</p>
+    <footer className="border-t border-linea bg-fondo">
+      {/* Franja de contacto */}
+      <div className="border-b border-linea">
+        <div className="contenedor flex flex-col items-start justify-between gap-5 py-10 md:flex-row md:items-center">
+          <div className="grid gap-1">
+            <h2 className="titulo-md">¿Dudas con tu pedido?</h2>
+            <p className="text-suave">Te respondemos por WhatsApp y te ayudamos a elegir.</p>
+          </div>
+          <a href={whatsappLink('Hola, les escribo desde el sitio de El Moringuero.')} target="_blank" rel="noopener" className="btn btn-primario"><Icon name="chat" className="size-5" />Escribinos</a>
         </div>
-        <FooterColumn title="Tienda">
-          <Link to="/tienda">Todos los productos</Link>
-          {needs.map((n) => (
-            <Link key={n.id} to={`/tienda?para=${n.id}`}>{n.name}</Link>
-          ))}
-        </FooterColumn>
-        <FooterColumn title="Aprendé">
-          <Link to="/aprende">¿Qué es la moringa?</Link>
-          <Link to="/aprende#ingredientes">Guía de ingredientes</Link>
-          <Link to="/aprende#recetas">Recetas</Link>
-          <Link to="/aprende#preguntas">Preguntas frecuentes</Link>
-        </FooterColumn>
-        <FooterColumn title="El Moringuero">
-          <Link to="/nosotros">Nosotros</Link>
-          <Link to="/contacto">Dónde comprar</Link>
-          <Link to="/contacto">Contacto</Link>
-        </FooterColumn>
       </div>
-      <div className="border-t border-papel/15">
-        <div className="contenedor flex flex-col gap-3 py-6 text-xs leading-relaxed text-papel/55 md:flex-row md:justify-between">
-          <p className="max-w-[90ch]">{legalNotice}</p>
-          <p className="shrink-0">© {new Date().getFullYear()} {site.name}</p>
+
+      <div className="contenedor grid gap-12 py-14 md:grid-cols-[1.1fr_2fr]">
+        <div className="grid content-start justify-items-start gap-5">
+          <Link to="/" aria-label="El Moringuero, inicio"><Logo className="h-24 w-auto" /></Link>
+          <p className="max-w-[30ch] text-suave">Moringa de cultivo propio en {site.origin}.</p>
+        </div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+          <FooterColumn title="Tienda">
+            <Link to="/tienda">Todos los productos</Link>
+            {needs.map((n) => <Link key={n.id} to={`/tienda?para=${n.id}`}>{n.name}</Link>)}
+          </FooterColumn>
+          <FooterColumn title="Aprendé">
+            <Link to="/aprende">Qué es la moringa</Link>
+            <Link to="/aprende#ingredientes">Ingredientes</Link>
+            <Link to="/aprende#recetas">Recetas</Link>
+            <Link to="/aprende#preguntas">Preguntas frecuentes</Link>
+          </FooterColumn>
+          <FooterColumn title="El Moringuero">
+            <Link to="/nosotros">Nuestro campo</Link>
+            <Link to="/contacto#como-pagar">Cómo pagar</Link>
+            <Link to="/contacto">Dónde comprar</Link>
+            <Link to="/contacto">Contacto</Link>
+          </FooterColumn>
+        </div>
+      </div>
+
+      <div className="contenedor pb-10">
+        <p className="rounded-xl border border-tinta/60 px-5 py-4 text-center text-[0.72rem] leading-relaxed font-bold tracking-[0.06em] uppercase">{legalNotice}</p>
+        <div className="mt-6 flex flex-col gap-2 text-sm text-suave md:flex-row md:justify-between">
+          <p>{site.name} · {site.origin}</p>
+          <p>RNE {site.rne} · © {new Date().getFullYear()}</p>
         </div>
       </div>
     </footer>
@@ -42,8 +57,8 @@ export function Footer() {
 
 function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <nav aria-label={title} className="grid content-start gap-3 text-[0.95rem] [&_a]:w-fit [&_a]:transition-colors [&_a:hover]:text-sol">
-      <h2 className="mb-1 text-xs font-semibold tracking-[0.18em] text-papel/55 uppercase">{title}</h2>
+    <nav aria-label={title} className="grid content-start gap-2.5 text-[0.95rem] [&_a]:w-fit [&_a]:transition-colors [&_a:hover]:text-verde [&_a:hover]:underline">
+      <h2 className="mb-1 font-bold">{title}</h2>
       {children}
     </nav>
   )

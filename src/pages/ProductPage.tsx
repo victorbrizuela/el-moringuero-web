@@ -1,141 +1,189 @@
 import { Link, useParams } from 'react-router-dom'
-import { getProduct, relatedProducts, formatName, needName, doseText, supplyDaysText } from '@/lib/catalog'
+import { getProduct, relatedProducts, needName, formatName, doseText, supplyDaysText } from '@/lib/catalog'
 import { Gallery } from '@/components/product/Gallery'
-import { PriceTag } from '@/components/product/PriceTag'
 import { AddToCartButton } from '@/components/product/AddToCartButton'
 import { CompositionTable } from '@/components/product/CompositionTable'
-import { ProductGrid } from '@/components/product/ProductCard'
+import { PaymentChoice } from '@/components/product/PaymentChoice'
+import { ProductCarousel } from '@/components/product/ProductCarousel'
+import { ProductImage } from '@/components/ui/ProductImage'
 import { Accordion } from '@/components/ui/Accordion'
 import { Icon } from '@/components/ui/Icon'
 import { Pending, ValueOrPending } from '@/components/ui/Pending'
 import { site } from '@/config/site'
-import { listaHumana } from '@/lib/format'
+import { asset, sizes, srcSet } from '@/lib/asset'
+import { formatPrice } from '@/lib/format'
+import { priceWith } from '@/lib/payment'
 import { productBadges } from '@/lib/badges'
 import { usePageTitle } from '@/lib/usePageTitle'
+import { useCart } from '@/state/cart'
+import type { Product } from '@/types/catalog'
 import { NotFoundPage } from './NotFoundPage'
 import { StickyBuyBar } from '@/components/product/StickyBuyBar'
+
+const hasMoringa = (p: Product) => p.composition.some((c) => /moringa/i.test(c.ingredient))
 
 export function ProductPage() {
   const { slug = '' } = useParams()
   const product = getProduct(slug)
+  const { payment } = useCart()
   usePageTitle(product?.name, product ? `${product.summary} ${product.presentation}.` : undefined)
   if (!product) return <NotFoundPage />
 
   const related = relatedProducts(product)
   const badges = productBadges(product)
-  const facts = [
-    { value: supplyDaysText(product) ? `${supplyDaysText(product)} días` : null, label: 'rinde' },
-    { value: doseText(product) ? `${doseText(product)} por día` : null, label: 'dosis' },
-    { value: formatName(product.format), label: 'formato' },
-  ]
+  const moringa = hasMoringa(product)
+  const ambient = product.ambientImage ?? (moringa ? 'img/cultivo/hojas.webp' : 'img/cultivo/surcos.webp')
+  const dose = doseText(product)
+  const days = supplyDaysText(product)
+  const countable = ['comprimido', 'cápsula', 'gota'].includes(product.unit)
+  const badge = product.availability === 'out-of-stock' ? 'Sin stock' : product.availability === 'coming-soon' ? 'Próximamente' : product.featured ? 'Más elegido' : undefined
 
   return (
     <>
-      <div className="contenedor pt-20 md:pt-28">
-        <nav aria-label="Ruta" className="hidden flex-wrap items-center gap-2 py-4 text-sm text-suave md:flex">
-          <Link to="/tienda" className="hover:text-tinta">Tienda</Link>
-          <span aria-hidden="true">/</span>
-          {product.needs[0] && (
-            <>
-              <Link to={`/tienda?para=${product.needs[0]}`} className="hover:text-tinta">{needName(product.needs[0])}</Link>
-              <span aria-hidden="true">/</span>
-            </>
-          )}
-          <span className="text-tinta">{product.name}</span>
-        </nav>
-      </div>
+      <section className="contenedor grid gap-8 pt-6 pb-16 md:grid-cols-[1.05fr_1fr] md:gap-14 md:pt-10 md:pb-24 lg:gap-20">
+        <div className="md:sticky md:top-24 md:self-start">
+          <Gallery images={product.images} alt={product.name} badge={badge} />
+        </div>
 
-      <section className="contenedor grid gap-8 pb-20 md:grid-cols-[1.05fr_1fr] md:gap-16 md:pb-28">
-        <div className="md:sticky md:top-28 md:self-start">
-          <Gallery images={product.images} alt={product.name} />
+        <div className="grid content-start gap-6">
+          <div className="grid gap-3">
+            <nav aria-label="Ruta" className="flex flex-wrap items-center gap-1.5 text-[0.92rem]">
+              <Link to="/" className="hover:underline">Inicio</Link>
+              <span aria-hidden="true">/</span>
+              <Link to="/tienda" className="hover:underline">Productos</Link>
+              <span aria-hidden="true">/</span>
+              <span>{product.name}</span>
+            </nav>
+            <h1 className="titulo-lg">{product.name}</h1>
+            {product.needs[0] && (
+              <Link to={`/tienda?para=${product.needs[0]}`} className="pastilla pastilla-menta w-fit">{needName(product.needs[0])}</Link>
+            )}
+          </div>
+
+          <hr className="border-dorado" />
+
+          <div className="grid gap-3 text-[1.05rem]">
+            <p>{product.summary}</p>
+            {((dose && countable) || days) && (
+              <p>
+                {dose && countable && <>Se toman <strong>{dose} {product.unit}s</strong> por día. </>}
+                {days && <>Un envase rinde <strong>{days} días</strong>.</>}
+              </p>
+            )}
+            {product.supplyText && !days && <p className="text-suave">{product.supplyText}</p>}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rotulo !text-[0.78rem]">Presentación</span>
+            <span className="chip" aria-current="true">{product.presentation}</span>
+          </div>
+
+          {product.availability === 'available' && <PaymentChoice price={product.price} />}
+
+          <div id="comprar" className="grid gap-3">
+            <AddToCartButton
+              product={product}
+              className="min-h-14 w-full text-[0.95rem]"
+              label={product.price !== null ? `Agregar al pedido · ${formatPrice(priceWith(product.price, payment))}` : 'Agregar al pedido'}
+            />
+          </div>
+
           {badges.length > 0 && (
-            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Características">
+            <ul className="mx-auto flex flex-wrap justify-center gap-x-8 gap-y-2" aria-label="Características">
               {badges.map((b) => (
-                <li key={b} className="flex items-center gap-1.5 rounded-full border border-linea bg-papel px-3 py-1.5 text-xs font-medium text-suave"><Icon name="leaf" className="size-3.5 text-oliva" />{b}</li>
+                <li key={b} className="flex items-center gap-2 text-[0.82rem] font-bold tracking-[0.12em] uppercase"><Icon name="check" className="size-4" />{b}</li>
               ))}
             </ul>
           )}
-        </div>
 
-        <div className="grid content-start gap-8">
-          <div className="grid gap-3 md:gap-4">
-            <p className="rotulo">{formatName(product.format)}</p>
-            <h1 className="titulo-lg">{product.name}</h1>
-            <p className="text-lg text-suave">{product.summary}</p>
-            <p className="text-sm text-suave">{product.presentation}</p>
-          </div>
+          <hr className="border-dorado" />
+          <p className="text-center font-bold">Retiro en Posadas o envío a todo el país por Mercado Libre</p>
 
-          <PriceTag product={product} size="lg" />
-
-          <dl className="grid grid-cols-3 rounded-[var(--radius-tile)] bg-arena px-2 py-4">
-            {facts.map((f, i) => (
-              <div key={f.label} className={`grid min-w-0 gap-1 px-3 md:px-4 ${i ? 'border-l border-linea' : ''}`}>
-                <dt className="order-2 text-xs text-suave">{f.label}</dt>
-                <dd className="cifra font-serif text-lg leading-tight break-words md:text-2xl"><ValueOrPending value={f.value} /></dd>
+          <div className="mt-2">
+            <details className="group border-b border-tinta/25" open>
+              <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[1rem] font-bold tracking-[0.12em] uppercase [&::-webkit-details-marker]:hidden">
+                Modo de uso e ingredientes
+                <Icon name="down" className="size-5 transition-transform duration-300 group-open:rotate-180" />
+              </summary>
+              <div className="grid gap-6 pb-8">
+                <div className="grid gap-1">
+                  <h3 className="font-bold">Cómo se toma</h3>
+                  <p className="text-suave"><ValueOrPending value={product.howToTake} /></p>
+                </div>
+                <div className="grid gap-2">
+                  <h3 className="font-bold">Qué contiene</h3>
+                  <CompositionTable product={product} />
+                </div>
+                <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-suave">
+                  <span>RNPA {product.rnpa || <Pending />}</span>
+                  <span>RNE {site.rne}</span>
+                  <span>{formatName(product.format)}</span>
+                  <span>Industria Argentina</span>
+                </p>
               </div>
-            ))}
-          </dl>
-          {product.supplyText && <p className="-mt-5 text-sm text-suave">{product.supplyText}</p>}
-
-          <div id="comprar" className="flex flex-col gap-3 sm:flex-row">
-            <AddToCartButton product={product} className="sm:flex-1" />
-            {site.mercadoLibreUrl ? (
-              <a href={site.mercadoLibreUrl} target="_blank" rel="noopener" className="btn btn-contorno sm:flex-1">Ver en Mercado Libre</a>
-            ) : null}
+            </details>
           </div>
-
-          <ul className="grid gap-3 text-sm text-suave sm:grid-cols-2">
-            <li className="flex items-center gap-3"><Icon name="truck" className="size-5 shrink-0 text-oliva" />Envío a todo el país por Mercado Libre</li>
-            <li className="flex items-center gap-3"><Icon name="pin" className="size-5 shrink-0 text-oliva" />Envío o retiro en Posadas</li>
-            <li className="flex items-center gap-3"><Icon name="chat" className="size-5 shrink-0 text-oliva" />Cerrás el pedido por WhatsApp</li>
-            <li className="flex items-center gap-3"><Icon name="seal" className="size-5 shrink-0 text-oliva" />Pagás con {listaHumana(site.paymentMethods)}</li>
-          </ul>
-
-          {product.forWhom.length > 0 && (
-            <div className="grid gap-4 border-t border-linea pt-8">
-              <h2 className="font-serif text-2xl">Es para vos si</h2>
-              <ul className="grid gap-3">
-                {product.forWhom.map((line) => (
-                  <li key={line} className="flex gap-3"><Icon name="leaf" className="mt-0.5 size-5 shrink-0 text-oliva" />{line}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <div className="grid gap-4 border-t border-linea pt-8">
-            <h2 className="font-serif text-2xl">Qué contiene</h2>
-            <CompositionTable product={product} />
-          </div>
-
-          <div className="grid gap-3 border-t border-linea pt-8">
-            <h2 className="font-serif text-2xl">Cómo se toma</h2>
-            <p className="text-suave"><ValueOrPending value={product.howToTake} /></p>
-          </div>
-
-          <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-suave">
-            <span>RNPA {product.rnpa || <Pending />}</span>
-            <span>RNE {site.rne}</span>
-            <span>Industria Argentina</span>
-          </p>
-
-          {product.faq.length > 0 && (
-            <div className="grid gap-4 pt-4">
-              <h2 className="font-serif text-2xl">Preguntas</h2>
-              <Accordion items={product.faq} />
-            </div>
-          )}
         </div>
       </section>
 
       <StickyBuyBar product={product} watchId="comprar" />
 
-      {related.length > 0 && (
-        <section className="border-t border-linea bg-papel py-20">
-          <div className="contenedor">
-            <h2 className="titulo-md mb-10">También te puede interesar</h2>
-            <ProductGrid products={related} columns={3} />
+      {/* Para quién es y preguntas, al lado de una foto de ambiente */}
+      {(product.forWhom.length > 0 || product.faq.length > 0) && (
+        <section className="grid bg-arena md:grid-cols-2">
+          <div className="foto-ambiente min-h-[22rem] md:min-h-[36rem]">
+            <img src={asset(ambient)} srcSet={srcSet(ambient)} sizes={sizes.half} alt="" loading="lazy" />
+          </div>
+          <div className="grid content-center gap-6 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20">
+            <h2 className="titulo-lg">Por qué elegirlo</h2>
+            {product.forWhom.length > 0 && (
+              <ul className="grid gap-3">
+                {product.forWhom.map((line) => (
+                  <li key={line} className="flex gap-3 text-[1.05rem]"><Icon name="check" className="mt-1 size-5 shrink-0 text-verde" />{line}</li>
+                ))}
+              </ul>
+            )}
+            {product.faq.length > 0 && <Accordion items={product.faq} firstOpen />}
           </div>
         </section>
+      )}
+
+      {related.length > 0 && (
+        <section className="seccion">
+          <div className="contenedor">
+            <div className="mb-10 grid gap-3">
+              <h2 className="titulo-lg">¿No sabés cuál elegir?</h2>
+              <p className="max-w-[48ch] text-suave">Estos productos acompañan bien a {product.name} o sirven para lo mismo en otro formato.</p>
+            </div>
+            <ProductCarousel
+              products={related}
+              label="Productos relacionados"
+              renderItem={(p) => (
+                <Link to={`/producto/${p.slug}`} className="group grid gap-3">
+                  <ProductImage src={p.images[0]} alt={p.name} className="[&_img]:group-hover:scale-[1.04]" />
+                  {p.needs[0] && <span className="pastilla pastilla-menta w-fit">{needName(p.needs[0])}</span>}
+                  <h3 className="text-[1.15rem] leading-snug font-bold group-hover:underline">{p.name}</h3>
+                </Link>
+              )}
+            />
+          </div>
+        </section>
+      )}
+
+      {moringa && (
+        <>
+          <section className="grid bg-verde-oscuro text-papel md:grid-cols-2">
+            <div className="grid content-center gap-5 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20">
+              <p className="rotulo !text-lima">De nuestro campo</p>
+              <h2 className="titulo-lg">Moringa que podés rastrear hasta la planta</h2>
+              <p className="bajada max-w-[48ch] text-papel/85">La hoja de este producto creció en {site.origin}. La cosechamos, la secamos a la sombra y la envasamos nosotros.</p>
+              <Link to="/nosotros" className="enlace w-fit text-lima hover:!text-papel">Conocé el campo</Link>
+            </div>
+            <div className="foto-ambiente min-h-[20rem]">
+              <img src={asset('img/cultivo/surcos.webp')} srcSet={srcSet('img/cultivo/surcos.webp')} sizes={sizes.half} alt="Surcos de moringa en el campo" loading="lazy" />
+            </div>
+          </section>
+        </>
       )}
     </>
   )

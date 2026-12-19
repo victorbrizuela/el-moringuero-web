@@ -3,7 +3,7 @@ import { useCart } from '@/state/cart'
 import { isPurchasable } from '@/lib/catalog'
 import type { Product } from '@/types/catalog'
 
-export function AddToCartButton({ product, size = 'md', className = '' }: { product: Product; size?: 'sm' | 'md'; className?: string }) {
+export function AddToCartButton({ product, className = '', label = 'Agregar' }: { product: Product; className?: string; label?: string }) {
   const { add } = useCart()
   const [added, setAdded] = useState(false)
 
@@ -13,11 +13,11 @@ export function AddToCartButton({ product, size = 'md', className = '' }: { prod
     return () => clearTimeout(t)
   }, [added])
 
-  const label =
+  const text =
     product.availability === 'out-of-stock' ? 'Sin stock'
     : product.availability === 'coming-soon' ? 'Próximamente'
     : added ? 'Agregado'
-    : size === 'sm' ? 'Agregar' : 'Agregar al pedido'
+    : label
 
   return (
     <button
@@ -28,9 +28,9 @@ export function AddToCartButton({ product, size = 'md', className = '' }: { prod
         setAdded(true)
       }}
       aria-live="polite"
-      className={`btn ${size === 'sm' ? 'btn-contorno btn-chico' : 'btn-primario'} ${added && size === 'sm' ? '!border-verde !bg-verde !text-papel' : ''} ${className}`}
+      className={`btn btn-primario ${added ? '!bg-verde-oscuro' : ''} ${className}`}
     >
-      {label}
+      {text}
     </button>
   )
 }

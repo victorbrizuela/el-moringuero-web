@@ -18,7 +18,7 @@ export function LearnPage() {
       <RecipesSection />
       <section id="preguntas" className="seccion lisa scroll-mt-24">
         <div className="contenedor grid gap-10 md:grid-cols-[1fr_1.6fr]">
-          <div className="self-start"><SectionHeading kicker="Preguntas" title={<>Lo que más nos <em>preguntan</em></>} /></div>
+          <div className="self-start"><SectionHeading kicker="Preguntas" title="Lo que más nos preguntan" /></div>
           <Accordion items={generalFaq} />
         </div>
       </section>
@@ -32,7 +32,7 @@ function ArticleSection() {
       <header className="relative isolate flex min-h-[78svh] items-end overflow-hidden text-papel">
         <img src={asset(article.image)} alt={article.imageAlt} className="absolute inset-0 -z-10 size-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(32,24,16,.4)_0%,rgba(32,24,16,.1)_40%,rgba(32,24,16,.8)_100%)]" />
-        <div className="contenedor grid gap-5 pt-32 pb-14">
+        <div className="contenedor grid gap-5 pt-12 pb-14">
           <p className="rotulo !text-papel/80">Aprendé · {article.readingTime}</p>
           <h1 className="titulo-xl max-w-[14ch]">{article.title}</h1>
           <p className="max-w-[48ch] text-lg font-light text-papel/90">{article.lead}</p>
@@ -58,7 +58,7 @@ function IngredientGuide() {
   return (
     <section id="ingredientes" className="seccion scroll-mt-24 bg-papel">
       <div className="contenedor">
-        <SectionHeading kicker="Guía de ingredientes" title={<>Qué hay en <em>cada frasco</em></>}>
+        <SectionHeading kicker="Guía de ingredientes" title="Qué hay en cada frasco">
           Elegí un ingrediente para ver qué es y para qué se usa.
         </SectionHeading>
         <div className="grid gap-8 md:grid-cols-[16rem_1fr]">
@@ -106,7 +106,7 @@ function RecipesSection() {
   return (
     <section id="recetas" className="seccion lisa scroll-mt-24">
       <div className="contenedor">
-        <SectionHeading kicker="Recetas" title={<>Ideas simples para <em>todos los días</em></>}>
+        <SectionHeading kicker="Recetas" title="Ideas simples para todos los días">
           Si es tu primera vez con moringa, empezá con poca cantidad.
         </SectionHeading>
         <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">

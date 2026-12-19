@@ -1,38 +1,35 @@
 import { asset, sizes, srcSet } from '@/lib/asset'
-import { Reveal } from '@/components/ui/Reveal'
-import { SectionHeading } from '@/components/ui/SectionHeading'
+import { Icon, type IconName } from '@/components/ui/Icon'
 
-export const processSteps = [
-  { title: 'Cultivo', text: 'Plantamos y cuidamos la moringa en la tierra colorada de nuestro campo.', image: 'img/cultivo/surcos.webp', alt: 'Surcos de moringa en el campo', cover: true },
-  { title: 'Cosecha', text: 'Cortamos las ramas enteras, con todas sus hojas, cuando la planta está lista.', image: 'img/cultivo/ramas-cosechadas.webp', alt: 'Ramas de moringa recién cosechadas', cover: true },
-  { title: 'Secado', text: 'Las ramas se cuelgan dentro del invernadero y se secan a la sombra.', image: 'img/cultivo/secado.webp', alt: 'Ramas de moringa colgadas para secar en el invernadero', cover: true },
-  { title: 'Elaboración', text: 'Molemos la hoja seca y la envasamos. Cada pote sale rotulado con su RNPA.', image: 'img/productos/golden-mix-comprimidos-2.webp', alt: 'Un frasco de comprimidos rodeado de comprimidos', cover: false },
+export const processSteps: { title: string; text: string; icon: IconName }[] = [
+  { title: 'Todo empieza en la tierra', text: 'Plantamos y cuidamos la moringa en la tierra colorada de nuestro campo.', icon: 'sprout' },
+  { title: 'Cosechamos la rama entera', text: 'Cortamos las ramas con todas sus hojas cuando la planta está lista.', icon: 'leaf' },
+  { title: 'Secamos a la sombra', text: 'Las ramas se cuelgan dentro del invernadero, lejos del sol directo.', icon: 'sun' },
+  { title: 'Molemos y envasamos', text: 'Molemos la hoja seca y la envasamos. Cada pote sale rotulado con su RNPA.', icon: 'jar' },
 ]
 
-export function Process({ heading = true }: { heading?: boolean }) {
+/** Los cuatro pasos sobre petróleo: foto a la izquierda, pasos con flechas a la derecha. */
+export function Process() {
   return (
-    <section className="seccion bg-papel">
-      <div className="contenedor">
-        {heading && (
-          <SectionHeading kicker="Cómo la hacemos" title={<>Del campo <em>al frasco</em></>}>
-            Son cuatro pasos y los hacemos todos nosotros.
-          </SectionHeading>
-        )}
-        <ol className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-5 lg:grid-cols-4">
-          {processSteps.map((step, i) => (
-            <Reveal as="li" key={step.title} delay={i * 90} className="grid content-start gap-5">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-tile)] bg-arena">
-                <img src={asset(step.image)} srcSet={srcSet(step.image)} sizes={sizes.quarter} alt={step.alt} loading="lazy" className={`absolute inset-0 size-full ${step.cover ? 'object-cover' : 'object-contain p-5 mix-blend-multiply md:p-8'}`} />
-                <span className="absolute top-4 left-4 grid size-9 place-items-center rounded-full bg-papel/90 font-serif text-lg md:size-10">{i + 1}</span>
-              </div>
-              <div className="grid gap-1.5 md:gap-2">
-                <h3 className="font-serif text-2xl">{step.title}</h3>
-                <p className="text-sm text-suave md:text-base">{step.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </ol>
+    <section className="grid bg-verde-oscuro text-papel md:grid-cols-2">
+      <div className="foto-ambiente min-h-[22rem] md:min-h-full">
+        <img src={asset('img/cultivo/secado.webp')} srcSet={srcSet('img/cultivo/secado.webp')} sizes={sizes.half} alt="Ramas de moringa colgadas para secar en el invernadero" loading="lazy" />
       </div>
+      <ol className="grid gap-2 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20">
+        {processSteps.map((s, i) => (
+          <li key={s.title} className="grid">
+            <div className="grid grid-cols-[3.5rem_1fr] gap-5 md:grid-cols-[4.5rem_1fr]">
+              <Icon name={s.icon} className="size-12 text-papel md:size-14" />
+              <div className="grid gap-1.5">
+                <p className="rotulo !text-papel/70 !text-[0.78rem]">Paso {i + 1}</p>
+                <h3 className="titulo-sm">{s.title}</h3>
+                <p className="text-papel/80">{s.text}</p>
+              </div>
+            </div>
+            {i < processSteps.length - 1 && <span aria-hidden="true" className="ml-[1.5rem] h-12 w-px bg-papel/60 md:ml-[1.75rem]" />}
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }

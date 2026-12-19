@@ -66,6 +66,13 @@ Lista de lo que falta confirmar. Los precios y el contacto son de ejemplo por ah
 ## Fotos
 
 - Foto de portada en más resolución (al menos 2400 px de ancho). La actual tiene 1200 px y en pantallas grandes se ve apenas blanda.
-- Molienda y envasado en el taller (hoy el paso 4 de "Del campo al frasco" usa una foto de producto).
+- Fotos de ambiente (el frasco en una escena del campo o de la cocina). Hay lugares preparados en la portada (franja debajo de los beneficios y nota de Aprendé) y en cada ficha ("Por qué elegirlo"). Para una ficha se carga en `ambientImage` del producto. Las fotos de producto de las grillas siguen limpias, sobre fondo blanco.
 - Recetas sin foto: infusión de hoja y chipa verde.
 - Tintura madre (todavía no hay foto).
+
+## Pagos
+
+- Datos de la cuenta para transferir: alias, CBU, titular y banco (`src/config/site.ts`, `payment.transfer`). Mientras estén vacíos, el sitio muestra "a confirmar".
+- Número de WhatsApp donde llegan los pedidos y los comprobantes (`site.whatsapp`).
+- Links de pago de Mercado Pago, si se quieren por producto (`payment.mercadoPagoLinks`). Si no, se manda el link por WhatsApp con cada pedido.
+- El descuento por transferencia está en 5 % (`payment.transferDiscount`).

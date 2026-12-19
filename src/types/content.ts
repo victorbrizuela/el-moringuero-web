@@ -4,6 +4,8 @@ export type { Faq }
 export interface Review {
   text: string
   product: string
+  /** Ficha del producto opinado */
+  slug: string
   source: string
 }
 

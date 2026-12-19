@@ -1,22 +1,36 @@
+import { Link } from 'react-router-dom'
 import { reviews } from '@/data/reviews'
+import { getProduct } from '@/lib/catalog'
+import { ProductImage } from '@/components/ui/ProductImage'
 import { Reveal } from '@/components/ui/Reveal'
-import { SectionHeading } from '@/components/ui/SectionHeading'
 
+/** Opiniones: foto del producto arriba, la frase del comprador en negrita y un enlace al producto. */
 export function Reviews() {
   return (
-    <section className="seccion lisa">
+    <section className="seccion">
       <div className="contenedor">
-        <SectionHeading kicker="Opiniones" title={<>Lo que dicen quienes <em>ya compraron</em></>} />
-        <div className="-mx-[clamp(1.25rem,4vw,3rem)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(1.25rem,4vw,3rem)] pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-          {reviews.map((r, i) => (
-            <Reveal as="figure" key={i} delay={i * 80} className="flex w-[78vw] shrink-0 snap-center flex-col justify-between gap-8 rounded-[var(--radius-tile)] border border-linea bg-papel p-7 sm:w-auto">
-              <blockquote className="font-serif text-[1.6rem] leading-snug">“{r.text}”</blockquote>
-              <figcaption className="text-sm text-suave">
-                <span className="block font-medium text-tinta">{r.product}</span>
-                {r.source}
-              </figcaption>
-            </Reveal>
-          ))}
+        <div className="mb-10 grid gap-2">
+          <p className="rotulo">Opiniones de compradores</p>
+          <h2 className="titulo-lg">Lo que dicen quienes ya la toman</h2>
+        </div>
+        <div className="carrusel">
+          {reviews.map((r, i) => {
+            const p = getProduct(r.slug)
+            return (
+              <Reveal as="figure" key={i} delay={i * 80} className="flex flex-col">
+                <ProductImage src={p?.images[0]} alt={r.product} />
+                <blockquote className="pt-5 text-[1.25rem] leading-snug font-bold">“{r.text}”</blockquote>
+                <figcaption className="mt-5 flex items-center gap-3">
+                  <span className="grid size-11 place-items-center rounded-full bg-lima-suave text-sm font-bold">ML</span>
+                  <span className="grid text-[0.9rem] leading-tight">
+                    <span className="font-bold">Opinión de un comprador</span>
+                    <span className="text-suave">Mercado Libre</span>
+                  </span>
+                </figcaption>
+                {p && <Link to={`/producto/${p.slug}`} className="enlace mt-5 w-fit text-[0.92rem]">Ver {p.name}</Link>}
+              </Reveal>
+            )
+          })}
         </div>
       </div>
     </section>

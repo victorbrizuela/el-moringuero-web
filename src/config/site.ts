@@ -17,6 +17,18 @@ export const site = {
   pickupPoint: '',
   paymentMethods: ['Mercado Pago', 'transferencia', 'efectivo al retirar'],
 
+  /**
+   * Cobro. Mercado Pago: un link de pago por producto (se crean en la cuenta de Mercado Pago
+   * y se pegan acá con el slug del producto). Transferencia: datos de la cuenta y descuento.
+   * Lo que quede vacío se muestra como "a confirmar". Nunca poner claves ni tokens acá:
+   * este archivo es público.
+   */
+  payment: {
+    transferDiscount: 0.05,
+    mercadoPagoLinks: {} as Record<string, string>,
+    transfer: { alias: '', cbu: '', holder: '', bank: '' },
+  },
+
   /** Muestra las marcas "a confirmar". Pasar a false antes de publicar. */
   showPending: true,
 } as const

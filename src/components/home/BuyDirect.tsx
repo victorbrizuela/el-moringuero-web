@@ -1,0 +1,32 @@
+import { Link } from 'react-router-dom'
+import { Icon, type IconName } from '@/components/ui/Icon'
+
+const items: { icon: IconName; label: string }[] = [
+  { icon: 'sprout', label: 'Cultivo propio' },
+  { icon: 'chat', label: 'Pedido por WhatsApp' },
+  { icon: 'card', label: '5 % off por transferencia' },
+  { icon: 'truck', label: 'Envíos a todo el país' },
+]
+
+/** Banda arena con título centrado en dos líneas y cuatro íconos en círculos lima. */
+export function BuyDirect() {
+  return (
+    <section className="seccion bg-arena">
+      <div className="contenedor grid justify-items-center gap-12 text-center">
+        <h2 className="titulo-md max-w-[30ch]">
+          Comprale directo a quienes la cultivan
+          <span className="mt-6 block text-[0.8em] leading-snug">Mejor precio pagando por transferencia<br />y te asesoramos en cada pedido</span>
+        </h2>
+        <ul className="grid w-full max-w-5xl grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+          {items.map((it) => (
+            <li key={it.label} className="grid justify-items-center gap-4">
+              <span className="grid size-24 place-items-center rounded-full bg-lima-suave text-verde md:size-28"><Icon name={it.icon} className="size-14 md:size-16" /></span>
+              <span className="max-w-[14ch] text-[1.05rem] font-bold leading-snug">{it.label}</span>
+            </li>
+          ))}
+        </ul>
+        <Link to="/tienda" className="btn btn-primario">Armar mi pedido</Link>
+      </div>
+    </section>
+  )
+}

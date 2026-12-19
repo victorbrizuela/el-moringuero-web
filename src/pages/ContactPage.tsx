@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/ui/PageHeader'
 import { Pending, ValueOrPending } from '@/components/ui/Pending'
 import { usePageTitle } from '@/lib/usePageTitle'
 import { HowToBuy } from '@/components/product/HowToBuy'
+import { PaymentInfo } from '@/components/product/PaymentInfo'
 import { Accordion } from '@/components/ui/Accordion'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { generalFaq } from '@/data/learn'
@@ -37,25 +38,28 @@ export function ContactPage() {
   ]
   return (
     <>
-      <PageHeader kicker="Contacto" title={<>Dónde <em>comprar</em></>}>
+      <PageHeader kicker="Contacto" title="Dónde comprar">
         Respondemos por WhatsApp y enviamos a todo el país.
       </PageHeader>
       <section className="contenedor grid gap-4 md:grid-cols-3">
         {channels.map((c) => (
-          <div key={c.title} className="grid content-start gap-4 rounded-[var(--radius-tile)] bg-arena p-8">
-            <span className="grid size-12 place-items-center rounded-full bg-papel text-verde"><Icon name={c.icon} /></span>
-            <h2 className="font-serif text-3xl">{c.title}</h2>
+          <div key={c.title} className="grid content-start gap-4 rounded-2xl border border-tinta/30 bg-arena p-8">
+            <span className="grid size-14 place-items-center rounded-full bg-lima-suave text-verde"><Icon name={c.icon} className="size-7" /></span>
+            <h2 className="titulo-sm">{c.title}</h2>
             <p className="text-suave">{c.body}</p>
             {c.action && <div className="flex flex-wrap items-center gap-3 pt-2">{c.action}</div>}
           </div>
         ))}
       </section>
-      <div className="contenedor pt-4 md:pt-6">
+      <div className="contenedor pt-16 md:pt-20">
+        <PaymentInfo />
+      </div>
+      <div className="pt-16 md:pt-20">
         <HowToBuy />
       </div>
       <section className="seccion">
         <div className="contenedor grid gap-10 md:grid-cols-[1fr_1.6fr]">
-          <div className="self-start"><SectionHeading kicker="Preguntas" title={<>Antes de <em>escribirnos</em></>} /></div>
+          <div className="self-start"><SectionHeading kicker="Preguntas" title="Antes de escribirnos" /></div>
           <Accordion items={generalFaq} />
         </div>
       </section>
