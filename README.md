@@ -98,6 +98,10 @@ Un texto vacío o un número en `null` se muestra como "a confirmar". La lista c
 
 No hay pago en línea. El cliente arma el pedido, elige transferencia (5 % de descuento) o Mercado Pago, y lo manda por WhatsApp con el detalle y el total. También hay un link a la tienda de Mercado Libre para quien prefiera comprar ahí.
 
+## Pruebas
+
+`npm test` revisa que el catálogo esté sano (slugs únicos, relacionados, ingredientes y fotos que existen), las cuentas del pedido (descuento por transferencia, potes para el envío, mensaje de WhatsApp) y las reglas de redacción de la marca: sin "Sin TACC", sin guiones largos, sin prometer que cura y sin hacer bandera del RNPA. Corre en GitHub antes de cada publicación en Pages.
+
 ## Publicación
 
 Publicado en GitHub Pages: https://victorbrizuela.github.io/el-moringuero-web/

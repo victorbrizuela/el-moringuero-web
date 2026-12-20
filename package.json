@@ -8,7 +8,8 @@
     "build": "node scripts/sitemap.mjs && tsc -b && vite build && node scripts/meta-por-pagina.mjs",
     "build:pages": "tsc -b && vite build --mode pages",
     "preview": "vite preview",
-    "lint": "tsc -b --noEmit"
+    "lint": "tsc -b --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -23,6 +24,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "vitest": "^3.2.7"
   }
 }
