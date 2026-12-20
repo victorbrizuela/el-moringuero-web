@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Logo } from '@/components/ui/Logo'
 import { Icon } from '@/components/ui/Icon'
-import { legalNotice, site } from '@/config/site'
+import { legalNotice, mercadoLibreLink, site } from '@/config/site'
 import { lines } from '@/data/taxonomy'
 import { whatsappLink } from '@/lib/whatsapp'
 
@@ -22,7 +22,7 @@ export function Footer() {
       <div className="contenedor grid gap-12 py-14 md:grid-cols-[1.1fr_2fr]">
         <div className="grid content-start justify-items-start gap-5">
           <Link to="/" aria-label="El Moringuero, inicio"><Logo className="h-24 w-auto" /></Link>
-          <p className="max-w-[30ch] text-suave">Moringa de cultivo propio en {site.origin}.</p>
+          <p className="max-w-[32ch] text-suave">Moringa de cultivo propio en {site.origin}, en el entorno de la selva misionera.</p>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
           <FooterColumn title="Tienda">
@@ -39,7 +39,7 @@ export function Footer() {
             <Link to="/nosotros">Nuestro campo</Link>
             <Link to="/contacto#como-pagar">Cómo pagar</Link>
             <Link to="/contacto">Dónde comprar</Link>
-            <Link to="/contacto">Contacto</Link>
+            <a href={mercadoLibreLink} target="_blank" rel="noopener">Tienda en Mercado Libre</a>
           </FooterColumn>
         </div>
       </div>
