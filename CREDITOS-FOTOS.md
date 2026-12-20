@@ -22,7 +22,7 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/editorial/mate | https://unsplash.com/ (photo-1784475844948, yerba mate en mate con bombilla) |
 | img/editorial/ensalada | https://unsplash.com/ (photo-1631311309788, ensalada con aderezo) |
 | img/editorial/chipa | https://unsplash.com/ (photo-1559141680, pastry balls on plate) |
-| img/editorial/infusion | https://unsplash.com/ (photo-1567922045116, infusión entre hojas) |
+| img/editorial/infusion | https://www.pexels.com/photo/37454564/ (zahara) |
 | img/editorial/hojas-calidas | https://unsplash.com/photos/ITjtJ9eWlrc |
 | img/editorial/plantin | https://unsplash.com/ (photo-1631401551847, plantín en la mano) |
 | img/editorial/secado | https://unsplash.com/ (photo-1627654315169, atado de hierbas secándose) |
