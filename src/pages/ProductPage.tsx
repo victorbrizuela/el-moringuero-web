@@ -120,7 +120,7 @@ export function ProductPage() {
             {product.availability === 'available' ? (
               <AddToCartButton
                 product={product}
-                className="min-h-14 w-full text-[0.95rem] max-sm:text-[0.86rem] max-sm:tracking-[.1em]"
+                className="min-h-14 w-full whitespace-normal text-[0.95rem] max-lg:text-[0.86rem] max-lg:tracking-[.1em]"
                 label={product.price !== null ? `Agregar al pedido · ${formatPrice(priceWith(product.price, payment))}` : 'Agregar al pedido'}
               />
             ) : (

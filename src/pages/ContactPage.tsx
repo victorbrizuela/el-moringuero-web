@@ -30,7 +30,7 @@ export function ContactPage() {
       body: 'Si tenés dudas sobre qué producto elegir, te asesoramos con gusto.',
       action: (
         <>
-          <a href={whatsappLink('Hola, les escribo desde el sitio de El Moringuero.')} target="_blank" rel="noopener" className="btn btn-primario btn-chico">Escribir por WhatsApp</a>
+          <a href={whatsappLink('Hola, les escribo desde el sitio de El Moringuero.')} target="_blank" rel="noopener" className="btn btn-primario btn-chico max-w-full whitespace-normal text-center">Escribir por WhatsApp</a>
           {!site.whatsapp && <Pending label="número de WhatsApp" />}
         </>
       ),
@@ -41,9 +41,9 @@ export function ContactPage() {
       <PageHeader kicker="Contacto" title="Dónde comprar" image={{ src: 'img/editorial/mate.webp', alt: 'Mate con moringa sobre la mesa' }}>
         Atendemos consultas por WhatsApp y hacemos envíos a todo el país.
       </PageHeader>
-      <section className="contenedor grid gap-4 md:grid-cols-3">
+      <section className="contenedor grid gap-4 md:grid-cols-3 [&>*]:min-w-0">
         {channels.map((c) => (
-          <div key={c.title} className="grid content-start gap-4 rounded-2xl border border-tinta/30 bg-arena p-8">
+          <div key={c.title} className="grid content-start gap-4 rounded-2xl border border-tinta/30 bg-arena p-8 md:max-lg:p-6">
             <span className="grid size-14 place-items-center rounded-full bg-lima-suave text-verde"><Icon name={c.icon} className="size-7" /></span>
             <h2 className="titulo-sm">{c.title}</h2>
             <p className="text-suave">{c.body}</p>
