@@ -36,11 +36,12 @@ for (const p of paginas) {
     .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(titulo)}`)
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(p.desc)}`)
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${base}/${p.ruta}`)
+    .replace(/(<link rel="canonical" href=")[^"]*/, `$1${base}/${p.ruta}`)
     .replace(/(<meta property="og:image" content=")[^"]*/, `$1${base}/${p.og ?? 'og.jpg'}`)
   const dir = new URL(`${p.ruta}/`, dist)
   mkdirSync(dir, { recursive: true })
   writeFileSync(new URL('index.html', dir), out)
 }
 // Una dirección de producto que no existe cae en el 404 de Vercel: que muestre el sitio con su página de error.
-writeFileSync(new URL('404.html', dist), html.replace(/<title>[^<]*<\/title>/, `<title>Página no encontrada · ${marca}</title>`))
+writeFileSync(new URL('404.html', dist), html.replace(/<title>[^<]*<\/title>/, `<title>Página no encontrada · ${marca}</title>`).replace(/\s*<link rel="canonical"[^>]*>/, ''))
 console.log(`meta por página: ${paginas.length} páginas`)
