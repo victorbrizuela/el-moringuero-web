@@ -15,6 +15,7 @@ import { formatPrice } from '@/lib/format'
 import { priceWith } from '@/lib/payment'
 import { productBadges } from '@/lib/badges'
 import { usePageTitle } from '@/lib/usePageTitle'
+import { whatsappLink } from '@/lib/whatsapp'
 import { useCart } from '@/state/cart'
 import type { Product } from '@/types/catalog'
 import { NotFoundPage } from './NotFoundPage'
@@ -82,11 +83,22 @@ export function ProductPage() {
           {product.availability === 'available' && <PaymentChoice price={product.price} />}
 
           <div id="comprar" className="grid gap-3">
-            <AddToCartButton
-              product={product}
-              className="min-h-14 w-full text-[0.95rem] max-sm:text-[0.86rem] max-sm:tracking-[.1em]"
-              label={product.price !== null ? `Agregar al pedido · ${formatPrice(priceWith(product.price, payment))}` : 'Agregar al pedido'}
-            />
+            {product.availability === 'available' ? (
+              <AddToCartButton
+                product={product}
+                className="min-h-14 w-full text-[0.95rem] max-sm:text-[0.86rem] max-sm:tracking-[.1em]"
+                label={product.price !== null ? `Agregar al pedido · ${formatPrice(priceWith(product.price, payment))}` : 'Agregar al pedido'}
+              />
+            ) : (
+              <>
+                <p className="rounded-2xl bg-arena px-5 py-4 text-center text-[0.98rem]">
+                  {product.availability === 'coming-soon' ? 'Lo estamos preparando para la tienda.' : 'Por ahora no tenemos stock.'} Escribinos y te avisamos cuando esté.
+                </p>
+                <a href={whatsappLink(`Hola, quería saber cuándo va a estar ${product.name}.`)} target="_blank" rel="noopener" className="btn btn-primario min-h-14 w-full gap-2 text-[0.95rem]">
+                  <Icon name="chat" className="size-5" />Avisame por WhatsApp
+                </a>
+              </>
+            )}
           </div>
 
           <div className="md:hidden">{summary}</div>
@@ -101,7 +113,7 @@ export function ProductPage() {
 
           <hr className="border-dorado" />
           <p className="text-center font-bold">Envíos a todo el país · Retiro en Posadas</p>
-          <p className="-mt-3 text-center text-[0.95rem] text-suave">¿Preferís comprar por Mercado Libre? <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace">Ver en Mercado Libre</a></p>
+          {product.availability === 'available' && <p className="-mt-3 text-center text-[0.95rem] text-suave">¿Preferís comprar por Mercado Libre? <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace">Ver en Mercado Libre</a></p>}
 
           <div>
             <details className="group border-y border-tinta/25">
