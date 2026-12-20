@@ -152,7 +152,7 @@
 
 /* Rama de moringa que acompaña el scroll (components/layout/LeafTrail.tsx) */
 @layer components {
-  .rama { overflow: visible; right: max(0px, calc((100% - 86rem) / 2 - 1.25rem)); }
+  .rama { overflow: visible; right: max(0px, calc((100% - 86rem) / 4 - 3rem)); }
   .rama-tallo { fill: none; stroke: var(--color-verde); stroke-opacity: .28; stroke-width: 1.15; stroke-linecap: round; }
   .rama-raquis { fill: none; stroke: var(--color-verde); stroke-opacity: .32; stroke-width: .9; stroke-linecap: round; }
   .rama-hoja ellipse { fill: color-mix(in oklab, var(--color-verde) 78%, var(--color-lima)); }
