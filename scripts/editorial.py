@@ -17,7 +17,7 @@ FOTOS = {
     'hojas-oscuras': ('px-37911594', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
     'hojas-sol':    ('un-1790053101987-edded0e97537', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
     'polvo-mesa':   ('un-1652757359639-575cbb557a38', 'editorial', 4 / 5, .4, .5, 1.0, (600, 1200)),
-    'hojas-taza':   ('px-39392011', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
+    'hojas-luz':    ('px-37937214', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
     # Recetas: todas en 4:5, cálidas, con la comida en primer plano
     'batido':       ('un-1610970881699-44a5587cabec', 'editorial', 4 / 5, .5, .55, 1.0, (600, 1200)),
     'mate':         ('un-1784475844948-e9abada34215', 'editorial', 4 / 5, .45, .5, 1.0, (600, 1200)),

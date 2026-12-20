@@ -9,7 +9,6 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/editorial/portada | https://www.pexels.com/photo/37911579/ |
 | img/editorial/hojas-oscuras | https://www.pexels.com/photo/37911594/ |
 | img/editorial/hojas-sol | https://unsplash.com/photos (photo-1790053101987-edded0e97537) |
-| img/editorial/hojas-taza | https://www.pexels.com/photo/39392011/ |
 | img/editorial/capsulas | https://unsplash.com/photos (photo-1664956618021-73c47736845e) |
 | img/ingredientes/moringa | https://www.pexels.com/photo/30726910/ |
 | img/ingredientes/curcuma | https://unsplash.com/photos (photo-1615485500834-bc10199bc727) |
@@ -29,5 +28,6 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/editorial/selva | https://unsplash.com/photos/_ST6_evxqgo (Lucia Durdos, Misiones) |
 | img/editorial/camino-colorado | https://unsplash.com/photos/alx7u1MU44g (Projeto Café Gato-Mourisco, Brasil) |
 | img/editorial/tierra-colorada | https://unsplash.com/photos/alx7u1MU44g (Projeto Café Gato-Mourisco, Brasil) |
+| img/editorial/hojas-luz | https://www.pexels.com/photo/37937214/ (Jahra Tasfia Reza) |
 
 Licencias: https://www.pexels.com/license/ y https://unsplash.com/license

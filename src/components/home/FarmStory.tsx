@@ -16,7 +16,7 @@ export function FarmStory() {
   return (
     <section className="grid bg-verde-oscuro text-papel md:grid-cols-2">
       <div className="foto-ambiente aspect-[4/5] md:aspect-auto md:min-h-[44rem]">
-        <img src={asset('img/editorial/hojas-taza.webp')} srcSet={srcSet('img/editorial/hojas-taza.webp')} sizes={sizes.half} alt="Hojas de moringa sobre la mesa, junto a una taza" loading="lazy" />
+        <img src={asset('img/editorial/hojas-luz.webp')} srcSet={srcSet('img/editorial/hojas-luz.webp')} sizes={sizes.half} alt="Hojas de moringa al sol" loading="lazy" />
       </div>
       <Reveal className="grid content-center gap-8 px-[clamp(1.25rem,6vw,7rem)] py-16 md:py-24">
         <div className="grid gap-4">
