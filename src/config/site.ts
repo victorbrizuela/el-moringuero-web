@@ -20,14 +20,13 @@ export const site = {
 
   /**
    * Cobro. Mercado Pago: un link de pago por producto (se crean en la cuenta de Mercado Pago
-   * y se pegan acá con el slug del producto). Transferencia: datos de la cuenta y descuento.
-   * Lo que quede vacío se muestra como "a confirmar". Nunca poner claves ni tokens acá:
-   * este archivo es público.
+   * y se pegan acá con el slug del producto). Nunca poner claves, tokens ni datos bancarios acá:
+   * este archivo es público. Los datos de la cuenta para transferir viven en variables de entorno
+   * de Vercel y se piden recién al elegir ese pago (ver api/datos-transferencia.js).
    */
   payment: {
     transferDiscount: 0.05,
     mercadoPagoLinks: {} as Record<string, string>,
-    transfer: { alias: '', cbu: '', holder: '', bank: '' },
   },
 
   /** Muestra las marcas "a confirmar". Pasar a false antes de publicar. */

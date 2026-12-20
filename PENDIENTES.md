@@ -2,12 +2,12 @@
 
 ## Resumen: lo que falta de Victor
 
-1. Datos para cobrar: alias, CBU, titular y banco de la cuenta, y el número de WhatsApp donde llegan pedidos y comprobantes.
+1. Datos para cobrar. Alias, CBU, titular y banco se cargan en Vercel, no en el código: Vercel > el proyecto > Settings > Environment Variables, con estos nombres exactos: `TRANSFERENCIA_ALIAS`, `TRANSFERENCIA_CBU`, `TRANSFERENCIA_TITULAR`, `TRANSFERENCIA_BANCO` (marcar Production y Preview), y después Redeploy. El sitio los pide recién cuando alguien elige transferencia en su pedido (`api/datos-transferencia.js`). En GitHub Pages no se muestran: el pedido avisa que se envían por WhatsApp. Falta también el número de WhatsApp donde llegan pedidos y comprobantes (`src/config/site.ts`).
 2. Links de pago de Mercado Pago, si se quieren por producto.
 3. Opiniones reales: copiar 5 o 6 de Mercado Libre con nombre y fecha (o crear la credencial de desarrollador, ver "Mercado Libre").
 4. Miligramos que faltan en las etiquetas (lista en "Por producto" e "Ingredientes").
-5. RNPA que faltan: Moringa + Vitamina C (las dos), Magnesio natural con moringa, Hibiscus Complex; verificar el de Golden Mix comprimidos.
-6. Texto de Nosotros: la historia de la familia, quiénes son y cómo empezaron.
+5. Otras líneas: datos de Centella asiática + Vitamina C, Reishi y Melena de león (presentación, cantidad, miligramos, dosis, precio, foto) y la lista de tinturas madre que elaboran, para cargarlas. Hoy figuran como próximamente.
+6. Foto nueva de los comprimidos de moringa: la carpeta de Mercado Libre todavía no aparece compartida en el Drive de fi.uba.ar.
 7. Fotos propias en buena resolución, si se quieren volver a usar fotos del campo (ver "Fotos").
 8. Dominio, Instagram y mail, si van a figurar.
 
@@ -22,8 +22,7 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 
 ## Textos
 
-- Nosotros: la historia de la familia, quiénes son y cómo empezaron, y fotos del equipo trabajando.
-- Confirmar que el cultivo es "sin agroquímicos" (lo dice la nota de Aprendé).
+- Nosotros ya tiene historia (fuentes en FUENTES-NOSOTROS.md). Si quieren, fotos propias del campo y del equipo para reemplazar las de stock.
 - Los precios cargados son de ejemplo.
 
 ## Por producto (`src/data/products.ts`)
@@ -33,11 +32,9 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 
 **Moringa + Vitamina C**
 - Miligramos de moringa y de vitamina C por comprimido.
-- RNPA de este producto (en la ficha de Mercado Libre está vacío).
 
 **Moringa + Vitamina C en cápsulas**
 - Miligramos de moringa y de vitamina C por cápsula.
-- RNPA de este producto.
 
 **Cúrcuma Plus**
 - Los mg por cápsula están calculados como la mitad de los valores por porción de la auditoría.
@@ -45,25 +42,21 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 **Magnesio natural con moringa**
 - Dosis diaria y días que rinde.
 - Miligramos de moringa y de magnesio por comprimido.
-- RNPA de este producto.
 
 **Hibiscus Complex**
 - Dosis diaria y días que rinde.
 - Miligramos de cada ingrediente por comprimido.
-- RNPA de este producto.
 
 **Polvo de moringa 1 kg**
 - Valores por porción de 3 g (proteína, calcio, hierro, fibra).
 - Confirmar que una porción de 3 g equivale a una cucharadita.
 
 **Polvo de moringa 40 g**
-- Confirmar que el RNPA es el mismo que el del paquete de 1 kg.
 
 **Moringa triturada**
 - Cantidad por mate o por taza, y cuántas porciones rinde la caja.
 
 **Golden Mix comprimidos**
-- Verificar el RNPA. En Mercado Libre figura el mismo que el de las cápsulas.
 - Miligramos de jengibre, moringa y pimienta negra por porción.
 
 **Combo 3 meses**

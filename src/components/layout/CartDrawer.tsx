@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useCart } from '@/state/cart'
 import { formatPrice } from '@/lib/format'
 import { PaymentChoice } from '@/components/product/PaymentChoice'
+import { TransferDetails } from '@/components/product/TransferDetails'
 import { orderMessage, whatsappLink } from '@/lib/whatsapp'
 import { site } from '@/config/site'
 import { Icon } from '@/components/ui/Icon'
@@ -53,7 +54,7 @@ export function CartDrawer() {
             <ul className="flex-1 divide-y divide-linea overflow-y-auto px-6">
               {lines.map(({ product, quantity }) => (
                 <li key={product.slug} className="grid grid-cols-[5rem_1fr] gap-4 py-5">
-                  <ProductImage src={product.images[0]} alt={product.name} className="rounded-md" />
+                  <ProductImage src={product.images[0]} alt={product.name} size="80px" className="rounded-md" />
                   <div className="grid content-between gap-2">
                     <div>
                       <p className="font-bold leading-snug">{product.name}</p>
@@ -85,7 +86,8 @@ export function CartDrawer() {
                   <dd className="cifra font-serif text-3xl">{formatPrice(totalToPay)}</dd>
                 </div>
               </dl>
-              <p className="text-sm text-suave">{payment === 'transferencia' ? 'Te pasamos los datos de la cuenta y nos mandás el comprobante por WhatsApp.' : 'Te mandamos el link de pago de Mercado Pago por WhatsApp.'} La entrega la coordinamos ahí mismo.</p>
+              {payment === 'transferencia' && <TransferDetails />}
+              <p className="text-sm text-suave">{payment === 'transferencia' ? 'Una vez hecha la transferencia, envianos el comprobante por WhatsApp para confirmar el pedido.' : 'Te enviamos por WhatsApp el link de pago de Mercado Pago.'} Por ese mismo medio coordinamos la entrega.</p>
               <a href={whatsappLink(orderMessage(lines, total, payment, totalToPay))} target="_blank" rel="noopener" className="btn btn-primario w-full">
                 <Icon name="chat" /> Enviar pedido por WhatsApp
               </a>

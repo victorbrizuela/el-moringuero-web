@@ -110,7 +110,7 @@ El mismo repositorio sirve para Vercel sin tocar nada. Las dos publicaciones con
 
 1. Entrar a vercel.com con la cuenta de GitHub y elegir **Add New > Project**.
 2. Importar el repositorio `el-moringuero-web`. Si no aparece, darle permiso a Vercel sobre ese repositorio en la pantalla que abre GitHub.
-3. Dejar todo como lo propone: Vercel lee `vercel.json` (framework Vite, `npm run build`, carpeta `dist`). No hace falta cargar variables de entorno para el sitio.
+3. Dejar todo como lo propone: Vercel lee `vercel.json` (framework Vite, `npm run build`, carpeta `dist`).
 4. **Deploy.** Queda en una dirección del tipo `el-moringuero-web.vercel.app`, y se vuelve a publicar solo con cada cambio en `main`.
 5. Dominio propio (opcional): en el proyecto, **Settings > Domains**, agregar el dominio y cargar en el proveedor del dominio los registros DNS que indica Vercel.
 
@@ -119,8 +119,12 @@ Cómo se separan las dos publicaciones:
 - `npm run build` (Vercel): base `/` y rutas limpias. `vercel.json` manda todas las rutas a `index.html` para que la app las resuelva, y deja en caché por un año los archivos de `/assets/`, que cambian de nombre en cada build.
 - `npm run build:pages` (GitHub Pages): base relativa `./` y rutas con # (`.env.pages` define `VITE_ROUTER=hash`), porque Pages no reescribe rutas.
 
-Más adelante, las funciones con claves (cotización de Correo Argentino, opiniones de Mercado Libre) van como funciones de Vercel en una carpeta `api/`, con las claves cargadas en **Settings > Environment Variables** de Vercel, nunca en el repositorio.
+Las funciones de Vercel están en `api/`. Hoy hay una:
+
+- `api/datos-transferencia.js` devuelve alias, CBU, titular y banco. El pedido la llama recién cuando alguien elige transferencia, así esos datos no quedan escritos en el repositorio ni en el código que baja el navegador. Se cargan en **Settings > Environment Variables** con los nombres `TRANSFERENCIA_ALIAS`, `TRANSFERENCIA_CBU`, `TRANSFERENCIA_TITULAR` y `TRANSFERENCIA_BANCO`, y después hay que volver a publicar (**Deployments > Redeploy**). En GitHub Pages no hay funciones: el pedido avisa que los datos se envían por WhatsApp.
+
+Más adelante, la cotización de Correo Argentino y las opiniones de Mercado Libre van del mismo modo, con sus claves en variables de entorno, nunca en el repositorio.
 
 ## Textos
 
-Son suplementos dietarios. En los textos se usa "acompaña", "aporta", "contribuye", y nunca "cura" ni "trata". Nada de cierres de venta insistentes.
+Son suplementos dietarios. Los beneficios se escriben en positivo ("puede ayudar a", "ayuda", "mejora"), con fuente, y nunca se dice que curan o tratan una enfermedad. Sin "consultá a tu médico" pegado a un beneficio: la aclaración legal va aparte, en el pie. Nada de cierres de venta insistentes ni de dos puntos explicativos. El tono es cuidado y cálido, de marca, no de chat.
