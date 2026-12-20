@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { site } from '@/config/site'
 import { asset, sizes, srcSet } from '@/lib/asset'
 import { Icon, type IconName } from '@/components/ui/Icon'
+import { farmFacts } from '@/data/about'
 
 const steps: { icon: IconName; title: string; text: string }[] = [
   { icon: 'sprout', title: 'La plantamos', text: `En nuestro campo de ${site.origin}.` },
@@ -33,6 +34,14 @@ export function FarmStory() {
             </li>
           ))}
         </ul>
+        <dl className="grid grid-cols-3 gap-4 border-t border-papel/20 pt-6">
+          {farmFacts.map((f) => (
+            <div key={f.value} className="grid content-start gap-1">
+              <dt className="font-serif text-[clamp(1.4rem,2.2vw,1.9rem)] leading-tight text-lima">{f.value}</dt>
+              <dd className="text-[.85rem] leading-snug text-papel/75">{f.short}</dd>
+            </div>
+          ))}
+        </dl>
         <Link to="/nosotros" className="enlace w-fit text-lima hover:!text-papel">Conocé el campo</Link>
       </Reveal>
     </section>
