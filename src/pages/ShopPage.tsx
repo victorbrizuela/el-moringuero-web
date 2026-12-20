@@ -64,7 +64,7 @@ export function ShopPage() {
       </div>
 
       <section className="contenedor py-12 md:py-16">
-        <p className="mb-8 text-sm text-suave">{list.length} {list.length === 1 ? 'producto' : 'productos'}</p>
+        <h2 className="mb-8 text-sm font-normal text-suave">{list.length} {list.length === 1 ? "producto" : "productos"}</h2>
         {list.length ? (
           <ProductGrid products={list} />
         ) : (

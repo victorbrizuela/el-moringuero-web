@@ -11,10 +11,11 @@ const badge = { 'out-of-stock': 'Sin stock', 'coming-soon': 'Próximamente' } as
 export function ProductCard({ product }: { product: Product }) {
   const href = `/producto/${product.slug}`
   const { images, fill } = displayImages(product)
+  const etiqueta = product.availability !== 'available' ? badge[product.availability] : product.featured ? 'Más elegido' : undefined
   return (
     <article className="group flex h-full flex-col">
-      <Link to={href} className="relative block" aria-label={product.name}>
-        <ProductImage src={images[0]} hoverSrc={images[1]} fill={fill} alt={product.name} className="[&_img]:group-hover:scale-[1.04]" />
+      <Link to={href} className="relative block" aria-label={etiqueta ? `${product.name}, ${etiqueta}` : product.name}>
+        <ProductImage src={images[0]} hoverSrc={images[1]} fill={fill} alt="" className="[&_img]:group-hover:scale-[1.04]" />
         {product.availability !== 'available' ? (
           <span className="pastilla pastilla-lima absolute top-2 left-2 max-md:min-h-[1.35rem] max-md:px-2 max-md:text-[.66rem] md:top-3 md:left-3 !normal-case">{badge[product.availability]}</span>
         ) : product.featured ? (
