@@ -66,6 +66,12 @@ export const press: { outlet: string; date: string; title: string; url: string }
     title: 'Con moringa generan productos pedidos desde todo el país',
     url: 'https://www.elterritorio.com.ar/noticias/2022/07/18/755124-con-moringa-generan-productos-pedidos-desde-todo-el-pais',
   },
+  {
+    outlet: 'Primera Edición',
+    date: 'Octubre 2016',
+    title: 'Los beneficios de tener una huerta en el patio',
+    url: 'https://www.primeraedicion.com.ar/nota/231080/los-beneficios-de-tener-una-huerta-en-el-patio/',
+  },
 ]
 
 /** Las dos notas que van en la portada: las más nuevas sobre moringa. */
