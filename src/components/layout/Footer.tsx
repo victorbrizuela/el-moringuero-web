@@ -48,7 +48,10 @@ export function Footer() {
         <p className="rounded-xl border border-tinta/60 px-5 py-4 text-center text-[0.72rem] leading-relaxed font-bold tracking-[0.06em] uppercase">{legalNotice}</p>
         <div className="mt-6 flex flex-col gap-2 text-sm text-suave md:flex-row md:justify-between">
           <p>{site.name} · {site.origin}</p>
-          <p>RNE {site.rne} · © {new Date().getFullYear()}</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link to="/arrepentimiento" className="font-bold text-tinta underline underline-offset-4">Botón de arrepentimiento</Link>
+            <span>RNE {site.rne} · © {new Date().getFullYear()}</span>
+          </p>
         </div>
       </div>
     </footer>

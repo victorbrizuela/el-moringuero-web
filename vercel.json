@@ -5,7 +5,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/(tienda|nosotros|aprende|contacto)",
+      "source": "/(tienda|nosotros|aprende|contacto|arrepentimiento)",
       "destination": "/$1/index.html"
     },
     {

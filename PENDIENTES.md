@@ -86,6 +86,12 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 - Links de pago de Mercado Pago, si se quieren por producto (`payment.mercadoPagoLinks`). Si no, se manda el link por WhatsApp con cada pedido.
 - El descuento por transferencia está en 5 % (`payment.transferDiscount`).
 
+## Botón de arrepentimiento
+
+- La página `/arrepentimiento` ya está, con un formulario que arma el pedido y lo manda por WhatsApp (no guarda datos). Funciona apenas se cargue el número de WhatsApp.
+- La Disposición 954/2025 de Defensa del Consumidor pide que el enlace esté "a simple vista, en lugar destacado y en el primer acceso", y que dentro de las 24 horas se le mande al comprador un código de trámite por el mismo medio. Hoy el enlace está en el pie de todas las páginas. Conviene que lo mire quien les lleve la parte legal: si piden que se vea sin bajar, se puede sumar arriba, junto al carrito.
+- El código del trámite lo tienen que mandar ustedes a mano por WhatsApp (por ejemplo, la fecha y un número correlativo).
+
 ## Próximas etapas (pedidas por Victor, después de la portada)
 
 - **Envíos con Correo Argentino:** el cotizador ya está hecho (`api/cotizar-envio.js`) y aparece en el pedido apenas se cargan en Vercel las variables `CORREO_USUARIO`, `CORREO_CLAVE`, `CORREO_CUSTOMER_ID`, `CORREO_CP_ORIGEN`, `CORREO_PESO_POR_UNIDAD` y `CORREO_CAJA` (ver README). Falta de Victor: pedir las credenciales de la API a Correo Argentino (formulario en correoargentino.com.ar/MiCorreo/public/contact), el código postal de despacho, cuánto pesa un pote embalado y las medidas de la caja. La generación de etiquetas queda para después.

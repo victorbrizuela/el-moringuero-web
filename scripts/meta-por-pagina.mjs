@@ -15,6 +15,7 @@ const paginas = [
   { ruta: 'tienda', titulo: 'Tienda', desc: 'Moringa en comprimidos, cápsulas, polvo y hoja triturada, y fórmulas con cúrcuma, magnesio, hibisco y hongos.' },
   { ruta: 'nosotros', titulo: 'Nosotros', desc: 'Somos una empresa familiar de Olegario Víctor Andrade, Misiones. Cultivamos moringa en el entorno de la selva misionera, la secamos a la sombra y elaboramos nuestros productos.' },
   { ruta: 'aprende', titulo: 'Qué es la moringa', desc: 'De dónde viene la moringa, a qué sabe, qué aporta y cómo sumarla al mate, al batido o a la ensalada. Con fuentes.' },
+  { ruta: 'arrepentimiento', titulo: 'Botón de arrepentimiento', desc: 'Si compraste en El Moringuero, podés arrepentirte dentro de los 10 días corridos desde que recibiste el pedido.' },
   { ruta: 'contacto', titulo: 'Contacto', desc: 'Comprá por WhatsApp o en Mercado Libre. Envíos a todo el país, retiro en Posadas y 5 % de descuento pagando por transferencia.' },
 ]
 

@@ -16,6 +16,7 @@ const routes: RouteObject[] = [
       { path: '/aprende', lazy: async () => ({ Component: (await import('@/pages/LearnPage')).LearnPage }) },
       { path: '/nosotros', lazy: async () => ({ Component: (await import('@/pages/AboutPage')).AboutPage }) },
       { path: '/contacto', lazy: async () => ({ Component: (await import('@/pages/ContactPage')).ContactPage }) },
+      { path: '/arrepentimiento', lazy: async () => ({ Component: (await import('@/pages/RefundPage')).RefundPage }) },
       { path: '*', lazy: async () => ({ Component: (await import('@/pages/NotFoundPage')).NotFoundPage }) },
     ],
   },

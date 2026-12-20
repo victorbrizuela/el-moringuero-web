@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const base = (process.env.SITE_URL || 'https://el-moringuero-web.vercel.app').replace(/\/$/, '')
 const productos = [...readFileSync(new URL('../src/data/products.ts', import.meta.url), 'utf8').matchAll(/slug: ["']([^"']+)["']/g)].map((m) => m[1])
-const rutas = ['/', '/tienda', '/aprende', '/nosotros', '/contacto', ...productos.map((s) => `/producto/${s}`)]
+const rutas = ['/', '/tienda', '/aprende', '/nosotros', '/contacto', '/arrepentimiento', ...productos.map((s) => `/producto/${s}`)]
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${rutas.map((r) => `  <url><loc>${base}${r}</loc></url>`).join('\n')}
