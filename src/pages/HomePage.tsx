@@ -12,8 +12,8 @@ import { LearnTeaser } from '@/components/home/LearnTeaser'
 import { usePageTitle } from '@/lib/usePageTitle'
 
 /**
- * Portada. Foto grande arriba, después lo que se compra, y entre medio bloques editoriales
- * con foto y mucho aire, como la referencia de diseño. Las fotos salen de scripts/editorial.py.
+ * Portada. Foto grande arriba, después lo que se compra (por objetivo y lo más elegido), y entre medio bloques editoriales
+ * con foto y mucho aire, como la referencia de diseño. Se alternan fondos claros y oscuros para marcar el ritmo. Las fotos salen de scripts/editorial.py.
  */
 export function HomePage() {
   usePageTitle()
@@ -21,6 +21,7 @@ export function HomePage() {
     <>
       <Hero />
       <NeedTiles />
+      <ProductExplorer />
       <EditorialSplit
         image="img/editorial/polvo-mesa.webp"
         alt="Hoja de moringa molida en un plato, sobre una mesa de madera"
@@ -31,7 +32,6 @@ export function HomePage() {
         <p>Cosechamos la hoja, la secamos a la sombra y la molemos. En los comprimidos de Moringa 400 no hay excipientes ni aditivos.</p>
         <p>También la tenés en polvo para cocinar y combinada con cúrcuma, jengibre, vitamina C o magnesio.</p>
       </EditorialSplit>
-      <ProductExplorer />
       <LineTiles />
       <SelvaBand />
       <IngredientStrip />
