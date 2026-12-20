@@ -15,6 +15,7 @@ import { formatPrice } from '@/lib/format'
 import { priceWith } from '@/lib/payment'
 import { productBadges } from '@/lib/badges'
 import { usePageTitle } from '@/lib/usePageTitle'
+import { getIngredient } from '@/data/ingredients'
 import { whatsappLink } from '@/lib/whatsapp'
 import { useCart } from '@/state/cart'
 import type { Product } from '@/types/catalog'
@@ -23,6 +24,9 @@ import { StickyBuyBar } from '@/components/product/StickyBuyBar'
 import { IngredientsSection } from '@/components/product/IngredientsSection'
 
 const hasMoringa = (p: Product) => p.ingredients.includes('moringa')
+
+/** Ingredientes sin foto: se muestran con su símbolo. */
+const simbolos: Record<string, string> = { 'vitamina-c': 'C', magnesio: 'Mg', zinc: 'Zn' }
 
 export function ProductPage() {
   const { slug = '' } = useParams()
@@ -48,6 +52,30 @@ export function ProductPage() {
         </p>
       )}
       {product.supplyText && !days && <p className="text-suave">{product.supplyText}</p>}
+      {product.ingredients.length > 1 && (
+        <ul className="mt-2 flex flex-wrap gap-2" aria-label="Ingredientes">
+          {product.ingredients.map((id) => {
+            const ing = getIngredient(id)
+            if (!ing) return null
+            return (
+              <li key={id}>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('ingredientes')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                  className="flex items-center gap-2 rounded-full border border-linea bg-papel py-1 pr-3.5 pl-1 text-[0.85rem] transition-colors hover:border-tinta/40"
+                >
+                  {ing.image ? (
+                    <img src={asset(ing.image.replace(/\.webp$/, '-600.webp'))} alt="" className="size-7 rounded-full object-cover" loading="lazy" />
+                  ) : (
+                    <span className="grid size-7 place-items-center rounded-full bg-verde-oscuro font-serif text-[0.8rem] text-papel">{simbolos[id] ?? ing.name.slice(0, 1)}</span>
+                  )}
+                  {ing.name}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
     </div>
   )
   const badge = product.availability === 'out-of-stock' ? 'Sin stock' : product.availability === 'coming-soon' ? 'Próximamente' : product.featured ? 'Más elegido' : undefined
