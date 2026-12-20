@@ -110,14 +110,18 @@ function RecipesSection() {
         <SectionHeading kicker="Recetas" title="Ideas simples para todos los días">
           Si es tu primera vez con moringa, empezá con poca cantidad.
         </SectionHeading>
-        <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-6">
           {recipes.map((r, i) => {
             const product = getProduct(r.product)
+            // Cinco recetas: tres en la primera fila y dos más anchas en la segunda, sin huecos.
+            const n = recipes.length
+            const ancha = n % 3 === 2 && i >= n - 2
+            const solaMd = n % 2 === 1 && i === n - 1
             return (
-              <Reveal as="article" key={r.slug} delay={(i % 3) * 80} className="grid content-start gap-5 scroll-mt-28" >
-                <div id={`receta-${r.slug}`} className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-tile)] bg-arena">
+              <Reveal as="article" key={r.slug} delay={(i % 3) * 80} className={`grid content-start gap-5 scroll-mt-28 ${ancha ? 'lg:col-span-3' : 'lg:col-span-2'} ${solaMd ? 'md:max-lg:col-span-2' : ''}`}>
+                <div id={`receta-${r.slug}`} className={`relative aspect-[4/5] overflow-hidden rounded-[var(--radius-tile)] bg-arena ${ancha ? 'lg:aspect-[3/2]' : ''} ${solaMd ? 'md:max-lg:aspect-[16/9]' : ''}`}>
                   {r.image ? (
-                    <img src={asset(r.image)} srcSet={srcSet(r.image)} sizes={sizes.third} alt={r.name} loading="lazy" className="absolute inset-0 size-full object-cover" />
+                    <img src={asset(r.image)} srcSet={srcSet(r.image)} sizes={sizes.third} alt={r.name} loading="lazy" className={`absolute inset-0 size-full object-cover ${ancha ? 'lg:object-[50%_78%]' : ''}`} />
                   ) : (
                     <div className="absolute inset-0 grid place-items-center bg-verde p-8 text-center font-serif text-4xl text-papel/90 italic">{r.name}</div>
                   )}
