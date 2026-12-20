@@ -179,3 +179,13 @@
   .rama-divisor .rama-hoja { transition-delay: var(--retraso, 0ms); }
   @media (prefers-reduced-motion: reduce) { .rama-divisor-tallo { stroke-dashoffset: 0; transition: none; } }
 }
+
+/* Fotos de paisaje que se desplazan apenas al bajar (solo navegadores con animaciones ligadas al scroll) */
+@layer components {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .paralaje { animation: paralaje linear both; animation-timeline: view(); animation-range: cover; }
+      @keyframes paralaje { from { transform: translateY(-5%) scale(1.12); } to { transform: translateY(5%) scale(1.12); } }
+    }
+  }
+}

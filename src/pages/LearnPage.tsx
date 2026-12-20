@@ -47,7 +47,7 @@ function ArticleSection() {
           {i === 2 && (
             <Reveal as="figure" className="grid gap-3 md:col-span-2">
               <div className="aspect-[16/10] overflow-hidden rounded-[var(--radius-tile)] bg-arena md:aspect-[21/9]">
-                <img src={asset('img/editorial/camino-colorado.webp')} srcSet={srcSet('img/editorial/camino-colorado.webp', true)} sizes="(min-width: 1376px) 1250px, 92vw" alt="Camino de tierra colorada entre árboles" loading="lazy" className="size-full object-cover" />
+                <img src={asset('img/editorial/camino-colorado.webp')} srcSet={srcSet('img/editorial/camino-colorado.webp', true)} sizes="(min-width: 1376px) 1250px, 92vw" alt="Camino de tierra colorada entre árboles" loading="lazy" className="paralaje size-full object-cover" />
               </div>
               <figcaption className="text-[.9rem] text-suave">Tierra colorada y monte, como en el entorno de nuestro campo.</figcaption>
             </Reveal>
