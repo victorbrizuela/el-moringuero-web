@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { article, generalFaq, ingredients, recipes } from '@/data/learn'
 import { getProduct } from '@/lib/catalog'
@@ -40,12 +40,22 @@ function ArticleSection() {
       </header>
       <div className="seccion contenedor grid gap-x-16 gap-y-12 md:grid-cols-2">
         {article.blocks.map((b, i) => (
-          <Reveal key={b.title} className="grid content-start gap-3 border-t border-linea pt-6">
+          <Fragment key={b.title}>
+          {i === 2 && (
+            <Reveal as="figure" className="grid gap-3 md:col-span-2">
+              <div className="aspect-[16/10] overflow-hidden rounded-[var(--radius-tile)] bg-arena md:aspect-[21/9]">
+                <img src={asset('img/editorial/camino-colorado.webp')} srcSet={srcSet('img/editorial/camino-colorado.webp', true)} sizes="(min-width: 1376px) 1250px, 92vw" alt="Camino de tierra colorada entre árboles" loading="lazy" className="size-full object-cover" />
+              </div>
+              <figcaption className="text-[.9rem] text-suave">Tierra colorada y monte, como en el entorno de nuestro campo.</figcaption>
+            </Reveal>
+          )}
+          <Reveal className="grid content-start gap-3 border-t border-linea pt-6">
             <p className="font-serif text-lg text-oliva">0{i + 1}</p>
             <h2 className="titulo-md">{b.title}</h2>
             <p className="text-suave">{b.text}</p>
             {b.source && <p className="text-[0.8rem] text-suave">Fuente: <a href={b.source.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-tinta">{b.source.label}</a></p>}
           </Reveal>
+          </Fragment>
         ))}
       </div>
     </article>

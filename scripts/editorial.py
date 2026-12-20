@@ -26,6 +26,7 @@ FOTOS = {
     'chipa':        ('un-1559141680-d0bd7bc5af84', 'editorial', 4 / 5, .5, .62, 1.0, (600, 1200)),
     # Selva misionera (portada): río entre selva en Misiones y camino de tierra colorada en la misma selva atlántica
     'selva':        ('un-1690556193818-21b494a00896', 'editorial', 16 / 9, .5, .5, 1.0, (600, 1200, 2000)),
+    'camino-colorado': ('un-1662735090003-2f0215886b8b', 'editorial', 21 / 9, .55, .7, 1.05, (600, 1200, 2000)),
     'tierra-colorada': ('un-1662735090003-2f0215886b8b', 'editorial', 4 / 5, .55, .6, 1.05, (600, 1200)),
     # Nosotros
     'hojas-calidas': ('un-1731918734213-cd9a81a3184a', 'editorial', 16 / 9, .5, .45, 1.0, (600, 1200, 2000)),

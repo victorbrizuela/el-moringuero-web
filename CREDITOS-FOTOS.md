@@ -27,6 +27,7 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/editorial/plantin | https://unsplash.com/ (photo-1631401551847, plantín en la mano) |
 | img/editorial/secado | https://unsplash.com/ (photo-1627654315169, atado de hierbas secándose) |
 | img/editorial/selva | https://unsplash.com/photos/_ST6_evxqgo (Lucia Durdos, Misiones) |
+| img/editorial/camino-colorado | https://unsplash.com/photos/alx7u1MU44g (Projeto Café Gato-Mourisco, Brasil) |
 | img/editorial/tierra-colorada | https://unsplash.com/photos/alx7u1MU44g (Projeto Café Gato-Mourisco, Brasil) |
 
 Licencias: https://www.pexels.com/license/ y https://unsplash.com/license
