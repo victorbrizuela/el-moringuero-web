@@ -8,6 +8,7 @@ import { Reveal } from '@/components/ui/Reveal'
 import { Process } from '@/components/home/Process'
 import { usePageTitle } from '@/lib/usePageTitle'
 import { farmFacts, press, story } from '@/data/about'
+import { HarvestCalendar } from '@/components/ui/HarvestCalendar'
 
 /** Tres fotos del mismo alto y la misma proporción, alineadas. */
 const photos = [
@@ -50,6 +51,10 @@ export function AboutPage() {
             </Reveal>
           ))}
         </div>
+        <Reveal className="contenedor grid gap-5 pb-14 md:pb-20">
+          <p className="rotulo">El año en el campo</p>
+          <HarvestCalendar />
+        </Reveal>
       </section>
 
       <section className="seccion contenedor grid auto-cols-[80%] grid-flow-col gap-4 overflow-x-auto [scrollbar-width:none] snap-x snap-mandatory scroll-px-[clamp(1.25rem,4.4vw,4rem)] sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-3 sm:overflow-visible">
