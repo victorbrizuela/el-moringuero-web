@@ -54,6 +54,8 @@
   em { font-style: normal; }
   ::selection { background: var(--color-lima-suave); color: var(--color-tinta); }
   :focus-visible { outline: 2px solid var(--color-verde); outline-offset: 3px; border-radius: 4px; }
+  /* Sobre fondos oscuros o fotos, el foco se marca en lima para que se vea. */
+  :is(.bg-verde-oscuro, .text-papel, footer .bg-verde-oscuro) :focus-visible { outline-color: var(--color-lima); }
 }
 
 @layer components {
