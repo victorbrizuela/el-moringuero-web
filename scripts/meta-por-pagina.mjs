@@ -38,4 +38,6 @@ for (const p of paginas) {
   mkdirSync(dir, { recursive: true })
   writeFileSync(new URL('index.html', dir), out)
 }
+// Una dirección de producto que no existe cae en el 404 de Vercel: que muestre el sitio con su página de error.
+writeFileSync(new URL('404.html', dist), html.replace(/<title>[^<]*<\/title>/, `<title>Página no encontrada · ${marca}</title>`))
 console.log(`meta por página: ${paginas.length} páginas`)
