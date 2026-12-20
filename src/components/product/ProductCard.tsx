@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom'
 import { ProductImage } from '@/components/ui/ProductImage'
 import { formatPrice } from '@/lib/format'
-import { displayImages } from '@/lib/catalog'
+import { displayImages, needName, lineOf, lineName } from '@/lib/catalog'
 import type { Product } from '@/types/catalog'
 import { AddToCartButton } from './AddToCartButton'
 
 const badge = { 'out-of-stock': 'Sin stock', 'coming-soon': 'Próximamente' } as const
 
-/** Tarjeta de producto: foto cuadrada sobre arena, nombre en negrita, una línea de qué es y el botón de agregar. */
+/** Tarjeta de producto: foto cuadrada sobre arena, para qué sirve en un rótulo, nombre en negrita, una línea de qué es y el botón de agregar. */
 export function ProductCard({ product }: { product: Product }) {
   const href = `/producto/${product.slug}`
   const { images, fill } = displayImages(product)
@@ -23,6 +23,7 @@ export function ProductCard({ product }: { product: Product }) {
         ) : null}
       </Link>
       <div className="flex flex-1 flex-col gap-2 pt-5">
+        <p className="min-h-[1.1rem] text-[.7rem] leading-tight font-bold tracking-[.14em] text-verde uppercase md:text-[.74rem]">{product.needs[0] ? needName(product.needs[0]) : lineName(lineOf(product))}</p>
         <h3 className="text-[1.2rem] leading-snug font-bold md:text-[1.3rem]">
           <Link to={href} className="transition-colors hover:text-verde">{product.name}</Link>
         </h3>
