@@ -127,6 +127,42 @@ export const ingredients: Ingredient[] = [
       "citrato-magnesio",
       "moringa-magnesio"
     ]
+  },
+  {
+    id: "centella",
+    name: "Centella asiática",
+    scientificName: "Centella asiatica",
+    color: "#4E8A3A",
+    whatItIs: "Una planta rastrera de hojas chicas en forma de abanico, que crece en lugares húmedos. Se usa la hoja seca.",
+    use: "En la India forma parte de la medicina ayurvédica desde hace miles de años. En Centella asiática + Vitamina C va junto con vitamina C.",
+    source: { label: "Gohil y otros, Indian Journal of Pharmaceutical Sciences, 2010", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3116297/" },
+    products: [
+      "centella-vitc"
+    ]
+  },
+  {
+    id: "reishi",
+    name: "Reishi",
+    scientificName: "Ganoderma lucidum",
+    color: "#7A3B2E",
+    whatItIs: "Un hongo de textura leñosa, con el sombrero rojizo y brillante. En China se lo llama lingzhi.",
+    use: "Se usa en la medicina tradicional china desde hace más de 2000 años. Hoy se consume en polvo, en té y como suplemento.",
+    source: { label: "Chan y otros, Pharmaceutical Biology, 2021", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8409941/" },
+    products: [
+      "reishi"
+    ]
+  },
+  {
+    id: "melena",
+    name: "Melena de león",
+    scientificName: "Hericium erinaceus",
+    color: "#B59A6A",
+    whatItIs: "Un hongo comestible, blanco y de aspecto peludo, nativo de América del Norte, Europa y Asia.",
+    use: "Tiene una larga tradición en la medicina china, y hoy se consume también como suplemento.",
+    source: { label: "Menon y otros, Frontiers in Nutrition, 2025", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434001/" },
+    products: [
+      "melena-de-leon"
+    ]
   }
 ]
 

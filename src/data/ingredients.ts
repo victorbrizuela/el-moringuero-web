@@ -255,7 +255,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     detail: 'Centella asiatica',
     image: 'img/ingredientes/centella.webp',
     question: '¿Qué es la centella asiática?',
-    intro: 'Una planta rastrera de hojas redondas que crece en lugares húmedos. Se usa la hoja seca.',
+    intro: 'Una planta rastrera de hojas chicas en forma de abanico, que crece en lugares húmedos. En la India se usa hace miles de años en la medicina ayurvédica.',
     points: [],
   },
   reishi: {
@@ -264,7 +264,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     detail: 'Ganoderma lucidum',
     image: 'img/ingredientes/reishi.webp',
     question: '¿Qué es el reishi?',
-    intro: 'Un hongo que crece sobre la madera, de sombrero brillante y color rojizo. Se usa en forma de extracto seco.',
+    intro: 'Un hongo de textura leñosa, con el sombrero rojizo y brillante. En China se lo llama lingzhi y se usa en la medicina tradicional desde hace más de 2000 años.',
     points: [],
   },
   melena: {
@@ -273,7 +273,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     detail: 'Hericium erinaceus',
     image: 'img/ingredientes/melena.webp',
     question: '¿Qué es la melena de león?',
-    intro: 'Un hongo blanco de aspecto peludo que crece sobre troncos. Se usa en forma de extracto seco.',
+    intro: 'Un hongo comestible, blanco y de aspecto peludo, nativo de América del Norte, Europa y Asia. Tiene una larga tradición en la medicina china.',
     points: [],
   },
 }

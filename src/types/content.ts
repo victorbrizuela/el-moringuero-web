@@ -30,6 +30,8 @@ export interface Ingredient {
   color: string
   whatItIs: string
   use: string
+  /** Fuente de lo que dice el ingrediente, si hace falta citarla. */
+  source?: { label: string; url: string }
   products: string[]
 }
 

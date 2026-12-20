@@ -1,6 +1,7 @@
 import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { article, generalFaq, ingredients, recipes } from '@/data/learn'
+import { ingredients as fichaIngredientes } from '@/data/ingredients'
 import { getProduct } from '@/lib/catalog'
 import { asset, sizes, srcSet } from '@/lib/asset'
 import { Accordion } from '@/components/ui/Accordion'
@@ -8,6 +9,8 @@ import { Pending } from '@/components/ui/Pending'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { usePageTitle } from '@/lib/usePageTitle'
+
+const ingredientPhotos: Record<string, string | undefined> = Object.fromEntries(Object.values(fichaIngredientes).map((i) => [i.id, i.image]))
 
 export function LearnPage() {
   usePageTitle('Aprendé')
@@ -66,6 +69,8 @@ function IngredientGuide() {
   const [activeId, setActiveId] = useState(ingredients[0].id)
   const active = ingredients.find((i) => i.id === activeId) ?? ingredients[0]
   const inProducts = active.products.map(getProduct).filter(Boolean)
+  // La foto sale de la ficha de ingredientes (el hibisco ahí se llama 'ibiscus').
+  const foto = ingredientPhotos[active.id === 'hibiscus' ? 'ibiscus' : active.id]
   return (
     <section id="ingredientes" className="seccion scroll-mt-24 bg-papel">
       <div className="contenedor">
@@ -82,9 +87,16 @@ function IngredientGuide() {
             ))}
           </div>
           <div aria-live="polite" className="grid content-start gap-8 rounded-[var(--radius-tile)] bg-arena p-7 md:p-10">
-            <div>
-              <h3 className="titulo-md">{active.name}</h3>
-              <p className="font-serif text-lg text-suave italic">{active.scientificName}</p>
+            <div className="flex items-center justify-between gap-6">
+              <div>
+                <h3 className="titulo-md">{active.name}</h3>
+                <p className="font-serif text-lg text-suave italic">{active.scientificName}</p>
+              </div>
+              {foto && (
+                <span className="foto-ambiente block size-24 shrink-0 overflow-hidden rounded-full md:size-32">
+                  <img key={foto} src={asset(foto)} srcSet={srcSet(foto)} sizes="8rem" alt="" className="size-full object-cover [animation:aparecer_.5s_ease]" />
+                </span>
+              )}
             </div>
             <div className="grid gap-8 md:grid-cols-2">
               <div className="grid content-start gap-2">
@@ -94,6 +106,7 @@ function IngredientGuide() {
               <div className="grid content-start gap-2">
                 <h4 className="rotulo">Para qué se usa</h4>
                 <p>{active.use}</p>
+                {active.source && <p className="text-[0.8rem] text-suave">Fuente: <a href={active.source.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-tinta">{active.source.label}</a></p>}
               </div>
             </div>
             {inProducts.length > 0 && (

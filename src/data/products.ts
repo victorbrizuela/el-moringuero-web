@@ -925,7 +925,7 @@ export const products: Product[] = [
   {
     slug: "reishi",
     name: "Reishi",
-    summary: "Extracto seco de reishi en comprimidos.",
+    summary: "Comprimidos de reishi.",
     presentation: "Comprimidos",
     format: "comprimidos",
     needs: [],
@@ -952,7 +952,7 @@ export const products: Product[] = [
   {
     slug: "melena-de-leon",
     name: "Melena de león",
-    summary: "Extracto seco de melena de león en comprimidos.",
+    summary: "Comprimidos de melena de león.",
     presentation: "Comprimidos",
     format: "comprimidos",
     needs: [],
