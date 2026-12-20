@@ -242,11 +242,11 @@ export const ingredients: Record<IngredientId, Ingredient> = {
   },
   ibiscus: {
     id: 'ibiscus',
-    name: 'Flor de ibiscus',
+    name: 'Flor de hibisco',
     detail: 'Hibiscus sabdariffa',
     image: 'img/ingredientes/ibiscus.webp',
-    question: '¿Por qué el ibiscus?',
-    intro: 'También se la conoce como rosella. Sus flores secas dan un té rojo y ácido.',
+    question: '¿Por qué el hibisco?',
+    intro: 'También se la conoce como rosella o flor de Jamaica. Sus flores secas dan una infusión roja y algo ácida.',
     points: [],
   },
   centella: {

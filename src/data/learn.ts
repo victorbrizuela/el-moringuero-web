@@ -107,10 +107,10 @@ export const ingredients: Ingredient[] = [
   },
   {
     id: "hibiscus",
-    name: "Ibiscus",
+    name: "Hibisco",
     scientificName: "Hibiscus sabdariffa",
     color: "#B3274C",
-    whatItIs: "La flor seca del ibiscus, también llamada rosella o flor de Jamaica. Da una infusión roja y algo ácida.",
+    whatItIs: "La flor seca del hibisco, también llamada rosella o flor de Jamaica. Da una infusión roja y algo ácida.",
     use: "Sus flores secas se usan para preparar un té rojo y ácido. En Hibiscus Complex va junto con té verde y zinc.",
     products: [
       "hibiscus-complex"
