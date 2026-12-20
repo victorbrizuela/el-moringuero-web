@@ -5,7 +5,9 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 
 const base = (process.env.SITE_URL || 'https://el-moringuero-web.vercel.app').replace(/\/$/, '')
 const dist = new URL('../dist/', import.meta.url)
-const html = readFileSync(new URL('index.html', dist), 'utf8')
+const conPortada = readFileSync(new URL('index.html', dist), 'utf8')
+// La foto de la portada se precarga solo en el inicio.
+const html = conPortada.replace(/\s*<!-- Foto de la portada[^>]*-->\s*<link rel="preload" as="image"[^>]*>/, '')
 const marca = 'El Moringuero'
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
