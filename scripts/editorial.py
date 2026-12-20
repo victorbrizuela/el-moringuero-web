@@ -32,7 +32,6 @@ FOTOS = {
     'hojas-calidas': ('un-1731918734213-cd9a81a3184a', 'editorial', 16 / 9, .5, .45, 1.0, (600, 1200, 2000)),
     'plantin':      ('un-1631401551847-78450ef649d8', 'editorial', 4 / 5, .5, .45, 1.0, (600, 1200)),
     'secado':       ('un-1627654315169-036fc27b7c33', 'editorial', 4 / 5, .5, .45, 1.0, (600, 1200)),
-    'capsulas':     ('un-1664956618021-73c47736845e', 'editorial', 4 / 5, .62, .55, 1.0, (600, 1200)),
     # Ingredientes, cuadradas
     'moringa':      ('px-30726910', 'ingredientes', 1, .5, .4, 1.0, (600, 1200)),
     'curcuma':      ('un-1615485500834-bc10199bc727', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
@@ -44,7 +43,6 @@ FOTOS = {
     'reishi':       ('un-1630623081968-3d73bc9b39ff', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
     'melena':       ('un-1733065043057-164f79e7c7f3', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
     # Líneas de la tienda
-    'tinturas':     ('un-1671493234254-15fc6c91aa87', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
 }
 
 
