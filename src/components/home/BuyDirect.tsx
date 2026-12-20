@@ -4,8 +4,8 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 
 const items: { icon: IconName; label: string }[] = [
   { icon: 'sprout', label: 'Cultivo propio' },
-  { icon: 'chat', label: 'Pedido por WhatsApp' },
-  { icon: 'card', label: '5 % off por transferencia' },
+  { icon: 'chat', label: 'Pedidos por WhatsApp' },
+  { icon: 'card', label: '5 % de descuento por transferencia' },
   { icon: 'truck', label: 'Envíos a todo el país' },
 ]
 
@@ -15,8 +15,8 @@ export function BuyDirect() {
     <section className="seccion bg-arena">
       <div className="contenedor grid justify-items-center gap-12 text-center">
         <h2 className="titulo-md max-w-[30ch]">
-          Comprale directo a quienes la cultivan
-          <span className="mt-6 block text-[0.8em] leading-snug">Mejor precio pagando por transferencia<br />y te asesoramos en cada pedido</span>
+          Comprá directo a quienes la cultivan
+          <span className="mt-6 block text-[0.8em] leading-snug">Un 5 % menos pagando por transferencia,<br />y asesoramiento en cada pedido</span>
         </h2>
         <ul className="grid w-full max-w-5xl grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           {items.map((it, i) => (
@@ -26,7 +26,7 @@ export function BuyDirect() {
             </Reveal>
           ))}
         </ul>
-        <Link to="/tienda" className="btn btn-primario">Armar mi pedido</Link>
+        <Link to="/tienda" className="btn btn-primario">Ir a la tienda</Link>
       </div>
     </section>
   )

@@ -19,7 +19,8 @@ export interface Article {
   image: string
   imageAlt: string
   readingTime: string
-  blocks: { title: string; text: string }[]
+  /** Cada bloque puede citar la fuente de lo que afirma. */
+  blocks: { title: string; text: string; source?: { label: string; url: string } }[]
 }
 
 export interface Ingredient {

@@ -12,10 +12,10 @@ export function Footer() {
       <div className="border-b border-linea">
         <div className="contenedor flex flex-col items-start justify-between gap-5 py-10 md:flex-row md:items-center">
           <div className="grid gap-1">
-            <h2 className="titulo-md">¿Dudas con tu pedido?</h2>
-            <p className="text-suave">Te respondemos por WhatsApp y te ayudamos a elegir.</p>
+            <h2 className="titulo-md">¿Tenés alguna consulta?</h2>
+            <p className="text-suave">Te asesoramos por WhatsApp para que elijas el producto que mejor se adapta a vos.</p>
           </div>
-          <a href={whatsappLink('Hola, les escribo desde el sitio de El Moringuero.')} target="_blank" rel="noopener" className="btn btn-primario"><Icon name="chat" className="size-5" />Escribinos</a>
+          <a href={whatsappLink('Hola, les escribo desde el sitio de El Moringuero.')} target="_blank" rel="noopener" className="btn btn-primario"><Icon name="chat" className="size-5" />Consultar</a>
         </div>
       </div>
 

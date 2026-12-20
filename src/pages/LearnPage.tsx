@@ -44,6 +44,7 @@ function ArticleSection() {
             <p className="font-serif text-lg text-oliva">0{i + 1}</p>
             <h2 className="titulo-md">{b.title}</h2>
             <p className="text-suave">{b.text}</p>
+            {b.source && <p className="text-[0.8rem] text-suave">Fuente: <a href={b.source.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-tinta">{b.source.label}</a></p>}
           </Reveal>
         ))}
       </div>

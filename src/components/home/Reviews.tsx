@@ -15,7 +15,7 @@ export function Reviews() {
         <div className="contenedor flex flex-col items-start justify-between gap-5 border-y border-linea py-10 md:flex-row md:items-center">
           <div className="grid gap-2">
             <p className="rotulo">Opiniones de compradores</p>
-            <h2 className="titulo-md">Leé lo que dicen quienes ya nos compraron</h2>
+            <h2 className="titulo-md">Opiniones de quienes ya nos eligieron</h2>
           </div>
           <a href={mercadoLibreLink} target="_blank" rel="noopener" className="btn btn-contorno max-md:w-full max-md:whitespace-normal max-md:text-center">Ver opiniones en Mercado Libre</a>
         </div>
@@ -27,7 +27,7 @@ export function Reviews() {
       <div className="contenedor">
         <div className="mb-10 grid gap-2">
           <p className="rotulo">Opiniones de compradores</p>
-          <h2 className="titulo-lg">Lo que dicen quienes ya la toman</h2>
+          <h2 className="titulo-lg">Lo que dicen quienes ya nos eligieron</h2>
         </div>
         <div className="carrusel">
           {real.map((r, i) => {

@@ -1,38 +1,40 @@
 import type { Article, Ingredient, Recipe, Faq } from '@/types/content'
 
-// Textos de la sección Aprendé. Son suplementos dietarios: usar "acompaña", "aporta", "contribuye", nunca "cura" ni "trata".
+// Textos de la sección Aprendé. Son suplementos dietarios: los beneficios van en positivo y con fuente, nunca "cura" ni "trata".
 
 export const article: Article = {
   kicker: "Nota de tapa",
   title: "¿Qué es la moringa?",
-  lead: "Un árbol de hojas chiquitas que crece feliz en el calor de Misiones. Te contamos de dónde viene, a qué sabe y cómo se toma.",
+  lead: "Un árbol de hojas pequeñas que se adaptó muy bien al clima de Misiones. De dónde viene, a qué sabe y cómo incorporarla.",
   image: "img/editorial/hojas-sol.webp",
   imageAlt: "Ramas de moringa al sol",
   readingTime: "3 minutos de lectura",
   blocks: [
     {
-      title: "Un árbol, no un yuyo",
-      text: "La moringa (Moringa oleifera) es un árbol originario del sur de Asia. Crece rápido, aguanta el calor y da hojas todo el año. Por eso se adaptó tan bien a la tierra colorada misionera."
-    },
-    {
-      title: "La parte que se usa",
-      text: "De la planta se aprovecha sobre todo la hoja. Es chica, ovalada y de un verde parejo. Se cosecha la rama entera, se seca a la sombra y después se separa la hoja para molerla."
+      title: "Un árbol que llegó de lejos",
+      text: "La moringa (Moringa oleifera) es originaria de las laderas del Himalaya, en el norte de la India, y hoy se cultiva en casi toda la franja tropical y subtropical. Crece rápido y vuelve a brotar con fuerza después de cada corte. No tolera las heladas, por eso en Misiones se cosecha de octubre a junio y en invierno la planta descansa."
     },
     {
       title: "A qué sabe",
-      text: "Tiene un sabor vegetal suave, parecido al de una hoja verde seca, con un fondo apenas picante. En comprimidos o cápsulas no se siente. En polvo se nota más y combina bien con frutas, mate y comidas saladas."
+      text: "Tiene un sabor vegetal suave, parecido al de una hoja verde seca, con un fondo apenas picante. En comprimidos o cápsulas no se percibe. En polvo se nota más y combina bien con frutas, con el mate y con comidas saladas."
     },
     {
       title: "Qué aporta",
-      text: "La hoja de moringa reúne vitaminas, ácidos fenólicos y flavonoides como la quercetina y el kaempferol. Varios de esos compuestos actúan como antioxidantes. Es una forma simple de sumar nutrientes a lo que ya comés."
+      text: "La hoja de moringa contiene vitaminas, minerales y compuestos vegetales como la quercetina y el kaempferol, que tienen acción antioxidante. Es una manera simple de sumar nutrientes a la alimentación de todos los días.",
+      source: { label: "Vergara-Jiménez y otros, Antioxidants, 2017", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5745501/" }
+    },
+    {
+      title: "Reconocida como alimento",
+      text: "Desde 2018 la hoja de moringa forma parte del Código Alimentario Argentino como hierba para infusiones. El rótulo debe indicar un consumo máximo equivalente a 5 gramos por día.",
+      source: { label: "Resolución Conjunta 15/2018, Boletín Oficial", url: "https://www.boletinoficial.gob.ar/detalleAviso/primera/196328/20181121" }
     },
     {
       title: "Cómo se toma",
-      text: "En comprimidos o cápsulas, con agua y con las comidas. En polvo, una porción por día en batidos, comidas o mate. Triturada, en el mate o en infusión. Si es tu primera vez, empezá con poca cantidad."
+      text: "En comprimidos o cápsulas, con agua y junto con las comidas. En polvo, una porción por día en batidos, comidas o mate. Triturada, en el mate o en infusión. Si es la primera vez, conviene empezar con poca cantidad."
     },
     {
-      title: "Cómo la hacemos nosotros",
-      text: "La plantamos y la cosechamos en nuestro campo de Olegario Víctor Andrade, sin agroquímicos. La secamos en invernadero, la molemos y la envasamos. Cada envase sale de acá."
+      title: "Cómo la elaboramos",
+      text: "La cultivamos sin agroquímicos en Olegario Víctor Andrade. Cortamos la rama entera a mano y la colgamos a secar a la sombra, en el invernadero, hasta que la hoja se desprende sola. Después la molemos y la envasamos nosotros."
     }
   ]
 }
@@ -239,11 +241,11 @@ export const recipes: Recipe[] = [
 export const generalFaq: Faq[] = [
   {
     q: "¿La moringa es un medicamento?",
-    a: "No, son suplementos dietarios. Suman nutrientes a lo que ya comés."
+    a: "No. Son suplementos dietarios, pensados para complementar la alimentación de todos los días."
   },
   {
     q: "¿Quién tiene que consultar antes de tomarla?",
-    a: "Si estás embarazada, amamantando, tomás medicación o tenés una condición de salud, conviene que lo charles con tu médico antes de empezar."
+    a: "Si estás embarazada o amamantando, tomás alguna medicación o tenés una condición de salud, te recomendamos consultarlo con tu médico antes de empezar."
   },
   {
     q: "¿Tienen registro?",
@@ -251,10 +253,10 @@ export const generalFaq: Faq[] = [
   },
   {
     q: "¿Comprimidos, cápsulas o polvo?",
-    a: "Los comprimidos y las cápsulas no tienen sabor y son fáciles de llevar. El polvo rinde más y sirve para cocinar. La hoja triturada es para mate e infusiones."
+    a: "Los comprimidos y las cápsulas no tienen sabor y son prácticos para llevar. El polvo rinde más y se puede sumar a las comidas. La hoja triturada es para el mate y las infusiones."
   },
   {
     q: "¿Cómo compro?",
-    a: "Armás el pedido en la tienda y lo mandás por WhatsApp. Ahí coordinamos el pago y el envío a cualquier punto del país, o el retiro en Posadas. También podés comprarnos en Mercado Libre."
+    a: "Elegís los productos en la tienda y enviás el pedido por WhatsApp. Por ese medio coordinamos el pago y el envío a todo el país, o el retiro en Posadas. Nuestros productos también están en Mercado Libre."
   }
 ]

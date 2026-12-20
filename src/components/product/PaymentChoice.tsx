@@ -12,12 +12,12 @@ export function PaymentChoice({ price, compact = false }: { price: number | null
   // Nombre propio por instancia: la ficha y el panel del pedido muestran la elección a la vez y no pueden compartir grupo.
   const name = useId()
   const options: { id: PaymentMethod; title: string; note: string }[] = [
-    { id: 'transferencia', title: 'Transferencia', note: `${transferDiscountText} de descuento. Mandás el comprobante por WhatsApp.` },
-    { id: 'mercadopago', title: 'Mercado Pago', note: 'Tarjeta, débito o dinero en cuenta, con el link que te pasamos.' },
+    { id: 'transferencia', title: 'Transferencia', note: `${transferDiscountText} de descuento sobre el total.` },
+    { id: 'mercadopago', title: 'Mercado Pago', note: 'Crédito, débito o dinero en cuenta, con un link de pago.' },
   ]
   return (
     <fieldset className="grid gap-2 md:gap-3">
-      <legend className="sr-only">Elegí cómo pagar</legend>
+      <legend className="sr-only">Medio de pago</legend>
       {options.map((o) => {
         const selected = payment === o.id
         const best = o.id === 'transferencia'

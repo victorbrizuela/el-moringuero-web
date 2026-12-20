@@ -45,8 +45,8 @@ export function CartDrawer() {
 
         {lines.length === 0 ? (
           <div className="grid flex-1 place-content-center gap-4 p-8 text-center">
-            <p className="font-serif text-2xl">Todavía no sumaste nada</p>
-            <p className="text-suave">Elegí tus productos en la tienda y cerramos el pedido por WhatsApp.</p>
+            <p className="font-serif text-2xl">Tu pedido está vacío</p>
+            <p className="text-suave">Elegí tus productos en la tienda. Después confirmamos el pedido por WhatsApp.</p>
             <Link to="/tienda" onClick={close} className="btn btn-primario mx-auto mt-2">Ir a la tienda</Link>
           </div>
         ) : (

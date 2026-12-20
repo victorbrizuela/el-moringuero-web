@@ -15,6 +15,6 @@ export const navigation = [
 /** Avisos que rotan en la barra de arriba. La parte "highlight" va en lima. */
 export const announcements = [
   { highlight: 'Cultivo propio', text: 'en Olegario Víctor Andrade, Misiones', to: '/nosotros' },
-  { highlight: 'Transferencia con 5 % off', text: 'en todos los productos', to: '/tienda' },
+  { highlight: '5 % de descuento', text: 'pagando por transferencia', to: '/contacto#como-pagar' },
   { highlight: 'Envíos a todo el país', text: 'o retiro en Posadas', to: '/contacto' },
 ]

@@ -15,19 +15,19 @@ export function ContactPage() {
   const channels: { icon: IconName; title: string; body: React.ReactNode; action?: React.ReactNode }[] = [
     {
       icon: 'basket',
-      title: 'En esta página',
-      body: 'Armás el pedido acá y lo cerramos por WhatsApp. Enviamos a todo el país o retirás en Posadas.',
+      title: 'En nuestro sitio',
+      body: 'Elegís los productos en este sitio y confirmamos el pedido por WhatsApp. Hacemos envíos a todo el país y también podés retirar en Posadas.',
     },
     {
       icon: 'truck',
       title: 'En Mercado Libre',
-      body: 'También podés comprarnos en Mercado Libre.',
+      body: 'Nuestros productos también están en nuestra tienda de Mercado Libre.',
       action: <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace">Ir a Mercado Libre</a>,
     },
     {
       icon: 'chat',
       title: 'Por WhatsApp',
-      body: 'Contanos qué buscás y te ayudamos a elegir.',
+      body: 'Si tenés dudas sobre qué producto elegir, te asesoramos con gusto.',
       action: (
         <>
           <a href={whatsappLink('Hola, les escribo desde el sitio de El Moringuero.')} target="_blank" rel="noopener" className="btn btn-primario btn-chico">Escribir por WhatsApp</a>
@@ -39,7 +39,7 @@ export function ContactPage() {
   return (
     <>
       <PageHeader kicker="Contacto" title="Dónde comprar">
-        Respondemos por WhatsApp y enviamos a todo el país.
+        Atendemos consultas por WhatsApp y hacemos envíos a todo el país.
       </PageHeader>
       <section className="contenedor grid gap-4 md:grid-cols-3">
         {channels.map((c) => (

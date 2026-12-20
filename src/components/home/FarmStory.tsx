@@ -6,7 +6,7 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 
 const steps: { icon: IconName; title: string; text: string }[] = [
   { icon: 'sprout', title: 'La plantamos', text: `En nuestro campo de ${site.origin}.` },
-  { icon: 'sun', title: 'La secamos a la sombra', text: 'Las ramas cuelgan dentro del invernadero hasta que la hoja queda seca.' },
+  { icon: 'sun', title: 'La secamos a la sombra', text: 'Las ramas cuelgan dentro del invernadero hasta que la hoja se desprende sola.' },
   { icon: 'jar', title: 'La envasamos nosotros', text: `Molemos y envasamos en nuestro establecimiento, con RNE ${site.rne}.` },
 ]
 

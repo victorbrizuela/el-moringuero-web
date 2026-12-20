@@ -6,7 +6,7 @@ export const products: Product[] = [
   {
     slug: "moringa-400",
     name: "Moringa 400 mg",
-    summary: "Hoja de moringa molida y comprimida, sin nada más.",
+    summary: "Hoja de moringa molida y comprimida, sin otros ingredientes.",
     presentation: "180 comprimidos (2 potes de 90)",
     format: "comprimidos",
     needs: [
@@ -344,7 +344,7 @@ export const products: Product[] = [
     forWhom: [
       "Buscás una fórmula combinada de uso diario.",
       "Querés cúrcuma con pimienta negra y además moringa.",
-      "Te importa cuánto sale por día."
+      "Buscás una opción económica para todos los días."
     ],
     faq: [
       {
@@ -397,7 +397,7 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 1 cápsula",
     compositionNotes: "",
-    howToTake: "1 cápsula por día con un vaso de agua. Mucha gente la toma a la noche.",
+    howToTake: "1 cápsula por día con un vaso de agua. Muchas personas prefieren tomarla a la noche.",
     forWhom: [
       "Entrenás o tenés mucha actividad física.",
       "Querés sumar magnesio a tu rutina de la noche.",
@@ -573,7 +573,7 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 3 g (una cucharadita)",
     compositionNotes: "Un solo ingrediente.",
-    howToTake: "Sumá 3 g por día a batidos, ensaladas, comidas, mate o infusiones. Empezá con poca cantidad y aumentá de a poco.",
+    howToTake: "Sumá 3 g por día a batidos, ensaladas, comidas, mate o infusiones. Conviene empezar con poca cantidad e ir aumentando. El rótulo indica un consumo máximo de 5 g por día.",
     forWhom: [
       "Cocinás y querés sumar moringa a tus comidas.",
       "Tomás mate o batidos todos los días.",
@@ -606,7 +606,7 @@ export const products: Product[] = [
   {
     slug: "polvo-40g",
     name: "Polvo de moringa 40 g",
-    summary: "El polvo de moringa en frasco chico, para probar.",
+    summary: "Polvo de moringa en frasco de 40 g, ideal para conocerlo.",
     presentation: "Frasco de 40 g",
     format: "polvo",
     needs: [
@@ -637,7 +637,7 @@ export const products: Product[] = [
     compositionNotes: "Un solo ingrediente.",
     howToTake: "Sumá 3 g por día a infusiones, mate, comidas y postres. El rótulo indica un consumo máximo de 5 g por día.",
     forWhom: [
-      "Querés probar el polvo antes de pasar al kilo."
+      "Querés conocer el polvo antes de pasar al paquete de 1 kg."
     ],
     faq: [
       {
@@ -809,7 +809,7 @@ export const products: Product[] = [
     howToTake: "2 comprimidos por día, con agua y con las comidas.",
     forWhom: [
       "Ya tomás moringa y querés tener para varios meses.",
-      "Comprás para dos personas."
+      "Querés compartirlo con alguien de tu casa."
     ],
     faq: [
       {
