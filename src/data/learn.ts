@@ -12,7 +12,8 @@ export const article: Article = {
   blocks: [
     {
       title: "Un árbol que llegó de lejos",
-      text: "La moringa (Moringa oleifera) es originaria de las laderas del Himalaya, en el norte de la India, y hoy se cultiva en casi toda la franja tropical y subtropical. Crece rápido y vuelve a brotar con fuerza después de cada corte. No tolera las heladas, por eso en Misiones se cosecha de octubre a junio y en invierno la planta descansa."
+      text: "La moringa (Moringa oleifera) es originaria de las laderas del Himalaya, en el norte de la India, y hoy se cultiva en las regiones tropicales y subtropicales de todo el mundo. En nuestro campo la cortamos de octubre a junio, y en invierno la planta descansa.",
+      source: { label: "Saini y otros, 3 Biotech, 2016", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5033775/" }
     },
     {
       title: "A qué sabe",
