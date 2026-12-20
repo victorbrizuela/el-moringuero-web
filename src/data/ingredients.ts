@@ -120,7 +120,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     points: [
       {
         title: 'Ayuda con las náuseas de los viajes',
-        text: 'Su uso para prevenir las náuseas y los vómitos del mareo en viajes está bien documentado.',
+        text: 'Puede ayudar con las náuseas del mareo en los viajes, un uso del jengibre que está bien documentado.',
         source: con(fuentes.emaJengibre, 'Herbal medicinal product for the prevention of nausea and vomiting in motion sickness.'),
       },
       {
