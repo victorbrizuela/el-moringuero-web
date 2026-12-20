@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { needs, formats, lines } from '@/data/taxonomy'
@@ -44,6 +45,9 @@ export function ShopPage() {
         image={activeNeed ? undefined : activeLine ? { src: activeLine.image, alt: activeLine.name } : { src: 'img/editorial/hojas-sol.webp', alt: 'Hojas de moringa al sol' }}
       >
         {heading ? heading.description : 'Suplementos con la moringa de nuestro campo, y otras fórmulas con plantas y hongos.'}
+        {activeLine?.id === 'hongos' && !activeNeed && (
+          <span className="mt-4 block"><Link to="/aprende?ingrediente=reishi#ingredientes" className="enlace">Qué son el reishi y la melena de león</Link></span>
+        )}
       </PageHeader>
 
       <div className="sticky top-[4.5rem] z-30 border-y md:top-24 border-linea bg-fondo/95 backdrop-blur">

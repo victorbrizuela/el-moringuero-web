@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { article, generalFaq, ingredients, recipes } from '@/data/learn'
 import { ingredients as fichaIngredientes } from '@/data/ingredients'
 import { getProduct } from '@/lib/catalog'
@@ -66,7 +66,10 @@ function ArticleSection() {
 }
 
 function IngredientGuide() {
-  const [activeId, setActiveId] = useState(ingredients[0].id)
+  // ?ingrediente=reishi abre la guía en ese ingrediente (se usa desde la tienda).
+  const [params] = useSearchParams()
+  const pedido = params.get('ingrediente')
+  const [activeId, setActiveId] = useState(ingredients.some((i) => i.id === pedido) ? pedido! : ingredients[0].id)
   const active = ingredients.find((i) => i.id === activeId) ?? ingredients[0]
   const inProducts = active.products.map(getProduct).filter(Boolean)
   // La foto sale de la ficha de ingredientes (el hibisco ahí se llama 'ibiscus').
