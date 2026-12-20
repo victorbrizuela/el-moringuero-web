@@ -32,7 +32,7 @@ export function ProductPage() {
   const { slug = '' } = useParams()
   const product = getProduct(slug)
   const { payment } = useCart()
-  usePageTitle(product?.name, product ? `${product.summary} ${product.presentation}.` : undefined)
+  usePageTitle(product?.name ?? 'Página no encontrada', product ? `${product.summary} ${product.presentation}.` : undefined)
   if (!product) return <NotFoundPage />
 
   // Si el producto todavía no está, se sugieren solo los que ya se pueden comprar.
