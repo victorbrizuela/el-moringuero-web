@@ -52,9 +52,9 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="seccion contenedor grid gap-6 sm:grid-cols-3 sm:gap-4">
+      <section className="seccion contenedor grid auto-cols-[80%] grid-flow-col gap-4 overflow-x-auto [scrollbar-width:none] snap-x snap-mandatory scroll-px-[clamp(1.25rem,4.4vw,4rem)] sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-3 sm:overflow-visible">
         {photos.map((p, i) => (
-          <Reveal as="figure" key={p.src} delay={i * 90} className="grid content-start gap-3">
+          <Reveal as="figure" key={p.src} delay={i * 90} className="grid snap-start content-start gap-3">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-tile)] bg-arena">
               <img src={asset(p.src)} srcSet={srcSet(p.src)} sizes={sizes.third} alt={p.alt} loading="lazy" className="absolute inset-0 size-full object-cover" />
             </div>
