@@ -189,3 +189,12 @@
     }
   }
 }
+
+/* Lupa en la foto grande de la ficha (components/product/Gallery.tsx), solo con mouse */
+@layer components {
+  @media (hover: hover) and (pointer: fine) {
+    .galeria-lupa { cursor: zoom-in; }
+    .galeria-lupa img { transition: transform .35s ease; transform-origin: var(--lupa-x, 50%) var(--lupa-y, 50%); }
+    .galeria-lupa:hover img { transform: scale(1.8); }
+  }
+}
