@@ -88,7 +88,7 @@ export function MainMenu({ onNavigate }: { onNavigate: () => void }) {
         <div className="hidden gap-6 lg:grid lg:grid-cols-3">
           {shown.map((p) => (
             <article key={p.slug} className="grid content-start gap-3">
-              <Link to={`/producto/${p.slug}`} onClick={onNavigate}><ProductImage src={displayImages(p).images[0]} fill={displayImages(p).fill} alt={p.name} /></Link>
+              <Link to={`/producto/${p.slug}`} onClick={onNavigate} tabIndex={-1} aria-hidden="true"><ProductImage src={displayImages(p).images[0]} fill={displayImages(p).fill} alt="" /></Link>
               <h3 className="text-[1.15rem] font-bold leading-snug text-verde-oscuro">{p.name}</h3>
               <p className="line-clamp-2 text-[0.9rem] text-suave">{p.summary}</p>
               <Link to={`/producto/${p.slug}`} onClick={onNavigate} className="btn btn-oscuro mt-1 w-full">Ver producto</Link>

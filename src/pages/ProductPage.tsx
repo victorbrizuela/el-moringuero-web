@@ -179,7 +179,7 @@ export function ProductPage() {
               label="Productos relacionados"
               renderItem={(p) => (
                 <Link to={`/producto/${p.slug}`} className="group grid gap-3">
-                  <ProductImage src={displayImages(p).images[0]} fill={displayImages(p).fill} alt={p.name} className="[&_img]:group-hover:scale-[1.04]" />
+                  <ProductImage src={displayImages(p).images[0]} fill={displayImages(p).fill} alt="" className="[&_img]:group-hover:scale-[1.04]" />
                   {p.needs[0] && <span className="pastilla pastilla-menta w-fit">{needName(p.needs[0])}</span>}
                   <h3 className="text-[1.15rem] leading-snug font-bold group-hover:underline">{p.name}</h3>
                 </Link>
