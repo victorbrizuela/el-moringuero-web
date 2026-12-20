@@ -1,4 +1,5 @@
 import { Reveal } from '@/components/ui/Reveal'
+import { RamaDivider } from '@/components/ui/RamaDivider'
 import { Link } from 'react-router-dom'
 import { ingredients } from '@/data/ingredients'
 import { catalog } from '@/lib/catalog'
@@ -12,6 +13,7 @@ export function IngredientStrip() {
     <section className="py-24 md:py-32">
       <div className="contenedor grid gap-14">
         <Reveal className="grid justify-items-center gap-4 text-center">
+          <RamaDivider />
           <p className="rotulo">Qué hay en cada frasco</p>
           <h2 className="max-w-[18ch] font-serif text-[clamp(2.3rem,4.2vw,3.8rem)] leading-[1.05]">Pocos ingredientes, cada uno con su porqué</h2>
         </Reveal>

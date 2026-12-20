@@ -1,4 +1,5 @@
 import { Reveal } from '@/components/ui/Reveal'
+import { RamaDivider } from '@/components/ui/RamaDivider'
 import { Link } from 'react-router-dom'
 import { Icon, type IconName } from '@/components/ui/Icon'
 
@@ -14,6 +15,7 @@ export function BuyDirect() {
   return (
     <section className="seccion bg-arena">
       <div className="contenedor grid justify-items-center gap-12 text-center">
+        <RamaDivider className="-mb-8" />
         <h2 className="titulo-md max-w-[30ch]">
           Comprá directo a quienes la cultivan
           <span className="mt-6 block text-[0.8em] leading-snug">Un 5 % menos pagando por transferencia,<br />y asesoramiento en cada pedido</span>

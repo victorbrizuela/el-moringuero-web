@@ -170,3 +170,11 @@
   .mapa-onda { fill: none; stroke: var(--color-verde-oscuro); stroke-width: 1; opacity: .35; transform-box: fill-box; transform-origin: center; animation: onda 2.6s ease-out infinite; }
   @keyframes onda { from { transform: scale(.5); opacity: .5; } to { transform: scale(1.6); opacity: 0; } }
 }
+
+/* Separador con rama de moringa (components/ui/RamaDivider.tsx) */
+@layer components {
+  .rama-divisor-tallo { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.3,.6,.2,1); stroke-opacity: .4; }
+  .rama-divisor-visible .rama-divisor-tallo { stroke-dashoffset: 0; }
+  .rama-divisor .rama-hoja { transition-delay: var(--retraso, 0ms); }
+  @media (prefers-reduced-motion: reduce) { .rama-divisor-tallo { stroke-dashoffset: 0; transition: none; } }
+}
