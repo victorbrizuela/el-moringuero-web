@@ -105,7 +105,7 @@ export function ProductPage() {
             </nav>
             <h1 className="titulo-lg">{product.name}</h1>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="chip !min-h-8 max-md:!text-[0.85rem]" aria-label="Presentación">{product.presentation}</span>
+              <span className="chip !min-h-8 max-w-full !whitespace-normal py-1 text-left max-md:!text-[0.85rem]" aria-label="Presentación">{product.presentation}</span>
               {product.needs[0] && (
                 <Link to={`/tienda?para=${product.needs[0]}`} className="pastilla pastilla-menta">{needName(product.needs[0])}</Link>
               )}
