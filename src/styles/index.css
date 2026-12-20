@@ -160,3 +160,13 @@
   .rama-hoja-visible { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .rama-hoja { transition: none; transform: none; } }
 }
+
+/* Mapa de Misiones (components/ui/MisionesMap.tsx) */
+@layer components {
+  .mapa-provincia { fill: color-mix(in oklab, var(--color-lima-suave) 55%, transparent); stroke: var(--color-verde); stroke-width: 1.1; stroke-linejoin: round; }
+  .mapa-texto { font-family: var(--font-sans); font-size: 16px; fill: var(--color-oliva); paint-order: stroke; stroke: var(--color-fondo); stroke-width: 4px; stroke-linejoin: round; }
+  .mapa-texto-fuerte { font-weight: 700; fill: var(--color-verde-oscuro); }
+  .mapa-rotulo { font-family: var(--font-sans); font-size: 14px; font-weight: 700; letter-spacing: .3em; fill: var(--color-verde); opacity: .55; text-anchor: middle; }
+  .mapa-onda { fill: none; stroke: var(--color-verde-oscuro); stroke-width: 1; opacity: .35; transform-box: fill-box; transform-origin: center; animation: onda 2.6s ease-out infinite; }
+  @keyframes onda { from { transform: scale(.5); opacity: .5; } to { transform: scale(1.6); opacity: 0; } }
+}

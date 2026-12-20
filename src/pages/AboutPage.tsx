@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { MisionesMap } from '@/components/ui/MisionesMap'
 import { SelvaBand } from '@/components/home/SelvaBand'
 import { asset, sizes, srcSet } from '@/lib/asset'
 import { site } from '@/config/site'
@@ -33,6 +34,7 @@ export function AboutPage() {
         <Reveal className="grid content-start gap-4">
           <p className="rotulo">Nuestra historia</p>
           <h2 className="titulo-lg max-w-[12ch]">Empezamos con unas pocas plantas</h2>
+          <MisionesMap className="mt-8 max-w-[19rem] max-md:hidden" />
         </Reveal>
         <Reveal className="grid content-start gap-5 text-[1.08rem] leading-relaxed text-suave">
           {story.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
