@@ -16,7 +16,7 @@ export function PaymentChoice({ price, compact = false }: { price: number | null
     { id: 'mercadopago', title: 'Mercado Pago', note: 'Crédito, débito o dinero en cuenta, con un link de pago.' },
   ]
   return (
-    <fieldset className="grid gap-2 md:gap-3">
+    <fieldset className="grid min-w-0 gap-2 md:gap-3">
       <legend className="sr-only">Medio de pago</legend>
       {options.map((o) => {
         const selected = payment === o.id

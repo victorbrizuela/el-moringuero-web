@@ -54,12 +54,12 @@ export function ProductPage() {
   return (
     <>
       {/* Primera pantalla: todo lo necesario para comprar. Lo demás va debajo. */}
-      <section className="contenedor grid gap-5 pt-4 pb-14 md:grid-cols-[1.05fr_1fr] md:gap-14 md:pt-8 md:pb-20 lg:gap-20">
+      <section className="contenedor grid grid-cols-[minmax(0,1fr)] gap-5 pt-4 pb-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-14 md:pt-8 md:pb-20 lg:gap-20">
         <div className="md:sticky md:top-28 md:self-start">
           <Gallery {...displayImages(product)} alt={product.name} badge={badge} />
         </div>
 
-        <div className="grid content-start gap-4 md:gap-5">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4 md:gap-5">
           <div className="grid gap-2 md:gap-3">
             <nav aria-label="Ruta" className="hidden flex-wrap items-center gap-1.5 text-[0.92rem] md:flex">
               <Link to="/" className="hover:underline">Inicio</Link>
@@ -84,7 +84,7 @@ export function ProductPage() {
           <div id="comprar" className="grid gap-3">
             <AddToCartButton
               product={product}
-              className="min-h-14 w-full text-[0.95rem]"
+              className="min-h-14 w-full text-[0.95rem] max-sm:text-[0.86rem] max-sm:tracking-[.1em]"
               label={product.price !== null ? `Agregar al pedido · ${formatPrice(priceWith(product.price, payment))}` : 'Agregar al pedido'}
             />
           </div>
