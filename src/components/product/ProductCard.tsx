@@ -30,7 +30,11 @@ export function ProductCard({ product }: { product: Product }) {
         {product.price !== null && product.availability !== 'coming-soon' && (
           <p className="cifra pt-1 font-bold">{formatPrice(product.price)}</p>
         )}
-        <AddToCartButton product={product} className="mt-auto w-full" />
+        {product.availability === 'available' ? (
+          <AddToCartButton product={product} className="mt-auto w-full" />
+        ) : (
+          <Link to={href} className="btn btn-contorno mt-auto w-full" aria-label={`Avisame cuando esté ${product.name}`}>Avisame</Link>
+        )}
       </div>
     </article>
   )

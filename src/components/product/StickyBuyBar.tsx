@@ -5,14 +5,16 @@ import { useCart } from '@/state/cart'
 import type { Product } from '@/types/catalog'
 import { AddToCartButton } from './AddToCartButton'
 
-/** En celular, cuando el botón principal queda fuera de pantalla, aparece una barra fija abajo para agregar al pedido. */
+/** En celular, cuando el botón principal queda fuera de pantalla, aparece una barra fija abajo para agregar al pedido.
+ * Se esconde al llegar al pie, para no tapar el aviso legal. */
 export function StickyBuyBar({ product, watchId }: { product: Product; watchId: string }) {
   const { payment } = useCart()
   const [visible, setVisible] = useState(false)
   useEffect(() => {
     const el = document.getElementById(watchId)
     if (!el) return
-    const check = () => setVisible(el.getBoundingClientRect().bottom < 0)
+    const pie = document.querySelector('footer')
+    const check = () => setVisible(el.getBoundingClientRect().bottom < 0 && (!pie || pie.getBoundingClientRect().top > window.innerHeight))
     check()
     window.addEventListener('scroll', check, { passive: true })
     return () => window.removeEventListener('scroll', check)
