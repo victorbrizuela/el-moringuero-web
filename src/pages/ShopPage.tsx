@@ -38,7 +38,11 @@ export function ShopPage() {
 
   return (
     <>
-      <PageHeader kicker="Tienda" title={heading ? heading.name : 'Todos los productos'}>
+      <PageHeader
+        kicker="Tienda"
+        title={heading ? heading.name : 'Todos los productos'}
+        image={activeNeed ? undefined : activeLine ? { src: activeLine.image, alt: activeLine.name } : { src: 'img/editorial/hojas-sol.webp', alt: 'Hojas de moringa al sol' }}
+      >
         {heading ? heading.description : 'Suplementos con la moringa de nuestro campo, y otras fórmulas con plantas y hongos.'}
       </PageHeader>
 
