@@ -7,7 +7,7 @@
 3. Opiniones reales: copiar 5 o 6 de Mercado Libre con nombre y fecha (o crear la credencial de desarrollador, ver "Mercado Libre").
 4. Miligramos que faltan en las etiquetas (lista en "Por producto" e "Ingredientes").
 5. Otras líneas: datos de Centella asiática + Vitamina C, Reishi y Melena de león (presentación, cantidad, miligramos, dosis, precio, foto) y la lista de tinturas madre que elaboran, para cargarlas. Hoy figuran como próximamente.
-6. Foto nueva de los comprimidos de moringa: la carpeta de Mercado Libre todavía no aparece compartida en el Drive de fi.uba.ar.
+6. Fotos de producto que faltan: tinturas madre, reishi, melena de león y centella (hoy muestran la foto del ingrediente), y versiones más nítidas de Hibiscus Complex y Golden Mix comprimidos. Las de comprimidos de moringa, vitamina C, magnesio, citrato y cúrcuma ya se tomaron de la carpeta de Mercado Libre. El kit de 4 potes de esa carpeta dice "6 meses" y el Pack 4 meses del sitio tiene 3 potes: confirmar cuál es el pack que se vende.
 7. Fotos propias en buena resolución, si se quieren volver a usar fotos del campo (ver "Fotos").
 8. Dominio, Instagram y mail, si van a figurar.
 
