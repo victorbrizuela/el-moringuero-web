@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Tipografías propias, servidas desde el sitio (public/fonts, licencia SIL Open Font License). Solo el juego latino, que incluye tildes, ñ y ¿. */
+@font-face { font-family: "Gilda Display"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/gilda-display-400.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/lato-400.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/lato-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/lato-700.woff2") format("woff2"); }
+
+
 /*
  * Sistema de diseño de El Moringuero.
  * Tomado de la referencia elegida por la marca (Gaia Herbs): crema de fondo, petróleo y pino
