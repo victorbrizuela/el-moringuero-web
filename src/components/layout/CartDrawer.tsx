@@ -72,7 +72,7 @@ export function CartDrawer() {
                 </li>
               ))}
             </ul>
-            <div className="grid gap-4 border-t border-linea bg-papel px-6 py-6">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-4 border-t border-linea bg-papel px-6 py-6">
               <PaymentChoice price={null} compact />
               <dl className="grid gap-1">
                 {totalToPay !== total && (
@@ -88,7 +88,7 @@ export function CartDrawer() {
               </dl>
               {payment === 'transferencia' && <TransferDetails />}
               <p className="text-sm text-suave">{payment === 'transferencia' ? 'Una vez hecha la transferencia, envianos el comprobante por WhatsApp para confirmar el pedido.' : 'Te enviamos por WhatsApp el link de pago de Mercado Pago.'} Por ese mismo medio coordinamos la entrega.</p>
-              <a href={whatsappLink(orderMessage(lines, total, payment, totalToPay))} target="_blank" rel="noopener" className="btn btn-primario w-full">
+              <a href={whatsappLink(orderMessage(lines, total, payment, totalToPay))} target="_blank" rel="noopener" className="btn btn-primario w-full max-sm:text-[0.86rem] max-sm:tracking-[.1em]">
                 <Icon name="chat" /> Enviar pedido por WhatsApp
               </a>
               {!site.whatsapp && <p className="text-center"><Pending label="falta el número de WhatsApp" /></p>}
