@@ -16,10 +16,10 @@ export function SelvaBand({ link = true }: { link?: boolean }) {
         sizes={sizes.full}
         alt="Selva misionera con un río entre los árboles, a la luz de la tarde"
         loading="lazy"
-        className="absolute inset-0 -z-10 size-full object-cover"
+        className="absolute inset-0 -z-10 size-full object-cover object-[60%_50%]"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(8,20,14,.78)_0%,rgba(8,20,14,.45)_45%,rgba(8,20,14,.05)_75%)]" />
-      <div className="contenedor grid min-h-[min(52rem,92svh)] items-end gap-10 py-16 md:grid-cols-[1fr_auto] md:py-24">
+      <div className="contenedor grid min-h-[34rem] items-end md:min-h-[min(52rem,92svh)] gap-10 py-16 md:grid-cols-[1fr_auto] md:py-24">
         <Reveal className="grid max-w-[34rem] gap-5">
           <p className="rotulo !text-lima">Donde crece</p>
           <h2 className="font-serif text-[clamp(2.4rem,4.6vw,4.2rem)] leading-[1.04]">En el entorno de la selva misionera</h2>
