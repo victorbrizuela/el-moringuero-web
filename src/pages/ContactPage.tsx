@@ -54,6 +54,16 @@ export function ContactPage() {
       <div className="contenedor pt-16 md:pt-20">
         <PaymentInfo />
       </div>
+      <section aria-labelledby="por-cantidad" className="contenedor pt-16 md:pt-20">
+        <div className="grid gap-6 rounded-[var(--radius-tile)] bg-verde-oscuro p-8 text-papel md:grid-cols-[1fr_auto] md:items-center md:p-12">
+          <div className="grid gap-3">
+            <p className="rotulo !text-lima">Empresas y emprendedores</p>
+            <h2 id="por-cantidad" className="titulo-md max-w-[24ch]">Moringa en polvo por kilo, para elaborar tus productos</h2>
+            <p className="max-w-[52ch] text-papel/85">Vendemos la hoja molida de nuestro campo a otras industrias y a emprendedores que trabajan con moringa. Escribinos con la cantidad y te pasamos el precio.</p>
+          </div>
+          <a href={whatsappLink('Hola, quería consultar por moringa en polvo por kilo para mi emprendimiento.')} target="_blank" rel="noopener" className="btn btn-lima w-fit max-w-full gap-2 whitespace-normal text-center"><Icon name="chat" className="size-5" />Pedir precio por cantidad</a>
+        </div>
+      </section>
       <div className="pt-16 md:pt-20">
         <HowToBuy />
       </div>

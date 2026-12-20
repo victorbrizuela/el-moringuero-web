@@ -40,6 +40,7 @@ export function Footer() {
             <Link to="/nosotros">Nuestro campo</Link>
             <Link to="/contacto#como-pagar">Cómo pagar</Link>
             <Link to="/contacto">Dónde comprar</Link>
+            <Link to="/contacto#por-cantidad">Venta por kilo</Link>
             <a href={mercadoLibreLink} target="_blank" rel="noopener">Tienda en Mercado Libre</a>
           </FooterColumn>
         </div>
