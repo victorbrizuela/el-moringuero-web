@@ -285,7 +285,7 @@ export const generalFaq: Faq[] = [
   },
   {
     q: "¿Tienen registro?",
-    a: "Sí. Elaboramos en un establecimiento con Registro Nacional de Establecimiento (RNE 14001431), y la hoja de moringa está admitida en el Código Alimentario Argentino."
+    a: "Sí. Nuestra moringa está habilitada por ANMAT. La elaboramos en un establecimiento con Registro Nacional de Establecimiento (RNE 14001431), y la hoja de moringa está admitida en el Código Alimentario Argentino."
   },
   {
     q: "¿Comprimidos, cápsulas o polvo?",

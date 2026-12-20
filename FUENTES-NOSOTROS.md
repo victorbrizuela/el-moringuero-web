@@ -24,3 +24,6 @@ Notas:
 - La nota de Economis que estaba en la carpeta habla de otra empresa (Moringa Fidel, de Eldorado), así que no se usó.
 - No se publican nombres de personas.
 - "Las plantas crecen en tierra colorada, en el entorno de la selva misionera": lo dijo Victor el 20/12/2026. La foto de la banda de la selva es de stock (Unsplash, tomada en Misiones), no del campo.
+
+## ANMAT
+La frase "Nuestra moringa está habilitada por ANMAT" (preguntas frecuentes) la autorizó Victor el 20/12/2026, en términos generales y sin detallar producto por producto. No se menciona RNPA porque no todos los productos lo tienen.
