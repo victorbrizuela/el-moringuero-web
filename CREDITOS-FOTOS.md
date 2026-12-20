@@ -10,11 +10,14 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/editorial/hojas-oscuras | https://www.pexels.com/photo/37911594/ |
 | img/editorial/hojas-sol | https://unsplash.com/photos (photo-1790053101987-edded0e97537) |
 | img/ingredientes/moringa | https://www.pexels.com/photo/30726910/ |
-| img/ingredientes/curcuma | https://unsplash.com/photos (photo-1615485500834-bc10199bc727) |
-| img/ingredientes/jengibre | https://unsplash.com/photos (photo-1630623093145-f606591c2546) |
+| img/ingredientes/curcuma | https://unsplash.com/photos/FNGJ69dNpck |
+| img/ingredientes/jengibre | https://unsplash.com/photos/Pj8qDxCuMTs |
 | img/ingredientes/pimienta | https://unsplash.com/photos (photo-1649952052743-5e8f37c348c5) |
 | img/ingredientes/ibiscus | https://unsplash.com/photos (photo-1563636680-28d36aeb83a4) |
 | img/ingredientes/te-verde | https://unsplash.com/photos (photo-1760074057726-53a88633cf67) |
+| img/ingredientes/centella | https://unsplash.com/photos (photo-1750437527283) |
+| img/ingredientes/reishi | https://www.pexels.com/photo/29215990/ (Paul Pulimoottil) |
+| img/ingredientes/melena | https://unsplash.com/photos (photo-1733065043057) |
 | img/editorial/polvo-mesa | https://unsplash.com/photos/NF-BEvY2Wuc |
 | img/editorial/batido | https://unsplash.com/photos/green-liquid-in-clear-drinking-glass-with-straw (photo-1610970881699) |
 | img/editorial/mate | https://unsplash.com/ (photo-1784475844948, yerba mate en mate con bombilla) |

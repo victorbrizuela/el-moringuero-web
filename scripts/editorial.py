@@ -34,13 +34,13 @@ FOTOS = {
     'secado':       ('un-1627654315169-036fc27b7c33', 'editorial', 4 / 5, .5, .45, 1.0, (600, 1200)),
     # Ingredientes, cuadradas
     'moringa':      ('px-30726910', 'ingredientes', 1, .5, .4, 1.0, (600, 1200)),
-    'curcuma':      ('un-1615485500834-bc10199bc727', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
-    'jengibre':     ('un-1630623093145-f606591c2546', 'ingredientes', 1, .36, .42, 1.0, (600, 1200)),
+    'curcuma':      ('un-1768729340164-7d83fe18384d', 'ingredientes', 1, .5, .8, 1.0, (600, 1200)),
+    'jengibre':     ('un-1635843104103-ddd88e1c5141', 'ingredientes', 1, .45, .55, 1.0, (600, 1200)),
     'pimienta':     ('un-1649952052743-5e8f37c348c5', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
     'ibiscus':      ('un-1563636680-28d36aeb83a4', 'ingredientes', 1, .48, .5, 1.0, (600, 1200)),
     'te-verde':     ('un-1760074057726-53a88633cf67', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
     'centella':     ('un-1750437527283-2958f14e15ce', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
-    'reishi':       ('un-1630623081968-3d73bc9b39ff', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
+    'reishi':       ('px-29215990', 'ingredientes', 1, .5, .5, 1.05, (600, 1200)),
     'melena':       ('un-1733065043057-164f79e7c7f3', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
     # Líneas de la tienda
 }
