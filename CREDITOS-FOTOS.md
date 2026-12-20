@@ -9,10 +9,7 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/editorial/portada | https://www.pexels.com/photo/37911579/ |
 | img/editorial/hojas-oscuras | https://www.pexels.com/photo/37911594/ |
 | img/editorial/hojas-sol | https://unsplash.com/photos (photo-1790053101987-edded0e97537) |
-| img/editorial/polvo-cuenco | https://www.pexels.com/photo/8474061/ |
-| img/editorial/te-moringa | https://www.pexels.com/photo/38343375/ |
 | img/editorial/hojas-taza | https://www.pexels.com/photo/39392011/ |
-| img/editorial/textura-polvo | https://www.pexels.com/photo/11664114/ |
 | img/editorial/capsulas | https://unsplash.com/photos (photo-1664956618021-73c47736845e) |
 | img/ingredientes/moringa | https://www.pexels.com/photo/30726910/ |
 | img/ingredientes/curcuma | https://unsplash.com/photos (photo-1615485500834-bc10199bc727) |
@@ -22,3 +19,12 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/ingredientes/te-verde | https://unsplash.com/photos (photo-1760074057726-53a88633cf67) |
 
 Licencias: https://www.pexels.com/license/ y https://unsplash.com/license
+| img/editorial/polvo-mesa | https://unsplash.com/photos/NF-BEvY2Wuc |
+| img/editorial/batido | https://unsplash.com/photos/green-liquid-in-clear-drinking-glass-with-straw (photo-1610970881699) |
+| img/editorial/mate | https://unsplash.com/ (photo-1784475844948, yerba mate en mate con bombilla) |
+| img/editorial/ensalada | https://unsplash.com/ (photo-1631311309788, ensalada con aderezo) |
+| img/editorial/chipa | https://unsplash.com/ (photo-1559141680, pastry balls on plate) |
+| img/editorial/infusion | https://unsplash.com/ (photo-1567922045116, infusión entre hojas) |
+| img/editorial/hojas-calidas | https://unsplash.com/photos/ITjtJ9eWlrc |
+| img/editorial/plantin | https://unsplash.com/ (photo-1631401551847, plantín en la mano) |
+| img/editorial/secado | https://unsplash.com/ (photo-1627654315169, atado de hierbas secándose) |

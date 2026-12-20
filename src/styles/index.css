@@ -34,6 +34,9 @@
 }
 
 @layer base {
+  /* Alto de la barra de avisos (10 px de aire + 40 px) más la fila del logo (72 px; 96 px desde md). */
+  :root { --arriba: calc(.625rem + 2.5rem + 4.5rem); }
+  @media (min-width: 48rem) { :root { --arriba: calc(.625rem + 2.5rem + 6rem); } }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     background: var(--color-fondo);
@@ -55,6 +58,10 @@
 
 @layer components {
   .contenedor { width: 100%; max-width: 86rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4.4vw, 4rem); }
+
+  /* Bloque de entrada que ocupa justo la primera pantalla, debajo de la barra de avisos y el encabezado.
+     --arriba es el alto de esas dos franjas (ver AnnouncementBar y Header). */
+  .primera-pantalla { min-height: max(30rem, calc(100svh - var(--arriba))); }
 
   /* Espaciado vertical de las secciones. Dos secciones "lisas" seguidas no suman el espacio dos veces. */
   .seccion { padding-block: clamp(3.5rem, 7vw, 6rem); }

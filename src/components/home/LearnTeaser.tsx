@@ -6,8 +6,8 @@ import { EditorialSplit } from './EditorialSplit'
 export function LearnTeaser() {
   return (
     <EditorialSplit
-      image="img/editorial/te-moringa.webp"
-      alt="Una taza de té con hojas de moringa"
+      image="img/editorial/infusion.webp"
+      alt="Una infusión caliente rodeada de hojas"
       eyebrow="Notas y recetas"
       title="Moringa en el mate, el batido y la ensalada"
       cta={{ to: '/aprende', label: 'Ver notas y recetas' }}

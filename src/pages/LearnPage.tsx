@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { article, generalFaq, ingredients, recipes } from '@/data/learn'
 import { getProduct } from '@/lib/catalog'
-import { asset } from '@/lib/asset'
+import { asset, sizes, srcSet } from '@/lib/asset'
 import { Accordion } from '@/components/ui/Accordion'
 import { Pending } from '@/components/ui/Pending'
 import { Reveal } from '@/components/ui/Reveal'
@@ -29,7 +29,7 @@ export function LearnPage() {
 function ArticleSection() {
   return (
     <article>
-      <header className="relative isolate flex min-h-[78svh] items-end overflow-hidden text-papel">
+      <header className="primera-pantalla relative isolate flex items-end overflow-hidden text-papel">
         <img src={asset(article.image)} alt={article.imageAlt} className="absolute inset-0 -z-10 size-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(32,24,16,.4)_0%,rgba(32,24,16,.1)_40%,rgba(32,24,16,.8)_100%)]" />
         <div className="contenedor grid gap-5 pt-12 pb-14">
@@ -116,7 +116,7 @@ function RecipesSection() {
               <Reveal as="article" key={r.slug} delay={(i % 3) * 80} className="grid content-start gap-5 scroll-mt-28" >
                 <div id={`receta-${r.slug}`} className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-tile)] bg-arena">
                   {r.image ? (
-                    <img src={asset(r.image)} alt={r.name} loading="lazy" className="absolute inset-0 size-full object-cover" />
+                    <img src={asset(r.image)} srcSet={srcSet(r.image)} sizes={sizes.third} alt={r.name} loading="lazy" className="absolute inset-0 size-full object-cover" />
                   ) : (
                     <div className="absolute inset-0 grid place-items-center bg-verde p-8 text-center font-serif text-4xl text-papel/90 italic">{r.name}</div>
                   )}

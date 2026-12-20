@@ -7,7 +7,7 @@ import { asset, srcSet } from '@/lib/asset'
  */
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-[86svh] items-end overflow-hidden bg-[#0c1a12] text-papel md:items-center">
+    <section className="primera-pantalla relative isolate flex items-end overflow-hidden bg-[#0c1a12] text-papel md:items-center">
       <img
         src={asset('img/editorial/portada.webp')}
         srcSet={srcSet('img/editorial/portada.webp', true)}

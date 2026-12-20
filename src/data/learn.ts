@@ -135,7 +135,7 @@ export const recipes: Recipe[] = [
     with: "Polvo de moringa",
     time: "5 minutos",
     yields: "1 vaso",
-    image: "img/editorial/textura-polvo.webp",
+    image: "img/editorial/batido.webp",
     ingredients: [
       "1 banana madura",
       "1 vaso de leche o bebida vegetal",
@@ -144,8 +144,8 @@ export const recipes: Recipe[] = [
     ],
     steps: [
       "Poné todo en la licuadora.",
-      "Licuá hasta que quede cremoso.",
-      "Servilo en el momento."
+      "Licuá un minuto, hasta que quede cremoso.",
+      "Tomalo en el momento, porque el color se apaga si espera."
     ],
     pendingAmount: null,
     product: "polvo-1kg"
@@ -156,18 +156,18 @@ export const recipes: Recipe[] = [
     with: "Moringa triturada",
     time: "2 minutos",
     yields: "1 mate",
-    image: "img/editorial/hojas-taza.webp",
+    image: "img/editorial/mate.webp",
     ingredients: [
       "Tu yerba de siempre",
-      "Moringa triturada",
+      "Una cucharada de moringa triturada",
       "Agua caliente, sin hervir"
     ],
     steps: [
-      "Mezclá la moringa triturada con la yerba antes de armar el mate.",
-      "Cebá como siempre.",
-      "Si recién empezás, poné poca y andá subiendo."
+      "Mezclá la moringa con la yerba antes de armar el mate.",
+      "Cebá como siempre. El sabor de la yerba sigue mandando.",
+      "Si recién empezás, poné menos y andá subiendo de a poco."
     ],
-    pendingAmount: "cantidad de moringa triturada por mate",
+    pendingAmount: null,
     product: "moringa-triturada"
   },
   {
@@ -176,18 +176,18 @@ export const recipes: Recipe[] = [
     with: "Moringa triturada",
     time: "6 minutos",
     yields: "1 taza",
-    image: "img/editorial/te-moringa.webp",
+    image: "img/editorial/infusion.webp",
     ingredients: [
-      "Moringa triturada",
-      "1 taza de agua caliente",
+      "Una cucharadita de moringa triturada",
+      "1 taza de agua caliente, sin hervir",
       "Limón o miel a gusto"
     ],
     steps: [
       "Poné la moringa en la taza o en un infusor.",
-      "Agregá el agua caliente y dejá reposar unos minutos.",
-      "Colá y tomala tibia."
+      "Agregá el agua y dejá reposar cinco minutos.",
+      "Colá y tomala tibia, sola o con limón."
     ],
-    pendingAmount: "cantidad de moringa triturada por taza",
+    pendingAmount: null,
     product: "moringa-triturada"
   },
   {
@@ -196,7 +196,7 @@ export const recipes: Recipe[] = [
     with: "Polvo de moringa",
     time: "3 minutos",
     yields: "1 ensalada",
-    image: "img/editorial/polvo-cuenco.webp",
+    image: "img/editorial/ensalada.webp",
     ingredients: [
       "3 cucharadas de aceite de oliva",
       "Jugo de medio limón",
@@ -205,7 +205,8 @@ export const recipes: Recipe[] = [
     ],
     steps: [
       "Batí todo con un tenedor en un frasco o un bol.",
-      "Volcalo sobre la ensalada al servir."
+      "Probá y ajustá la sal.",
+      "Volcalo sobre la ensalada justo antes de servir."
     ],
     pendingAmount: null,
     product: "polvo-1kg"
@@ -214,19 +215,23 @@ export const recipes: Recipe[] = [
     slug: "chipa-verde",
     name: "Chipa verde",
     with: "Polvo de moringa",
-    time: "Lo que lleve tu chipa",
-    yields: "Una tanda",
-    image: "img/editorial/hojas-sol.webp",
+    time: "40 minutos",
+    yields: "Unas 25 chipas",
+    image: "img/editorial/chipa.webp",
     ingredients: [
-      "Tu receta de chipa de siempre",
-      "Polvo de moringa"
+      "500 g de almidón de mandioca",
+      "250 g de queso duro rallado",
+      "100 g de manteca blanda",
+      "2 huevos",
+      "Un chorrito de leche y una pizca de sal",
+      "1 cucharada de polvo de moringa para toda la tanda"
     ],
     steps: [
-      "Sumá el polvo de moringa al almidón antes de mezclar.",
-      "Seguí la receta como siempre.",
-      "Sale con un color verde suave y el mismo sabor a queso."
+      "Mezclá el almidón con el polvo de moringa y la sal.",
+      "Sumá la manteca, los huevos y el queso, y uní con la leche hasta tener una masa que no se pegue.",
+      "Armá bolitas y cocinalas en horno caliente unos 20 minutos, hasta que estén doradas abajo."
     ],
-    pendingAmount: "cantidad de polvo por tanda, después de probarla",
+    pendingAmount: null,
     product: "polvo-1kg"
   }
 ]

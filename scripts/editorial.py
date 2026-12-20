@@ -11,15 +11,23 @@ RAIZ = Path(__file__).resolve().parent.parent
 ORIG = RAIZ / 'fotos-originales' / 'stock'
 
 # nombre: (archivo, carpeta, proporción ancho/alto, foco x, foco y, saturación, anchos)
-# Solo la portada, que va a todo el ancho, lleva la versión de 2000 px (ver srcSet con `wide`).
+# Solo las que van a todo el ancho (portada, Nosotros) llevan la versión de 2000 px (ver srcSet con `wide`).
 FOTOS = {
     'portada':      ('px-37911579', 'editorial', 16 / 9, .55, .45, 1.08, (600, 1200, 2000)),
     'hojas-oscuras': ('px-37911594', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
     'hojas-sol':    ('un-1790053101987-edded0e97537', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
-    'polvo-cuenco': ('px-8474061', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
-    'te-moringa':   ('px-38343375', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
+    'polvo-mesa':   ('un-1652757359639-575cbb557a38', 'editorial', 4 / 5, .4, .5, 1.0, (600, 1200)),
     'hojas-taza':   ('px-39392011', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
-    'textura-polvo': ('px-11664114', 'editorial', 16 / 9, .5, .5, .95, (600, 1200)),
+    # Recetas: todas en 4:5, cálidas, con la comida en primer plano
+    'batido':       ('un-1610970881699-44a5587cabec', 'editorial', 4 / 5, .5, .55, 1.0, (600, 1200)),
+    'mate':         ('un-1784475844948-e9abada34215', 'editorial', 4 / 5, .45, .5, 1.0, (600, 1200)),
+    'ensalada':     ('un-1631311309788-9a37722d05f6', 'editorial', 4 / 5, .5, .55, 1.0, (600, 1200)),
+    'infusion':     ('un-1567922045116-2a00fae2ed03', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
+    'chipa':        ('un-1559141680-d0bd7bc5af84', 'editorial', 4 / 5, .5, .62, 1.0, (600, 1200)),
+    # Nosotros
+    'hojas-calidas': ('un-1731918734213-cd9a81a3184a', 'editorial', 16 / 9, .5, .45, 1.0, (600, 1200, 2000)),
+    'plantin':      ('un-1631401551847-78450ef649d8', 'editorial', 4 / 5, .5, .45, 1.0, (600, 1200)),
+    'secado':       ('un-1627654315169-036fc27b7c33', 'editorial', 4 / 5, .5, .45, 1.0, (600, 1200)),
     'capsulas':     ('un-1664956618021-73c47736845e', 'editorial', 4 / 5, .62, .55, 1.0, (600, 1200)),
     # Ingredientes, cuadradas
     'moringa':      ('px-30726910', 'ingredientes', 1, .5, .4, 1.0, (600, 1200)),

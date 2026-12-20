@@ -20,8 +20,8 @@ export function HomePage() {
       <Hero />
       <NeedTiles />
       <EditorialSplit
-        image="img/editorial/polvo-cuenco.webp"
-        alt="Moringa en polvo en un cuenco, con una cuchara de madera"
+        image="img/editorial/polvo-mesa.webp"
+        alt="Hoja de moringa molida en un plato, sobre una mesa de madera"
         eyebrow="Nuestra moringa"
         title="Hoja de moringa, molida y nada más"
         cta={{ to: '/producto/moringa-400', label: 'Ver Moringa 400' }}
