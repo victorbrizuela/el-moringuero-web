@@ -77,7 +77,7 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 ## Mercado Libre
 
 - Opiniones: copiarlas tal cual de Mercado Libre, con nombre y fecha como figuran (`src/data/reviews.ts`). Sin esos datos la sección muestra solo el botón a la tienda.
-- Traerlas solas por la API: hace falta crear una aplicación en el portal de desarrolladores de Mercado Libre con la cuenta de la tienda. El permiso vence a las pocas horas y el código para renovarlo es de un solo uso (cada renovación da uno nuevo que hay que guardar), así que un secreto fijo en GitHub no alcanza: conviene una función en Vercel con almacenamiento propio, la misma que va a hacer falta para Correo Argentino. Fuente: developers.mercadolibre.com.co/en_us/authentication-and-authorization.
+- Traerlas solas por la API: hace falta crear una aplicación en el portal de desarrolladores de Mercado Libre con la cuenta de la tienda. El permiso vence a las pocas horas y el código para renovarlo es de un solo uso (cada renovación da uno nuevo que hay que guardar), así que un secreto fijo en GitHub no alcanza: conviene una función en Vercel con almacenamiento propio, como la del cotizador de Correo Argentino. Fuente: developers.mercadolibre.com.co/en_us/authentication-and-authorization.
 
 ## Pagos
 
