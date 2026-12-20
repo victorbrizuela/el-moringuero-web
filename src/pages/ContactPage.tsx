@@ -38,7 +38,7 @@ export function ContactPage() {
   ]
   return (
     <>
-      <PageHeader kicker="Contacto" title="Dónde comprar">
+      <PageHeader kicker="Contacto" title="Dónde comprar" image={{ src: 'img/editorial/mate.webp', alt: 'Mate con moringa sobre la mesa' }}>
         Atendemos consultas por WhatsApp y hacemos envíos a todo el país.
       </PageHeader>
       <section className="contenedor grid gap-4 md:grid-cols-3">
