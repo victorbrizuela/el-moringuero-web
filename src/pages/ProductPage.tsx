@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { getProduct, relatedProducts, needName, formatName, doseText, supplyDaysText, displayImages } from '@/lib/catalog'
+import { getProduct, relatedProducts, featuredProducts, isPurchasable, needName, formatName, doseText, supplyDaysText, displayImages } from '@/lib/catalog'
 import { Gallery } from '@/components/product/Gallery'
 import { AddToCartButton } from '@/components/product/AddToCartButton'
 import { CompositionTable } from '@/components/product/CompositionTable'
@@ -35,7 +35,10 @@ export function ProductPage() {
   usePageTitle(product?.name, product ? `${product.summary} ${product.presentation}.` : undefined)
   if (!product) return <NotFoundPage />
 
-  const related = relatedProducts(product)
+  // Si el producto todavía no está, se sugieren solo los que ya se pueden comprar.
+  const related = product.availability === 'coming-soon'
+    ? [...new Set([...relatedProducts(product).filter(isPurchasable), ...featuredProducts(4)])].slice(0, 4)
+    : relatedProducts(product)
   const badges = productBadges(product)
   const moringa = hasMoringa(product)
   const ambient = product.ambientImage
@@ -86,6 +89,7 @@ export function ProductPage() {
       <section className="contenedor grid grid-cols-[minmax(0,1fr)] gap-5 pt-4 pb-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-14 md:pt-8 md:pb-20 lg:gap-20">
         <div className="md:sticky md:top-28 md:self-start">
           <Gallery {...displayImages(product)} alt={product.name} badge={badge} />
+          {!product.images.length && <p className="mt-3 text-[.88rem] text-suave">Foto del ingrediente. La del producto la sumamos cuando esté en la tienda.</p>}
         </div>
 
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4 md:gap-5">
@@ -143,6 +147,7 @@ export function ProductPage() {
           <p className="text-center font-bold">Envíos a todo el país · Retiro en Posadas</p>
           {product.availability === 'available' && <p className="-mt-3 text-center text-[0.95rem] text-suave">¿Preferís comprar por Mercado Libre? <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace">Ver en Mercado Libre</a></p>}
 
+          {(product.availability === 'available' || product.howToTake || product.composition.length > 0) && (
           <div>
             <details className="group border-y border-tinta/25">
               <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[1rem] font-bold tracking-[0.12em] uppercase [&::-webkit-details-marker]:hidden">
@@ -166,6 +171,7 @@ export function ProductPage() {
               </div>
             </details>
           </div>
+          )}
         </div>
       </section>
 
@@ -199,8 +205,8 @@ export function ProductPage() {
         <section className="seccion">
           <div className="contenedor">
             <div className="mb-10 grid gap-3">
-              <h2 className="titulo-lg">¿No sabés cuál elegir?</h2>
-              <p className="max-w-[48ch] text-suave">Estos productos acompañan bien a {product.name} o sirven para lo mismo en otro formato.</p>
+              <h2 className="titulo-lg">{product.availability === 'coming-soon' ? 'Mientras tanto' : '¿No sabés cuál elegir?'}</h2>
+              <p className="max-w-[48ch] text-suave">{product.availability === 'coming-soon' ? 'Estos ya están en la tienda.' : `Estos productos acompañan bien a ${product.name} o sirven para lo mismo en otro formato.`}</p>
             </div>
             <ProductCarousel
               products={related}
