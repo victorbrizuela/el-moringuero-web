@@ -207,3 +207,8 @@
     .galeria-lupa:hover img { transform: scale(1.8); }
   }
 }
+
+/* Letra capital al comienzo de la nota de Aprendé */
+@layer components {
+  .primera-letra::first-letter { float: left; font-family: var(--font-serif); font-size: 4.2em; line-height: .82; padding: .08em .1em 0 0; color: var(--color-verde); }
+}

@@ -1,10 +1,11 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { article, generalFaq, ingredients, recipes } from '@/data/learn'
 import { ingredients as fichaIngredientes } from '@/data/ingredients'
 import { getProduct } from '@/lib/catalog'
 import { asset, sizes, srcSet } from '@/lib/asset'
 import { Accordion } from '@/components/ui/Accordion'
+import { Icon } from '@/components/ui/Icon'
 import { Pending } from '@/components/ui/Pending'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -29,6 +30,53 @@ export function LearnPage() {
   )
 }
 
+/** Índice de la nota y de la página. En compu queda fijo a la izquierda y marca la parte que se está leyendo; en el celular es un desplegable. */
+function ArticleIndex() {
+  const [activa, setActiva] = useState('nota-1')
+  useEffect(() => {
+    const ids = article.blocks.map((_, i) => `nota-${i + 1}`)
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+        if (visible) setActiva(visible.target.id)
+      },
+      { rootMargin: '-20% 0px -60% 0px' },
+    )
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el) })
+    return () => io.disconnect()
+  }, [])
+  const enlaces = (
+    <>
+      <p className="rotulo">En esta nota</p>
+      <ol className="grid gap-1 border-l border-linea">
+        {article.blocks.map((b, i) => {
+          const id = `nota-${i + 1}`
+          return (
+            <li key={id}>
+              <a href={`#${id}`} aria-current={activa === id ? 'true' : undefined} className={`-ml-px block border-l-2 py-1.5 pl-4 text-[.95rem] transition-colors ${activa === id ? 'border-verde font-bold text-tinta' : 'border-transparent text-suave hover:text-tinta'}`}>{b.title}</a>
+            </li>
+          )
+        })}
+      </ol>
+      <p className="rotulo mt-4">En esta página</p>
+      <ul className="grid gap-1.5 text-[.95rem]">
+        <li><a href="#ingredientes" className="enlace">Guía de ingredientes</a></li>
+        <li><a href="#recetas" className="enlace">Recetas</a></li>
+        <li><a href="#preguntas" className="enlace">Preguntas frecuentes</a></li>
+      </ul>
+    </>
+  )
+  return (
+    <nav aria-label="Índice">
+      <details className="group rounded-[var(--radius-tile)] border border-linea bg-arena/60 px-5 py-4 md:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between font-bold [&::-webkit-details-marker]:hidden">Índice<Icon name="down" className="size-5 transition-transform group-open:rotate-180" /></summary>
+        <div className="mt-4 grid gap-3">{enlaces}</div>
+      </details>
+      <div className="sticky top-32 hidden gap-3 md:grid">{enlaces}</div>
+    </nav>
+  )
+}
+
 function ArticleSection() {
   return (
     <article>
@@ -41,25 +89,28 @@ function ArticleSection() {
           <p className="max-w-[48ch] text-lg font-light text-papel/90">{article.lead}</p>
         </div>
       </header>
-      <div className="seccion contenedor grid gap-x-16 gap-y-12 md:grid-cols-2">
-        {article.blocks.map((b, i) => (
-          <Fragment key={b.title}>
-          {i === 2 && (
-            <Reveal as="figure" className="grid gap-3 md:col-span-2">
-              <div className="aspect-[16/10] overflow-hidden rounded-[var(--radius-tile)] bg-arena md:aspect-[21/9]">
-                <img src={asset('img/editorial/camino-colorado.webp')} srcSet={srcSet('img/editorial/camino-colorado.webp', true)} sizes="(min-width: 1376px) 1250px, 92vw" alt="Camino de tierra colorada entre árboles" loading="lazy" className="paralaje size-full object-cover" />
-              </div>
-              <figcaption className="text-[.9rem] text-suave">Tierra colorada y monte, como en el entorno de nuestro campo.</figcaption>
-            </Reveal>
-          )}
-          <Reveal className="grid content-start gap-3 border-t border-linea pt-6">
-            <p className="font-serif text-lg text-oliva">0{i + 1}</p>
-            <h2 className="titulo-md">{b.title}</h2>
-            <p className="text-suave">{b.text}</p>
-            {b.source && <p className="text-[0.8rem] text-suave">Fuente: <a href={b.source.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-tinta">{b.source.label}</a></p>}
-          </Reveal>
-          </Fragment>
-        ))}
+      <div className="seccion contenedor grid gap-10 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-16 lg:grid-cols-[16rem_minmax(0,1fr)]">
+        <ArticleIndex />
+        <div className="grid max-w-[44rem] gap-14 md:gap-16">
+          {article.blocks.map((b, i) => (
+            <Fragment key={b.title}>
+              {i === 2 && (
+                <Reveal as="figure" className="grid gap-3">
+                  <div className="aspect-[16/10] overflow-hidden rounded-[var(--radius-tile)] bg-arena">
+                    <img src={asset('img/editorial/camino-colorado.webp')} srcSet={srcSet('img/editorial/camino-colorado.webp', true)} sizes="(min-width: 1024px) 44rem, 92vw" alt="Camino de tierra colorada entre árboles" loading="lazy" className="paralaje size-full object-cover" />
+                  </div>
+                  <figcaption className="text-[.9rem] text-suave">Tierra colorada y monte, como en el entorno de nuestro campo.</figcaption>
+                </Reveal>
+              )}
+              <Reveal as="section" id={`nota-${i + 1}`} className="grid scroll-mt-28 content-start gap-4">
+                <p className="rotulo">{String(i + 1).padStart(2, '0')}</p>
+                <h2 className="titulo-md">{b.title}</h2>
+                <p className={`text-[1.1rem] leading-[1.75] text-tinta/85 ${i === 0 ? 'primera-letra' : ''}`}>{b.text}</p>
+                {b.source && <p className="text-[0.82rem] text-suave">Fuente: <a href={b.source.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-tinta">{b.source.label}</a></p>}
+              </Reveal>
+            </Fragment>
+          ))}
+        </div>
       </div>
     </article>
   )
