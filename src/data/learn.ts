@@ -294,5 +294,13 @@ export const generalFaq: Faq[] = [
   {
     q: "¿Cómo compro?",
     a: "Elegís los productos en la tienda y enviás el pedido por WhatsApp. Por ese medio coordinamos el pago y el envío a todo el país, o el retiro en Posadas. Nuestros productos también están en Mercado Libre."
+  },
+  {
+    q: "¿Puedo devolver una compra?",
+    a: "Sí. Tenés 10 días corridos desde que recibiste el pedido para arrepentirte, sin dar explicaciones. Usá el Botón de arrepentimiento, al pie de cada página, y el envío de vuelta corre por nuestra cuenta."
+  },
+  {
+    q: "¿Venden por cantidad?",
+    a: "Sí. Vendemos moringa en polvo por kilo a otras industrias y a emprendedores. Escribinos por WhatsApp con la cantidad y te pasamos el precio."
   }
 ]
