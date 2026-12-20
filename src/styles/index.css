@@ -149,3 +149,14 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Rama de moringa que acompaña el scroll (components/layout/LeafTrail.tsx) */
+@layer components {
+  .rama { overflow: visible; right: max(0px, calc((100% - 86rem) / 2 - 1.25rem)); }
+  .rama-tallo { fill: none; stroke: var(--color-verde); stroke-opacity: .28; stroke-width: 1.15; stroke-linecap: round; }
+  .rama-raquis { fill: none; stroke: var(--color-verde); stroke-opacity: .32; stroke-width: .9; stroke-linecap: round; }
+  .rama-hoja ellipse { fill: color-mix(in oklab, var(--color-verde) 78%, var(--color-lima)); }
+  .rama-hoja { opacity: 0; transform: scale(.55) rotate(-8deg); transform-box: fill-box; transform-origin: 50% 100%; transition: opacity .9s ease, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .rama-hoja-visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rama-hoja { transition: none; transform: none; } }
+}

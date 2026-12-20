@@ -4,6 +4,7 @@ import { EditorialSplit } from '@/components/home/EditorialSplit'
 import { ProductExplorer } from '@/components/home/ProductExplorer'
 import { IngredientStrip } from '@/components/home/IngredientStrip'
 import { LineTiles } from '@/components/home/LineTiles'
+import { SelvaBand } from '@/components/home/SelvaBand'
 import { FarmStory } from '@/components/home/FarmStory'
 import { BuyDirect } from '@/components/home/BuyDirect'
 import { Reviews } from '@/components/home/Reviews'
@@ -32,6 +33,7 @@ export function HomePage() {
       </EditorialSplit>
       <ProductExplorer />
       <LineTiles />
+      <SelvaBand />
       <IngredientStrip />
       <FarmStory />
       <LearnTeaser />
