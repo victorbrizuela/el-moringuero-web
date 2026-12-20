@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { SelvaBand } from '@/components/home/SelvaBand'
 import { asset, sizes, srcSet } from '@/lib/asset'
 import { site } from '@/config/site'
 import { Icon } from '@/components/ui/Icon'
@@ -24,7 +25,7 @@ export function AboutPage() {
         <div className="contenedor grid gap-5 pt-12 pb-14 md:pb-20">
           <p className="rotulo !text-lima">Nosotros</p>
           <h1 className="titulo-xl max-w-[15ch]">Una familia que cultiva moringa en Misiones</h1>
-          <p className="max-w-[46ch] text-lg text-papel/90">Desde {site.origin} cultivamos la hoja, la secamos y elaboramos nuestros productos.</p>
+          <p className="max-w-[46ch] text-lg text-papel/90">En nuestro campo de {site.origin}, cultivamos la hoja, la secamos y elaboramos nuestros productos.</p>
         </div>
       </header>
 
@@ -60,6 +61,7 @@ export function AboutPage() {
         ))}
       </section>
 
+      <SelvaBand link={false} />
       <Process />
 
       <section className="seccion contenedor grid gap-14 md:grid-cols-2 md:gap-16">

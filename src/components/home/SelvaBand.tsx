@@ -7,7 +7,7 @@ import { asset, sizes, srcSet } from '@/lib/asset'
  * Banda a todo el ancho con la selva misionera, el entorno donde crece nuestra moringa.
  * Foto grande de fondo y, en pantallas anchas, una segunda foto chica con la tierra colorada.
  */
-export function SelvaBand() {
+export function SelvaBand({ link = true }: { link?: boolean }) {
   return (
     <section className="relative isolate overflow-hidden bg-[#0c1a12] text-papel">
       <img
@@ -26,7 +26,7 @@ export function SelvaBand() {
           <p className="text-[1.08rem] leading-relaxed text-papel/85">
             Nuestro campo está en {site.origin}. Ahí la moringa crece en tierra colorada, con el calor húmedo y las lluvias de la selva paranaense.
           </p>
-          <Link to="/nosotros" className="enlace mt-2 w-fit text-lima hover:!text-papel">Conocé el campo</Link>
+          {link && <Link to="/nosotros" className="enlace mt-2 w-fit text-lima hover:!text-papel">Conocé el campo</Link>}
         </Reveal>
         <Reveal delay={150} as="figure" className="hidden w-[15rem] rotate-[1.5deg] gap-3 rounded-[1rem] bg-papel p-2.5 pb-4 text-tinta shadow-[0_24px_60px_-20px_rgba(0,0,0,.7)] md:grid lg:w-[16.5rem]">
           <div className="aspect-[4/5] overflow-hidden rounded-[.6rem]">

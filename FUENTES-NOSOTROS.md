@@ -23,3 +23,4 @@ Notas:
 - Canal 12 Misiones, 13/3/2025: https://www.canal12misiones.com/noticias-de-misiones/agro/andrade-moringa-carbon-activado
 - La nota de Economis que estaba en la carpeta habla de otra empresa (Moringa Fidel, de Eldorado), así que no se usó.
 - No se publican nombres de personas.
+- "Las plantas crecen en tierra colorada, en el entorno de la selva misionera": lo dijo Victor el 20/12/2026. La foto de la banda de la selva es de stock (Unsplash, tomada en Misiones), no del campo.
