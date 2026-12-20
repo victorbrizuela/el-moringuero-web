@@ -7,6 +7,7 @@ import { ProductGrid } from '@/components/product/ProductCard'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { usePageTitle } from '@/lib/usePageTitle'
 import { HowToBuy } from '@/components/product/HowToBuy'
+import { FormatChooser } from '@/components/product/FormatChooser'
 import type { FormatId, LineId, NeedId } from '@/types/catalog'
 
 /**
@@ -78,6 +79,7 @@ export function ShopPage() {
           </div>
         )}
       </section>
+      {(!line || line === 'moringa') && !need && !format && <FormatChooser />}
       <HowToBuy />
     </>
   )
