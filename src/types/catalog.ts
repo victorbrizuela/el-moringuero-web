@@ -57,7 +57,6 @@ export interface Product {
   howToTake: string
   forWhom: string[]
   faq: Faq[]
-  rnpa: string
   related: string[]
   /** Datos que faltan confirmar. Se listan en PENDIENTES.md y no se muestran como texto. */
   pending: string[]

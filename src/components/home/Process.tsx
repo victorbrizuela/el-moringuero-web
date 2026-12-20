@@ -2,10 +2,10 @@ import { asset, sizes, srcSet } from '@/lib/asset'
 import { Icon, type IconName } from '@/components/ui/Icon'
 
 export const processSteps: { title: string; text: string; icon: IconName }[] = [
-  { title: 'Todo empieza en la tierra', text: 'Plantamos y cuidamos la moringa en la tierra colorada de nuestro campo.', icon: 'sprout' },
-  { title: 'Cosechamos la rama entera', text: 'Cortamos las ramas con todas sus hojas cuando la planta está lista.', icon: 'leaf' },
-  { title: 'Secamos a la sombra', text: 'Las ramas se cuelgan dentro del invernadero, lejos del sol directo.', icon: 'sun' },
-  { title: 'Molemos y envasamos', text: 'Molemos la hoja seca y la envasamos. Cada pote sale rotulado con su RNPA.', icon: 'jar' },
+  { title: 'Plantamos en tierra colorada', text: 'Las plantas crecen en lotes sin riego, a unos 70 centímetros entre sí.', icon: 'sprout' },
+  { title: 'Cortamos la rama a mano', text: 'Cosechamos la rama con todas sus hojas, de octubre a junio. Después de cada corte, la planta vuelve a brotar.', icon: 'leaf' },
+  { title: 'Secamos a la sombra', text: 'Las ramas se cuelgan dentro del invernadero hasta que la hoja seca se desprende sola.', icon: 'sun' },
+  { title: 'Molemos y envasamos', text: 'Molemos la hoja seca y la envasamos en nuestro establecimiento.', icon: 'jar' },
 ]
 
 /** Los cuatro pasos sobre petróleo: foto a la izquierda, pasos con flechas a la derecha. */

@@ -17,8 +17,6 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/ingredientes/pimienta | https://unsplash.com/photos (photo-1649952052743-5e8f37c348c5) |
 | img/ingredientes/ibiscus | https://unsplash.com/photos (photo-1563636680-28d36aeb83a4) |
 | img/ingredientes/te-verde | https://unsplash.com/photos (photo-1760074057726-53a88633cf67) |
-
-Licencias: https://www.pexels.com/license/ y https://unsplash.com/license
 | img/editorial/polvo-mesa | https://unsplash.com/photos/NF-BEvY2Wuc |
 | img/editorial/batido | https://unsplash.com/photos/green-liquid-in-clear-drinking-glass-with-straw (photo-1610970881699) |
 | img/editorial/mate | https://unsplash.com/ (photo-1784475844948, yerba mate en mate con bombilla) |
@@ -28,3 +26,5 @@ Licencias: https://www.pexels.com/license/ y https://unsplash.com/license
 | img/editorial/hojas-calidas | https://unsplash.com/photos/ITjtJ9eWlrc |
 | img/editorial/plantin | https://unsplash.com/ (photo-1631401551847, plantín en la mano) |
 | img/editorial/secado | https://unsplash.com/ (photo-1627654315169, atado de hierbas secándose) |
+
+Licencias: https://www.pexels.com/license/ y https://unsplash.com/license

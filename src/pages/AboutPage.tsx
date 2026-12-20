@@ -1,29 +1,58 @@
+import { Link } from 'react-router-dom'
 import { asset, sizes, srcSet } from '@/lib/asset'
 import { site } from '@/config/site'
-import { PageHeader } from '@/components/ui/PageHeader'
-import { Pending } from '@/components/ui/Pending'
+import { Icon } from '@/components/ui/Icon'
 import { Reveal } from '@/components/ui/Reveal'
 import { Process } from '@/components/home/Process'
 import { usePageTitle } from '@/lib/usePageTitle'
+import { farmFacts, press, story } from '@/data/about'
 
+/** Tres fotos del mismo alto y la misma proporción, alineadas. */
 const photos = [
-  { src: 'img/editorial/hojas-oscuras.webp', alt: 'Hojas de moringa a contraluz', caption: 'La hoja de moringa' },
-  { src: 'img/editorial/hojas-sol.webp', alt: 'Ramas de moringa al sol', caption: 'Hoja fresca, antes de secarse' },
-  { src: 'img/editorial/polvo-cuenco.webp', alt: 'Moringa en polvo en un cuenco', caption: 'Hoja seca y molida' },
+  { src: 'img/editorial/plantin.webp', alt: 'Un plantín recién sacado de la bandeja', caption: 'Los plantines, antes de ir al lote' },
+  { src: 'img/editorial/hojas-oscuras.webp', alt: 'Hojas de moringa a contraluz', caption: 'La hoja, que es lo que cosechamos' },
+  { src: 'img/editorial/secado.webp', alt: 'Un atado de ramas secándose colgado de un travesaño', caption: 'Las ramas se secan colgadas, a la sombra' },
 ]
 
 export function AboutPage() {
   usePageTitle('Nosotros')
   return (
     <>
-      <PageHeader kicker="Nosotros" title="Productores de moringa en Misiones">
-        Cultivamos nuestra propia moringa en {site.origin}. Plantamos, cosechamos, secamos, molemos y envasamos.
-      </PageHeader>
+      <header className="primera-pantalla relative isolate flex items-end overflow-hidden text-papel">
+        <img src={asset('img/editorial/hojas-calidas.webp')} srcSet={srcSet('img/editorial/hojas-calidas.webp', true)} sizes="100vw" alt="Ramas de moringa con luz de la tarde" fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(14,22,12,.85)_0%,rgba(14,22,12,.35)_45%,rgba(14,22,12,.05)_75%)]" />
+        <div className="contenedor grid gap-5 pt-12 pb-14 md:pb-20">
+          <p className="rotulo !text-lima">Nosotros</p>
+          <h1 className="titulo-xl max-w-[15ch]">Una familia que cultiva moringa en Misiones</h1>
+          <p className="max-w-[46ch] text-lg text-papel/90">Desde {site.origin} cultivamos la hoja, la secamos y elaboramos nuestros productos.</p>
+        </div>
+      </header>
 
-      <section className="contenedor grid gap-4 pb-20 sm:grid-cols-3">
+      <section className="seccion contenedor grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
+        <Reveal className="grid content-start gap-4">
+          <p className="rotulo">Nuestra historia</p>
+          <h2 className="titulo-lg max-w-[12ch]">Empezamos con unas pocas plantas</h2>
+        </Reveal>
+        <Reveal className="grid content-start gap-5 text-[1.08rem] leading-relaxed text-suave">
+          {story.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+        </Reveal>
+      </section>
+
+      <section className="bg-arena">
+        <div className="contenedor grid gap-8 py-14 sm:grid-cols-3 md:py-20">
+          {farmFacts.map((f, i) => (
+            <Reveal key={f.value} delay={i * 90} className="grid content-start gap-2 border-t border-tinta/25 pt-6">
+              <p className="font-serif text-[clamp(2.4rem,4.4vw,3.6rem)] leading-none">{f.value}</p>
+              <p className="text-suave">{f.label}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="seccion contenedor grid gap-6 sm:grid-cols-3 sm:gap-4">
         {photos.map((p, i) => (
-          <Reveal as="figure" key={p.src} delay={i * 90} className={`grid gap-3 ${i === 1 ? 'sm:translate-y-12' : ''}`}>
-            <div className="relative aspect-[3/4] overflow-hidden ">
+          <Reveal as="figure" key={p.src} delay={i * 90} className="grid content-start gap-3">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-tile)] bg-arena">
               <img src={asset(p.src)} srcSet={srcSet(p.src)} sizes={sizes.third} alt={p.alt} loading="lazy" className="absolute inset-0 size-full object-cover" />
             </div>
             <figcaption className="text-sm text-suave">{p.caption}</figcaption>
@@ -31,20 +60,53 @@ export function AboutPage() {
         ))}
       </section>
 
-      <section className="seccion contenedor grid gap-10 md:grid-cols-2">
-        <h2 className="titulo-lg max-w-[14ch]">Un campo, una planta y todo el proceso</h2>
-        <div className="grid content-start gap-5 text-lg text-suave">
-          <p>La moringa crece rápido, aguanta el calor y da hojas todo el año. Por eso se adaptó tan bien a la tierra colorada misionera.</p>
-          <p>Nuestra historia, quiénes somos y cómo empezamos <Pending label="texto a completar" /></p>
-          <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-            <span>RNE {site.rne}</span>
-            <span>RNPA en cada producto</span>
-            <span>Industria Argentina</span>
-          </p>
+      <Process />
+
+      <section className="seccion contenedor grid gap-14 md:grid-cols-2 md:gap-16">
+        <Reveal className="grid content-start gap-5">
+          <p className="rotulo">Sin agroquímicos</p>
+          <h2 className="titulo-lg max-w-[14ch]">Un cultivo limpio, de la tierra al frasco</h2>
+          <p className="text-[1.08rem] leading-relaxed text-suave">Abonamos con lombricompuesto y no aplicamos herbicidas ni insecticidas sobre las plantas. Lo único que usamos es cebo para hormigas, colocado en el suelo. Alrededor de los lotes dejamos crecer otras especies, que ayudan a mantener alejadas las plagas.</p>
+        </Reveal>
+        <Reveal className="grid content-start gap-5">
+          <p className="rotulo">Con la universidad</p>
+          <h2 className="titulo-lg max-w-[14ch]">Lo que queda de la rama también sirve</h2>
+          <p className="text-[1.08rem] leading-relaxed text-suave">Después del secado, la rama vuelve al lote como materia orgánica. Junto con la Facultad de Ingeniería de la UBA estudiamos otros usos para ella, como convertirla en carbón activado para filtrar agua.</p>
+        </Reveal>
+      </section>
+
+      <section className="border-t border-linea">
+        <div className="contenedor grid gap-8 py-14 md:grid-cols-[1fr_2fr] md:py-20">
+          <div className="grid content-start gap-3">
+            <p className="rotulo">En los medios</p>
+            <p className="text-suave">Notas publicadas sobre nuestro trabajo.</p>
+          </div>
+          <ul className="grid gap-px overflow-hidden rounded-[var(--radius-tile)] border border-linea bg-linea">
+            {press.map((n) => (
+              <li key={n.url} className="bg-fondo">
+                <a href={n.url} target="_blank" rel="noopener" className="group grid grid-cols-[1fr_auto] items-center gap-4 p-6 transition-colors hover:bg-arena">
+                  <span className="grid gap-1">
+                    <span className="text-[0.8rem] tracking-[0.12em] text-suave uppercase">{n.outlet} · {n.date}</span>
+                    <span className="font-serif text-[1.3rem] leading-snug">{n.title}</span>
+                  </span>
+                  <Icon name="right" className="size-5 transition-transform group-hover:translate-x-1" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <Process />
+      <section className="bg-arena">
+        <div className="contenedor grid justify-items-center gap-6 py-16 text-center md:py-20">
+          <p className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm text-suave">
+            <span>RNE {site.rne}</span>
+            <span>Hoja de moringa admitida en el Código Alimentario Argentino</span>
+            <span>Industria Argentina</span>
+          </p>
+          <Link to="/tienda" className="btn btn-primario">Ver los productos</Link>
+        </div>
+      </section>
     </>
   )
 }

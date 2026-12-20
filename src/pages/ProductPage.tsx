@@ -8,7 +8,7 @@ import { ProductCarousel } from '@/components/product/ProductCarousel'
 import { ProductImage } from '@/components/ui/ProductImage'
 import { Accordion } from '@/components/ui/Accordion'
 import { Icon } from '@/components/ui/Icon'
-import { Pending, ValueOrPending } from '@/components/ui/Pending'
+import { ValueOrPending } from '@/components/ui/Pending'
 import { site, mercadoLibreLink } from '@/config/site'
 import { asset, sizes, srcSet } from '@/lib/asset'
 import { formatPrice } from '@/lib/format'
@@ -119,7 +119,6 @@ export function ProductPage() {
                   <CompositionTable product={product} />
                 </div>
                 <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-suave">
-                  <span>RNPA {product.rnpa || <Pending />}</span>
                   <span>RNE {site.rne}</span>
                   <span>{formatName(product.format)}</span>
                   <span>Industria Argentina</span>

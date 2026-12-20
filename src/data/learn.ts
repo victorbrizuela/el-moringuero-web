@@ -32,7 +32,7 @@ export const article: Article = {
     },
     {
       title: "Cómo la hacemos nosotros",
-      text: "La plantamos y la cosechamos en nuestro campo de Olegario Víctor Andrade, sin agroquímicos. La secamos en invernadero, la molemos y la envasamos. Cada producto sale con su RNPA."
+      text: "La plantamos y la cosechamos en nuestro campo de Olegario Víctor Andrade, sin agroquímicos. La secamos en invernadero, la molemos y la envasamos. Cada envase sale de acá."
     }
   ]
 }
@@ -247,7 +247,7 @@ export const generalFaq: Faq[] = [
   },
   {
     q: "¿Tienen registro?",
-    a: "Sí. El establecimiento tiene RNE 14001431 y cada producto muestra su RNPA en la ficha."
+    a: "Sí. Elaboramos en un establecimiento con Registro Nacional de Establecimiento (RNE 14001431), y la hoja de moringa está admitida en el Código Alimentario Argentino."
   },
   {
     q: "¿Comprimidos, cápsulas o polvo?",

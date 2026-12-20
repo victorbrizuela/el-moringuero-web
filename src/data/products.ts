@@ -62,7 +62,6 @@ export const products: Product[] = [
         a: "Sí, se puede combinar con otros suplementos."
       }
     ],
-    rnpa: "14266847",
     related: [
       "pack-4-meses",
       "combo-3-meses",
@@ -149,7 +148,6 @@ export const products: Product[] = [
         a: "Puede ayudar. En estudios con personas con dolor articular, la cúrcuma ayudó a reducir el dolor y las molestias ligadas a la inflamación. El jengibre, además, se usa tradicionalmente para aliviar dolores articulares leves."
       }
     ],
-    rnpa: "14266849",
     related: [
       "curcuma-plus",
       "combo-3-meses",
@@ -215,15 +213,13 @@ export const products: Product[] = [
         a: "Es la misma combinación. Los comprimidos rinden 3 meses y las cápsulas vienen en un pote de 90 que rinde 30 días."
       }
     ],
-    rnpa: "",
     related: [
       "moringa-vitc-capsulas",
       "moringa-400",
       "hibiscus-complex"
     ],
     pending: [
-      "Miligramos de moringa y de vitamina C por comprimido.",
-      "RNPA de este producto (en la ficha de Mercado Libre está vacío)."
+      "Miligramos de moringa y de vitamina C por comprimido."
     ]
   },
   {
@@ -281,15 +277,13 @@ export const products: Product[] = [
         a: "No, las cápsulas no tienen sabor."
       }
     ],
-    rnpa: "",
     related: [
       "moringa-vitc-comprimidos",
       "moringa-400",
       "golden-mix-capsulas"
     ],
     pending: [
-      "Miligramos de moringa y de vitamina C por cápsula.",
-      "RNPA de este producto."
+      "Miligramos de moringa y de vitamina C por cápsula."
     ]
   },
   {
@@ -362,7 +356,6 @@ export const products: Product[] = [
         a: "Cúrcuma Plus tiene cuatro ingredientes. Golden Mix suma jengibre."
       }
     ],
-    rnpa: "14266850",
     related: [
       "golden-mix-capsulas",
       "moringa-400",
@@ -420,7 +413,6 @@ export const products: Product[] = [
         a: "90 días tomando 1 cápsula por día."
       }
     ],
-    rnpa: "14267095",
     related: [
       "moringa-magnesio",
       "moringa-400",
@@ -475,7 +467,6 @@ export const products: Product[] = [
     ],
     faq: [
     ],
-    rnpa: "",
     related: [
       "citrato-magnesio",
       "moringa-400",
@@ -483,8 +474,7 @@ export const products: Product[] = [
     ],
     pending: [
       "Dosis diaria y días que rinde.",
-      "Miligramos de moringa y de magnesio por comprimido.",
-      "RNPA de este producto."
+      "Miligramos de moringa y de magnesio por comprimido."
     ]
   },
   {
@@ -541,7 +531,6 @@ export const products: Product[] = [
     ],
     faq: [
     ],
-    rnpa: "",
     related: [
       "moringa-vitc-comprimidos",
       "moringa-400",
@@ -549,8 +538,7 @@ export const products: Product[] = [
     ],
     pending: [
       "Dosis diaria y días que rinde.",
-      "Miligramos de cada ingrediente por comprimido.",
-      "RNPA de este producto."
+      "Miligramos de cada ingrediente por comprimido."
     ]
   },
   {
@@ -605,7 +593,6 @@ export const products: Product[] = [
         a: "Bien cerrado, en un lugar fresco y seco, lejos de la luz."
       }
     ],
-    rnpa: "14026228",
     related: [
       "polvo-40g",
       "moringa-triturada",
@@ -658,15 +645,12 @@ export const products: Product[] = [
         a: "13 porciones de 3 g."
       }
     ],
-    rnpa: "14026228",
     related: [
       "polvo-1kg",
       "moringa-triturada",
       "moringa-400"
     ],
-    pending: [
-      "Confirmar que el RNPA es el mismo que el del paquete de 1 kg."
-    ]
+    pending: []
   },
   {
     slug: "moringa-triturada",
@@ -712,7 +696,6 @@ export const products: Product[] = [
         a: "Tiene un sabor suave. Se puede tomar sola o combinada con yerba."
       }
     ],
-    rnpa: "14266744",
     related: [
       "polvo-1kg",
       "polvo-40g",
@@ -782,14 +765,12 @@ export const products: Product[] = [
         a: "Los comprimidos tienen 1.350 mg de activos por porción de 3 y rinden 60 días."
       }
     ],
-    rnpa: "14266849",
     related: [
       "golden-mix-capsulas",
       "curcuma-plus",
       "combo-3-meses"
     ],
     pending: [
-      "Verificar el RNPA. En Mercado Libre figura el mismo que el de las cápsulas.",
       "Miligramos de jengibre, moringa y pimienta negra por porción."
     ]
   },
@@ -840,7 +821,6 @@ export const products: Product[] = [
         a: "Sí, el mismo comprimido en un pack de 3 potes."
       }
     ],
-    rnpa: "14266847",
     related: [
       "moringa-400",
       "combo-3-meses",
@@ -906,7 +886,6 @@ export const products: Product[] = [
         a: "Sí, el Golden Mix se puede combinar con otros suplementos."
       }
     ],
-    rnpa: "14266847 (comprimidos) y 14266849 (Golden Mix)",
     related: [
       "moringa-400",
       "golden-mix-capsulas",
@@ -940,7 +919,6 @@ export const products: Product[] = [
     howToTake: "",
     forWhom: [],
     faq: [],
-    rnpa: "",
     related: [
       "moringa-400",
       "polvo-1kg",
