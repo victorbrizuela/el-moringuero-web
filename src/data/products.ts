@@ -406,7 +406,7 @@ export const products: Product[] = [
     faq: [
       {
         q: "¿Por qué citrato?",
-        a: "Es una sal orgánica de magnesio, una de las formas que mejor se absorbe."
+        a: "Es magnesio unido al ácido cítrico, una sal orgánica de magnesio."
       },
       {
         q: "¿Cuánto dura?",
