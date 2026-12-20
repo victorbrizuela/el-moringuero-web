@@ -122,8 +122,9 @@ Cómo se separan las dos publicaciones:
 Las funciones de Vercel están en `api/`. Hoy hay una:
 
 - `api/datos-transferencia.js` devuelve alias, CBU, titular y banco. El pedido la llama recién cuando alguien elige transferencia, así esos datos no quedan escritos en el repositorio ni en el código que baja el navegador. Se cargan en **Settings > Environment Variables** con los nombres `TRANSFERENCIA_ALIAS`, `TRANSFERENCIA_CBU`, `TRANSFERENCIA_TITULAR` y `TRANSFERENCIA_BANCO`, y después hay que volver a publicar (**Deployments > Redeploy**). En GitHub Pages no hay funciones: el pedido avisa que los datos se envían por WhatsApp.
+- `api/cotizar-envio.js` cotiza el envío con la API MiCorreo de Correo Argentino ([documentación oficial](https://www.correoargentino.com.ar/MiCorreo/public/img/pag/apiMiCorreo.pdf)). El cotizador aparece en el pedido solo cuando están cargadas estas variables: `CORREO_USUARIO` y `CORREO_CLAVE` (las da Correo Argentino), `CORREO_CUSTOMER_ID` (el de la cuenta MiCorreo), `CORREO_CP_ORIGEN` (código postal de despacho), `CORREO_PESO_POR_UNIDAD` (gramos de un pote embalado) y `CORREO_CAJA` (alto, ancho y largo de la caja en cm, por ejemplo `10,15,20`). Con `CORREO_AMBIENTE=test` usa el ambiente de prueba. La cotización se muestra y se suma al mensaje de WhatsApp; el envío se cobra aparte.
 
-Más adelante, la cotización de Correo Argentino y las opiniones de Mercado Libre van del mismo modo, con sus claves en variables de entorno, nunca en el repositorio.
+Más adelante, las opiniones de Mercado Libre van del mismo modo, con sus claves en variables de entorno, nunca en el repositorio.
 
 ## Textos
 

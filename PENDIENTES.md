@@ -10,6 +10,7 @@
 6. Fotos de producto que faltan: tinturas madre, reishi, melena de león y centella (hoy muestran la foto del ingrediente), y versiones más nítidas de Hibiscus Complex y Golden Mix comprimidos. Las de comprimidos de moringa, vitamina C, magnesio, citrato y cúrcuma ya se tomaron de la carpeta de Mercado Libre. El kit de 4 potes de esa carpeta dice "6 meses" y el Pack 4 meses del sitio tiene 3 potes: confirmar cuál es el pack que se vende.
 7. Fotos propias en buena resolución, si se quieren volver a usar fotos del campo (ver "Fotos").
 8. Dominio, Instagram y mail, si van a figurar.
+9. Correo Argentino: credenciales de la API MiCorreo, código postal de despacho, peso de un pote embalado y medidas de la caja, para activar el cotizador de envío (ver "Envíos con Correo Argentino").
 
 Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemplo por ahora. En el sitio, cada uno aparece con una marca amarilla "a confirmar" mientras `showPending` esté en `true` (en `src/config/site.ts`).
 
@@ -87,7 +88,7 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 
 ## Próximas etapas (pedidas por Victor, después de la portada)
 
-- **Envíos con Correo Argentino:** cotizar el envío real en el pedido con la cuenta de Correo Argentino de la empresa (sin Tiendanube ni Shopify), y si se puede, que el Correo genere la etiqueta. Necesita un servidor chico (función en Vercel) con las credenciales cargadas como variables de entorno; nunca en este repositorio, que es público. Datos que van a hacer falta: código postal de origen, peso y medidas de cada producto y de la caja, y las credenciales de la API de Correo Argentino. Revisar la documentación oficial de la API antes de armarlo.
+- **Envíos con Correo Argentino:** el cotizador ya está hecho (`api/cotizar-envio.js`) y aparece en el pedido apenas se cargan en Vercel las variables `CORREO_USUARIO`, `CORREO_CLAVE`, `CORREO_CUSTOMER_ID`, `CORREO_CP_ORIGEN`, `CORREO_PESO_POR_UNIDAD` y `CORREO_CAJA` (ver README). Falta de Victor: pedir las credenciales de la API a Correo Argentino (formulario en correoargentino.com.ar/MiCorreo/public/contact), el código postal de despacho, cuánto pesa un pote embalado y las medidas de la caja. La generación de etiquetas queda para después.
 - **Editor visual:** una sección donde se puedan cambiar textos, fotos y el orden de los bloques sin tocar código. No es prioridad.
 
 ## Ingredientes (sección "Qué tiene adentro" de cada ficha)

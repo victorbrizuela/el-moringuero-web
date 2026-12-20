@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '@/state/cart'
 import { formatPrice } from '@/lib/format'
 import { PaymentChoice } from '@/components/product/PaymentChoice'
 import { TransferDetails } from '@/components/product/TransferDetails'
+import { ShippingEstimator } from '@/components/product/ShippingEstimator'
 import { orderMessage, whatsappLink } from '@/lib/whatsapp'
 import { site } from '@/config/site'
 import { Icon } from '@/components/ui/Icon'
@@ -13,6 +14,7 @@ import { Pending } from '@/components/ui/Pending'
 /** Panel lateral del pedido. El pedido se cierra por WhatsApp. */
 export function CartDrawer() {
   const { lines, total, totalToPay, payment, isOpen, close, setQuantity } = useCart()
+  const [envio, setEnvio] = useState<string | null>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
 
   // Cerrar con Escape. close se lee desde una ref para que el efecto dependa solo de isOpen.
@@ -86,9 +88,10 @@ export function CartDrawer() {
                   <dd className="cifra font-serif text-3xl">{formatPrice(totalToPay)}</dd>
                 </div>
               </dl>
+              <ShippingEstimator lines={lines} onQuote={setEnvio} />
               {payment === 'transferencia' && <TransferDetails />}
               <p className="text-sm text-suave">{payment === 'transferencia' ? 'Una vez hecha la transferencia, envianos el comprobante por WhatsApp para confirmar el pedido.' : 'Te enviamos por WhatsApp el link de pago de Mercado Pago.'} Por ese mismo medio coordinamos la entrega.</p>
-              <a href={whatsappLink(orderMessage(lines, total, payment, totalToPay))} target="_blank" rel="noopener" className="btn btn-primario w-full max-sm:text-[0.86rem] max-sm:tracking-[.1em]">
+              <a href={whatsappLink(orderMessage(lines, total, payment, totalToPay, envio))} target="_blank" rel="noopener" className="btn btn-primario w-full max-sm:text-[0.86rem] max-sm:tracking-[.1em]">
                 <Icon name="chat" /> Enviar pedido por WhatsApp
               </a>
               {!site.whatsapp && <p className="text-center"><Pending label="falta el número de WhatsApp" /></p>}
