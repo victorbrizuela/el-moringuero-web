@@ -214,7 +214,7 @@ function RecipesSection() {
                 <ol className="grid gap-2 text-[0.95rem] text-suave">
                   {r.steps.map((s, n) => <li key={s} className="flex gap-3"><span className="font-serif text-tinta">{n + 1}.</span>{s}</li>)}
                 </ol>
-                {product && <Link to={`/producto/${product.slug}`} className="enlace w-fit text-sm">{product.name}</Link>}
+                {product && <Link to={`/producto/${product.slug}`} className="enlace enlace-flecha w-fit text-sm">{product.name}</Link>}
               </Reveal>
             )
           })}

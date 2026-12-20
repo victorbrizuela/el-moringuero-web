@@ -25,6 +25,12 @@ export const press: { outlet: string; date: string; title: string; url: string }
     url: 'https://www.canal12misiones.com/noticias-de-misiones/agro/el-moringuero-lidera-la-produccion-nacional-de-moringa',
   },
   {
+    outlet: 'UBA Noticias',
+    date: 'Septiembre 2026',
+    title: 'Cómo los residuos pueden ayudar a limpiar el agua',
+    url: 'https://www.uba.ar/ubanoticias/noticias/1358',
+  },
+  {
     outlet: 'Canal 12 Misiones',
     date: 'Julio 2026',
     title: 'Batata yacón: desde Andrade crece el mercado del tubérculo con grandes propiedades nutricionales',

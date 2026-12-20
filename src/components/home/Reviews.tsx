@@ -23,7 +23,7 @@ export function Reviews() {
               <Reveal key={n.url} delay={i * 90} as="article" className="flex flex-col rounded-[var(--radius-tile)] border border-linea bg-papel p-7 md:p-8">
                 <p className="text-[.8rem] font-bold uppercase tracking-[.16em] text-oliva">{n.outlet} · {n.date}</p>
                 <h3 className="mt-5 mb-8 font-serif text-[1.55rem] leading-[1.2] md:text-[1.7rem]">{n.title}</h3>
-                <a href={n.url} target="_blank" rel="noopener" className="enlace mt-auto w-fit text-[.95rem]">Leer la nota</a>
+                <a href={n.url} target="_blank" rel="noopener" className="enlace enlace-flecha mt-auto w-fit text-[.95rem]">Leer la nota</a>
               </Reveal>
             ))}
             <Reveal delay={pressHome.length * 90} as="article" className="flex flex-col rounded-[var(--radius-tile)] bg-verde-oscuro p-7 text-papel md:p-8">
@@ -32,7 +32,7 @@ export function Reviews() {
               <a href={mercadoLibreLink} target="_blank" rel="noopener" className="btn btn-lima mt-auto w-fit max-w-full whitespace-normal text-center max-lg:w-full max-lg:px-4">Ver en Mercado Libre</a>
             </Reveal>
           </div>
-          <Link to="/nosotros#prensa" className="enlace mt-8 inline-block text-[.95rem]">Ver las {press.length} notas publicadas</Link>
+          <Link to="/nosotros#prensa" className="enlace enlace-flecha mt-8 flex w-fit text-[.95rem]">Ver las {press.length} notas publicadas</Link>
         </div>
       </section>
     )
@@ -57,7 +57,7 @@ export function Reviews() {
                     <span className="text-suave">Mercado Libre · {r.date}</span>
                   </span>
                 </figcaption>
-                {p && <Link to={`/producto/${p.slug}`} className="enlace mt-5 w-fit text-[0.92rem]">Ver {p.name}</Link>}
+                {p && <Link to={`/producto/${p.slug}`} className="enlace enlace-flecha mt-5 w-fit text-[0.92rem]">Ver {p.name}</Link>}
               </Reveal>
             )
           })}

@@ -47,7 +47,7 @@ export function ShopPage() {
       >
         {heading ? heading.description : 'Suplementos con la moringa de nuestro campo, y otras fórmulas con plantas y hongos.'}
         {activeLine?.id === 'hongos' && !activeNeed && (
-          <span className="mt-4 block"><Link to="/aprende?ingrediente=reishi#ingredientes" className="enlace">Qué son el reishi y la melena de león</Link></span>
+          <span className="mt-4 block"><Link to="/aprende?ingrediente=reishi#ingredientes" className="enlace enlace-flecha">Qué son el reishi y la melena de león</Link></span>
         )}
       </PageHeader>
 

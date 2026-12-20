@@ -22,7 +22,7 @@ export function ContactPage() {
       icon: 'truck',
       title: 'En Mercado Libre',
       body: 'También podés comprar nuestros productos en nuestra tienda oficial de Mercado Libre.',
-      action: <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace">Ir a Mercado Libre</a>,
+      action: <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace enlace-flecha">Ir a Mercado Libre</a>,
     },
     {
       icon: 'chat',

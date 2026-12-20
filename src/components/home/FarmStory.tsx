@@ -42,7 +42,7 @@ export function FarmStory() {
             </div>
           ))}
         </dl>
-        <Link to="/nosotros" className="enlace w-fit text-lima hover:!text-papel">Conocé el campo</Link>
+        <Link to="/nosotros" className="enlace enlace-flecha w-fit text-lima hover:!text-papel">Conocé el campo</Link>
       </Reveal>
     </section>
   )

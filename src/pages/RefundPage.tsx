@@ -57,7 +57,7 @@ export function RefundPage() {
         </ol>
           <p className="text-[.9rem] text-suave">
             Es un derecho que dan el artículo 34 de la Ley 24.240 de Defensa del Consumidor y el artículo 1110 del Código Civil y Comercial.{' '}
-            <a href="https://www.argentina.gob.ar/justicia/derechofacil/leysimple/boton-arrepentimiento" target="_blank" rel="noopener" className="enlace">Más información en argentina.gob.ar</a>
+            <a href="https://www.argentina.gob.ar/justicia/derechofacil/leysimple/boton-arrepentimiento" target="_blank" rel="noopener" className="enlace enlace-flecha">Más información en argentina.gob.ar</a>
           </p>
         </div>
 

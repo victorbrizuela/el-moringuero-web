@@ -231,7 +231,7 @@ export function ProductPage() {
               <p className="rotulo !text-lima">Origen</p>
               <h2 className="titulo-lg">Del campo al frasco, todo el proceso es nuestro</h2>
               <p className="bajada max-w-[48ch] text-papel/85">La hoja de este producto creció en {site.origin}. La cosechamos, la secamos a la sombra y la envasamos nosotros.</p>
-              <Link to="/nosotros" className="enlace w-fit text-lima hover:!text-papel">Conocé el campo</Link>
+              <Link to="/nosotros" className="enlace enlace-flecha w-fit text-lima hover:!text-papel">Conocé el campo</Link>
             </div>
             <div className="foto-ambiente min-h-[20rem]">
               <img src={asset('img/editorial/hojas-oscuras.webp')} srcSet={srcSet('img/editorial/hojas-oscuras.webp')} sizes={sizes.half} alt="Hojas de moringa a contraluz" loading="lazy" />

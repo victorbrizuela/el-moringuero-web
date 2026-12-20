@@ -88,7 +88,7 @@ export function AboutPage() {
         <div className="contenedor grid gap-8 py-14 md:grid-cols-[1fr_2fr] md:py-20">
           <div className="grid content-start gap-3">
             <p className="rotulo">En los medios</p>
-            <p className="text-suave">Notas de diarios y canales de Misiones sobre nuestro trabajo con la moringa, el yacón y la huerta.</p>
+            <p className="text-suave">Notas de medios de Misiones y de la UBA sobre nuestro trabajo con la moringa, el yacón y la huerta.</p>
           </div>
           <ul className="grid gap-px overflow-hidden rounded-[var(--radius-tile)] border border-linea bg-linea">
             {press.map((n) => (
