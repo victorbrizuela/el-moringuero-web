@@ -3,6 +3,7 @@ import { NeedTiles } from '@/components/home/NeedTiles'
 import { EditorialSplit } from '@/components/home/EditorialSplit'
 import { ProductExplorer } from '@/components/home/ProductExplorer'
 import { IngredientStrip } from '@/components/home/IngredientStrip'
+import { LineTiles } from '@/components/home/LineTiles'
 import { FarmStory } from '@/components/home/FarmStory'
 import { BuyDirect } from '@/components/home/BuyDirect'
 import { Reviews } from '@/components/home/Reviews'
@@ -30,6 +31,7 @@ export function HomePage() {
         <p>También la tenés en polvo para cocinar y combinada con cúrcuma, jengibre, vitamina C o magnesio.</p>
       </EditorialSplit>
       <ProductExplorer />
+      <LineTiles />
       <IngredientStrip />
       <FarmStory />
       <LearnTeaser />

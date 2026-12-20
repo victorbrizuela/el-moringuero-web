@@ -6,7 +6,8 @@ import { asset, srcSet } from '@/lib/asset'
 
 /** Los ingredientes con foto, en círculos. Cada uno lleva a un producto que lo tiene, donde se explica qué aporta. */
 export function IngredientStrip() {
-  const list = Object.values(ingredients).filter((i) => i.image)
+  // Solo los ingredientes de productos que hoy se pueden comprar, con foto.
+  const list = Object.values(ingredients).filter((i) => i.image && catalog.some((p) => p.ingredients.includes(i.id) && p.availability === 'available'))
   return (
     <section className="py-24 md:py-32">
       <div className="contenedor grid gap-14">

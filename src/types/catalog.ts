@@ -1,5 +1,7 @@
 import type { IngredientId } from './ingredients'
 export type NeedId = 'energia' | 'digestion' | 'descanso' | 'cocinar'
+/** Línea de la tienda. No se carga a mano: sale de los ingredientes (ver lineOf en src/lib/catalog.ts). */
+export type LineId = 'moringa' | 'otras' | 'hongos'
 export type FormatId = 'comprimidos' | 'capsulas' | 'polvo' | 'hoja' | 'tintura' | 'pack'
 export type Availability = 'available' | 'out-of-stock' | 'coming-soon'
 
@@ -7,6 +9,13 @@ export interface Need {
   id: NeedId
   name: string
   description: string
+}
+
+export interface Line {
+  id: LineId
+  name: string
+  description: string
+  image: string
 }
 
 export interface Format {

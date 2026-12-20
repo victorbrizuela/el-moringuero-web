@@ -8,6 +8,9 @@ export type IngredientId =
   | 'zinc'
   | 'te-verde'
   | 'ibiscus'
+  | 'centella'
+  | 'reishi'
+  | 'melena'
 
 /** De dónde sale cada afirmación. La cita va en el idioma original, tal como está en la fuente. */
 export interface IngredientSource {

@@ -36,6 +36,11 @@ FOTOS = {
     'pimienta':     ('un-1649952052743-5e8f37c348c5', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
     'ibiscus':      ('un-1563636680-28d36aeb83a4', 'ingredientes', 1, .48, .5, 1.0, (600, 1200)),
     'te-verde':     ('un-1760074057726-53a88633cf67', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
+    'centella':     ('un-1750437527283-2958f14e15ce', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
+    'reishi':       ('un-1630623081968-3d73bc9b39ff', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
+    'melena':       ('un-1733065043057-164f79e7c7f3', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
+    # Líneas de la tienda
+    'tinturas':     ('un-1671493234254-15fc6c91aa87', 'editorial', 4 / 5, .5, .5, 1.0, (600, 1200)),
 }
 
 

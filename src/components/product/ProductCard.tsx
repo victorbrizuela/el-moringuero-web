@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ProductImage } from '@/components/ui/ProductImage'
 import { formatPrice } from '@/lib/format'
+import { displayImages } from '@/lib/catalog'
 import type { Product } from '@/types/catalog'
 import { AddToCartButton } from './AddToCartButton'
 
@@ -9,10 +10,11 @@ const badge = { 'out-of-stock': 'Sin stock', 'coming-soon': 'Próximamente' } as
 /** Tarjeta de producto: foto cuadrada sobre arena, nombre en negrita, una línea de qué es y el botón de agregar. */
 export function ProductCard({ product }: { product: Product }) {
   const href = `/producto/${product.slug}`
+  const { images, fill } = displayImages(product)
   return (
     <article className="group flex h-full flex-col">
       <Link to={href} className="relative block" aria-label={product.name}>
-        <ProductImage src={product.images[0]} hoverSrc={product.images[1]} alt={product.name} className="[&_img]:group-hover:scale-[1.04]" />
+        <ProductImage src={images[0]} hoverSrc={images[1]} fill={fill} alt={product.name} className="[&_img]:group-hover:scale-[1.04]" />
         {product.availability !== 'available' ? (
           <span className="pastilla pastilla-lima absolute top-2 left-2 max-md:min-h-[1.35rem] max-md:px-2 max-md:text-[.66rem] md:top-3 md:left-3 !normal-case">{badge[product.availability]}</span>
         ) : product.featured ? (

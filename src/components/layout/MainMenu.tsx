@@ -2,15 +2,16 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '@/components/ui/Icon'
 import { ProductImage } from '@/components/ui/ProductImage'
-import { needs, formats } from '@/data/taxonomy'
-import { featuredProducts, productsByNeed, catalog } from '@/lib/catalog'
+import { needs, formats, lines } from '@/data/taxonomy'
+import { featuredProducts, productsByNeed, productsByLine, catalog, displayImages } from '@/lib/catalog'
 import type { Product } from '@/types/catalog'
 import { navigation } from './navigation'
 
-type Tab = 'elegidos' | 'objetivo' | 'formato'
+type Tab = 'elegidos' | 'linea' | 'objetivo' | 'formato'
 
 const tabs: { id: Tab; label: string }[] = [
   { id: 'elegidos', label: 'Más elegidos' },
+  { id: 'linea', label: 'Por línea' },
   { id: 'objetivo', label: 'Por objetivo' },
   { id: 'formato', label: 'Por formato' },
 ]
@@ -28,12 +29,14 @@ export function MainMenu({ onNavigate }: { onNavigate: () => void }) {
   const picks = featuredProducts(3)
 
   const links =
-    tab === 'objetivo' ? needs.map((n) => ({ to: `/tienda?para=${n.id}`, label: n.name }))
+    tab === 'linea' ? lines.map((l) => ({ to: `/tienda?linea=${l.id}`, label: l.name }))
+    : tab === 'objetivo' ? needs.map((n) => ({ to: `/tienda?para=${n.id}`, label: n.name }))
     : tab === 'formato' ? usedFormats.map((f) => ({ to: `/tienda?formato=${f.id}`, label: f.name }))
     : [{ to: '/tienda', label: 'Toda la tienda' }, ...needs.slice(0, 3).map((n) => ({ to: `/tienda?para=${n.id}`, label: n.name }))]
 
   const shown: Product[] =
-    tab === 'objetivo' ? needs.map((n) => productsByNeed(n.id).find((p) => p.featured) ?? productsByNeed(n.id)[0]).filter(Boolean).slice(0, 3)
+    tab === 'linea' ? lines.map((l) => productsByLine(l.id).find((p) => p.featured) ?? productsByLine(l.id)[0]).filter(Boolean).slice(0, 3)
+    : tab === 'objetivo' ? needs.map((n) => productsByNeed(n.id).find((p) => p.featured) ?? productsByNeed(n.id)[0]).filter(Boolean).slice(0, 3)
     : picks
 
   return (
@@ -85,7 +88,7 @@ export function MainMenu({ onNavigate }: { onNavigate: () => void }) {
         <div className="hidden gap-6 lg:grid lg:grid-cols-3">
           {shown.map((p) => (
             <article key={p.slug} className="grid content-start gap-3">
-              <Link to={`/producto/${p.slug}`} onClick={onNavigate}><ProductImage src={p.images[0]} alt={p.name} /></Link>
+              <Link to={`/producto/${p.slug}`} onClick={onNavigate}><ProductImage src={displayImages(p).images[0]} fill={displayImages(p).fill} alt={p.name} /></Link>
               <h3 className="text-[1.15rem] font-bold leading-snug text-verde-oscuro">{p.name}</h3>
               <p className="line-clamp-2 text-[0.9rem] text-suave">{p.summary}</p>
               <Link to={`/producto/${p.slug}`} onClick={onNavigate} className="btn btn-oscuro mt-1 w-full">Ver producto</Link>

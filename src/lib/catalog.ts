@@ -1,6 +1,7 @@
 import { products } from '@/data/products'
-import { needs, formats } from '@/data/taxonomy'
-import type { FormatId, NeedId, Product } from '@/types/catalog'
+import { needs, formats, lines } from '@/data/taxonomy'
+import { ingredients } from '@/data/ingredients'
+import type { FormatId, LineId, NeedId, Product } from '@/types/catalog'
 
 export const catalog = products
 
@@ -18,6 +19,31 @@ export function featuredProducts(limit = 4) {
 
 export function productsByNeed(need: NeedId) {
   return products.filter((p) => p.needs.includes(need))
+}
+
+/** Línea de un producto, según sus ingredientes: hongos, con moringa, o el resto. */
+export function lineOf(p: Product): LineId {
+  if (p.ingredients.some((i) => i === 'reishi' || i === 'melena')) return 'hongos'
+  if (p.ingredients.includes('moringa')) return 'moringa'
+  return 'otras'
+}
+
+export function productsByLine(line: LineId) {
+  return products.filter((p) => lineOf(p) === line)
+}
+
+export function lineName(id: LineId) {
+  return lines.find((l) => l.id === id)?.name ?? id
+}
+
+/**
+ * Fotos para mostrar. Si el producto todavía no tiene foto propia, se usa la foto de su primer ingrediente,
+ * a sangre (fill), en lugar de un recuadro vacío.
+ */
+export function displayImages(p: Product): { images: string[]; fill: boolean } {
+  if (p.images.length) return { images: p.images, fill: false }
+  const photo = p.ingredients.map((id) => ingredients[id]?.image).find(Boolean)
+  return { images: photo ? [photo] : [], fill: true }
 }
 
 export function relatedProducts(p: Product) {

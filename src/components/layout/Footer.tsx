@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Logo } from '@/components/ui/Logo'
 import { Icon } from '@/components/ui/Icon'
 import { legalNotice, site } from '@/config/site'
-import { needs } from '@/data/taxonomy'
+import { lines } from '@/data/taxonomy'
 import { whatsappLink } from '@/lib/whatsapp'
 
 export function Footer() {
@@ -27,7 +27,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
           <FooterColumn title="Tienda">
             <Link to="/tienda">Todos los productos</Link>
-            {needs.map((n) => <Link key={n.id} to={`/tienda?para=${n.id}`}>{n.name}</Link>)}
+            {lines.map((l) => <Link key={l.id} to={`/tienda?linea=${l.id}`}>{l.name}</Link>)}
           </FooterColumn>
           <FooterColumn title="Aprendé">
             <Link to="/aprende">Qué es la moringa</Link>

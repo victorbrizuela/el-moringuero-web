@@ -1,27 +1,31 @@
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { needs, formats } from '@/data/taxonomy'
-import { catalog, sortForShop } from '@/lib/catalog'
+import { needs, formats, lines } from '@/data/taxonomy'
+import { catalog, lineOf, sortForShop } from '@/lib/catalog'
 import { ProductGrid } from '@/components/product/ProductCard'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { usePageTitle } from '@/lib/usePageTitle'
 import { HowToBuy } from '@/components/product/HowToBuy'
-import type { FormatId, NeedId } from '@/types/catalog'
+import type { FormatId, LineId, NeedId } from '@/types/catalog'
 
-/** Tienda con filtros por objetivo y por formato. Los filtros viven en la dirección (?para=...&formato=...) para poder compartirlos. */
+/**
+ * Tienda con filtros por línea, por objetivo y por formato.
+ * Los filtros viven en la dirección (?linea=...&para=...&formato=...) para poder compartirlos.
+ */
 export function ShopPage() {
   usePageTitle('Tienda')
   const [params, setParams] = useSearchParams()
   const need = params.get('para') as NeedId | null
   const format = params.get('formato') as FormatId | null
+  const line = params.get('linea') as LineId | null
 
   const list = useMemo(
-    () => sortForShop(catalog.filter((p) => (!need || p.needs.includes(need)) && (!format || p.format === format))),
-    [need, format],
+    () => sortForShop(catalog.filter((p) => (!line || lineOf(p) === line) && (!need || p.needs.includes(need)) && (!format || p.format === format))),
+    [line, need, format],
   )
   const usedFormats = formats.filter((f) => catalog.some((p) => p.format === f.id))
 
-  function toggle(key: 'para' | 'formato', value: string) {
+  function toggle(key: 'linea' | 'para' | 'formato', value: string) {
     const next = new URLSearchParams(params)
     if (next.get(key) === value) next.delete(key)
     else next.set(key, value)
@@ -29,16 +33,22 @@ export function ShopPage() {
   }
 
   const activeNeed = needs.find((n) => n.id === need)
+  const activeLine = lines.find((l) => l.id === line)
+  const heading = activeNeed ?? activeLine
 
   return (
     <>
-      <PageHeader kicker="Tienda" title={activeNeed ? activeNeed.name : 'Todos los productos'}>
-        {activeNeed ? activeNeed.description : 'Comprimidos, cápsulas, polvo y hoja triturada. Hechos con la moringa de nuestro campo.'}
+      <PageHeader kicker="Tienda" title={heading ? heading.name : 'Todos los productos'}>
+        {heading ? heading.description : 'Suplementos con la moringa de nuestro campo, y otras fórmulas con plantas y hongos.'}
       </PageHeader>
 
       <div className="sticky top-[4.5rem] z-30 border-y md:top-24 border-linea bg-fondo/95 backdrop-blur">
         <div className="contenedor flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]">
-          <button className="chip" aria-pressed={!need && !format} onClick={() => setParams({}, { replace: true })}>Todos</button>
+          <button className="chip" aria-pressed={!line && !need && !format} onClick={() => setParams({}, { replace: true })}>Todos</button>
+          {lines.map((l) => (
+            <button key={l.id} className="chip" aria-pressed={line === l.id} onClick={() => toggle('linea', l.id)}>{l.name}</button>
+          ))}
+          <span className="mx-1 w-px shrink-0 self-stretch bg-linea" aria-hidden="true" />
           {needs.map((n) => (
             <button key={n.id} className="chip" aria-pressed={need === n.id} onClick={() => toggle('para', n.id)}>{n.name}</button>
           ))}

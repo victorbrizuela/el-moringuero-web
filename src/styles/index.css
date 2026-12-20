@@ -105,6 +105,8 @@
      el producto ya ubicado sobre su línea de piso y con sombra (scripts/fotos-producto.py). */
   .marco-producto { position: relative; aspect-ratio: 1 / 1; background: var(--color-arena); overflow: hidden; isolation: isolate; }
   .marco-producto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .7s var(--ease-suave); }
+  /* Sin foto propia: la foto del ingrediente ocupa todo el recuadro. */
+  .marco-producto.relleno img { object-fit: cover; }
 
   /* Lugar para una foto de ambiente (producto en contexto). Mientras no haya foto, queda el arena. */
   .foto-ambiente { position: relative; overflow: hidden; background: var(--color-arena); }

@@ -249,6 +249,33 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     intro: 'También se la conoce como rosella. Sus flores secas dan un té rojo y ácido.',
     points: [],
   },
+  centella: {
+    id: 'centella',
+    name: 'Centella asiática',
+    detail: 'Centella asiatica',
+    image: 'img/ingredientes/centella.webp',
+    question: '¿Qué es la centella asiática?',
+    intro: 'Una planta rastrera de hojas redondas que crece en lugares húmedos. Se usa la hoja seca.',
+    points: [],
+  },
+  reishi: {
+    id: 'reishi',
+    name: 'Reishi',
+    detail: 'Ganoderma lucidum',
+    image: 'img/ingredientes/reishi.webp',
+    question: '¿Qué es el reishi?',
+    intro: 'Un hongo que crece sobre la madera, de sombrero brillante y color rojizo. Se usa en forma de extracto seco.',
+    points: [],
+  },
+  melena: {
+    id: 'melena',
+    name: 'Melena de león',
+    detail: 'Hericium erinaceus',
+    image: 'img/ingredientes/melena.webp',
+    question: '¿Qué es la melena de león?',
+    intro: 'Un hongo blanco de aspecto peludo que crece sobre troncos. Se usa en forma de extracto seco.',
+    points: [],
+  },
 }
 
 export const getIngredient = (id: IngredientId) => ingredients[id]

@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { getProduct, relatedProducts, needName, formatName, doseText, supplyDaysText } from '@/lib/catalog'
+import { getProduct, relatedProducts, needName, formatName, doseText, supplyDaysText, displayImages } from '@/lib/catalog'
 import { Gallery } from '@/components/product/Gallery'
 import { AddToCartButton } from '@/components/product/AddToCartButton'
 import { CompositionTable } from '@/components/product/CompositionTable'
@@ -56,7 +56,7 @@ export function ProductPage() {
       {/* Primera pantalla: todo lo necesario para comprar. Lo demás va debajo. */}
       <section className="contenedor grid gap-5 pt-4 pb-14 md:grid-cols-[1.05fr_1fr] md:gap-14 md:pt-8 md:pb-20 lg:gap-20">
         <div className="md:sticky md:top-28 md:self-start">
-          <Gallery images={product.images} alt={product.name} badge={badge} />
+          <Gallery {...displayImages(product)} alt={product.name} badge={badge} />
         </div>
 
         <div className="grid content-start gap-4 md:gap-5">
@@ -167,7 +167,7 @@ export function ProductPage() {
               label="Productos relacionados"
               renderItem={(p) => (
                 <Link to={`/producto/${p.slug}`} className="group grid gap-3">
-                  <ProductImage src={p.images[0]} alt={p.name} className="[&_img]:group-hover:scale-[1.04]" />
+                  <ProductImage src={displayImages(p).images[0]} fill={displayImages(p).fill} alt={p.name} className="[&_img]:group-hover:scale-[1.04]" />
                   {p.needs[0] && <span className="pastilla pastilla-menta w-fit">{needName(p.needs[0])}</span>}
                   <h3 className="text-[1.15rem] leading-snug font-bold group-hover:underline">{p.name}</h3>
                 </Link>
