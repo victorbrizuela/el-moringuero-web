@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { getProduct, relatedProducts, featuredProducts, isPurchasable, needName, formatName, doseText, supplyDaysText, displayImages } from '@/lib/catalog'
+import { lineOf, lineName, getProduct, relatedProducts, featuredProducts, isPurchasable, needName, formatName, doseText, supplyDaysText, displayImages } from '@/lib/catalog'
 import { Gallery } from '@/components/product/Gallery'
 import { AddToCartButton } from '@/components/product/AddToCartButton'
 import { CompositionTable } from '@/components/product/CompositionTable'
@@ -97,9 +97,11 @@ export function ProductPage() {
             <nav aria-label="Ruta" className="hidden flex-wrap items-center gap-1.5 text-[0.92rem] md:flex">
               <Link to="/" className="hover:underline">Inicio</Link>
               <span aria-hidden="true">/</span>
-              <Link to="/tienda" className="hover:underline">Productos</Link>
+              <Link to="/tienda" className="hover:underline">Tienda</Link>
               <span aria-hidden="true">/</span>
-              <span>{product.name}</span>
+              <Link to={`/tienda?linea=${lineOf(product)}`} className="hover:underline">{lineName(lineOf(product))}</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{product.name}</span>
             </nav>
             <h1 className="titulo-lg">{product.name}</h1>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
