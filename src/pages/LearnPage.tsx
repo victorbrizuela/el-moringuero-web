@@ -13,7 +13,7 @@ import { usePageTitle } from '@/lib/usePageTitle'
 const ingredientPhotos: Record<string, string | undefined> = Object.fromEntries(Object.values(fichaIngredientes).map((i) => [i.id, i.image]))
 
 export function LearnPage() {
-  usePageTitle('Aprendé')
+  usePageTitle('Qué es la moringa', 'De dónde viene la moringa, a qué sabe, qué aporta y cómo sumarla al mate, al batido o a la ensalada. Con fuentes.')
   return (
     <>
       <ArticleSection />

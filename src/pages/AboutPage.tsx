@@ -17,7 +17,7 @@ const photos = [
 ]
 
 export function AboutPage() {
-  usePageTitle('Nosotros')
+  usePageTitle('Nosotros', 'Somos una empresa familiar de Olegario Víctor Andrade, Misiones. Cultivamos moringa en el entorno de la selva misionera, la secamos a la sombra y elaboramos nuestros productos.')
   return (
     <>
       <header className="primera-pantalla relative isolate flex items-end overflow-hidden text-papel">

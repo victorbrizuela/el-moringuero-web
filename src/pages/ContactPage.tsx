@@ -11,7 +11,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { generalFaq } from '@/data/learn'
 
 export function ContactPage() {
-  usePageTitle('Contacto')
+  usePageTitle('Contacto', 'Comprá por WhatsApp o en Mercado Libre. Envíos a todo el país, retiro en Posadas y 5 % de descuento pagando por transferencia.')
   const channels: { icon: IconName; title: string; body: React.ReactNode; action?: React.ReactNode }[] = [
     {
       icon: 'basket',

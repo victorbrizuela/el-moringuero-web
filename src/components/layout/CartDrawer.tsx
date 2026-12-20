@@ -10,10 +10,11 @@ import { site } from '@/config/site'
 import { Icon } from '@/components/ui/Icon'
 import { ProductImage } from '@/components/ui/ProductImage'
 import { Pending } from '@/components/ui/Pending'
+import { featuredProducts } from '@/lib/catalog'
 
 /** Panel lateral del pedido. El pedido se cierra por WhatsApp. */
 export function CartDrawer() {
-  const { lines, total, totalToPay, payment, isOpen, close, setQuantity } = useCart()
+  const { lines, total, totalToPay, payment, isOpen, close, setQuantity, add } = useCart()
   const [envio, setEnvio] = useState<string | null>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -46,10 +47,27 @@ export function CartDrawer() {
         </div>
 
         {lines.length === 0 ? (
-          <div className="grid flex-1 place-content-center gap-4 p-8 text-center">
-            <p className="font-serif text-2xl">Tu pedido está vacío</p>
-            <p className="text-suave">Elegí tus productos en la tienda. Después confirmamos el pedido por WhatsApp.</p>
-            <Link to="/tienda" onClick={close} className="btn btn-primario mx-auto mt-2">Ir a la tienda</Link>
+          <div className="flex flex-1 flex-col gap-8 overflow-y-auto p-6">
+            <div className="grid gap-4 pt-6 text-center">
+              <p className="font-serif text-2xl">Tu pedido está vacío</p>
+              <p className="text-suave">Elegí tus productos en la tienda. Después confirmamos el pedido por WhatsApp.</p>
+              <Link to="/tienda" onClick={close} className="btn btn-primario mx-auto mt-2">Ir a la tienda</Link>
+            </div>
+            <div className="grid gap-3 border-t border-linea pt-6">
+              <p className="rotulo">Lo más elegido</p>
+              <ul className="grid gap-3">
+                {featuredProducts(3).map((p) => (
+                  <li key={p.slug} className="grid grid-cols-[4rem_1fr_auto] items-center gap-4">
+                    <ProductImage src={p.images[0]} alt="" size="64px" className="rounded-md" />
+                    <Link to={`/producto/${p.slug}`} onClick={close} className="grid leading-snug hover:underline">
+                      <span className="font-bold">{p.name}</span>
+                      {p.price !== null && <span className="cifra text-sm text-suave">{formatPrice(p.price)}</span>}
+                    </Link>
+                    <button type="button" onClick={() => add(p.slug)} className="btn btn-contorno btn-chico" aria-label={`Agregar ${p.name}`}>Agregar</button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         ) : (
           <>
