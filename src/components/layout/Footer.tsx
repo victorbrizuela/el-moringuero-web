@@ -4,6 +4,7 @@ import { Icon } from '@/components/ui/Icon'
 import { legalNotice, mercadoLibreLink, site } from '@/config/site'
 import { lines } from '@/data/taxonomy'
 import { whatsappLink } from '@/lib/whatsapp'
+import { Pending } from '@/components/ui/Pending'
 
 export function Footer() {
   return (
@@ -46,8 +47,17 @@ export function Footer() {
 
       <div className="contenedor pb-10">
         <p className="rounded-xl border border-tinta/60 px-5 py-4 text-center text-[0.72rem] leading-relaxed font-bold tracking-[0.06em] uppercase">{legalNotice}</p>
-        <div className="mt-6 flex flex-col gap-2 text-sm text-suave md:flex-row md:justify-between">
-          <p>{site.name} · {site.origin}</p>
+        <div className="mt-6 flex flex-col gap-2 text-sm text-suave md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <p>{site.name} · {site.origin}</p>
+            {site.dataFiscalUrl ? (
+              <a href={site.dataFiscalUrl} target="_blank" rel="noopener" aria-label="Data Fiscal de ARCA">
+                <img src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="" width={40} height={54} loading="lazy" />
+              </a>
+            ) : (
+              <Pending label="Data Fiscal de ARCA" />
+            )}
+          </div>
           <p className="flex flex-wrap gap-x-5 gap-y-2">
             <Link to="/arrepentimiento" className="font-bold text-tinta underline underline-offset-4">Botón de arrepentimiento</Link>
             <span>RNE {site.rne} · © {new Date().getFullYear()}</span>

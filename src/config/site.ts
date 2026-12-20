@@ -29,6 +29,12 @@ export const site = {
     mercadoPagoLinks: {} as Record<string, string>,
   },
 
+  /**
+   * Data Fiscal (Formulario 960/D de ARCA): el link del código QR que da ARCA al generar el formulario,
+   * algo como https://qr.afip.gob.ar/?qr=... Los sitios que venden tienen que mostrar el logo en la página principal.
+   */
+  dataFiscalUrl: '',
+
   /** Muestra las marcas "a confirmar". Pasar a false antes de publicar. */
   showPending: true,
 } as const
