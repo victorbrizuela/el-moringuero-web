@@ -26,7 +26,7 @@ export function HomePage() {
         image="img/editorial/polvo-mesa.webp"
         alt="Hoja de moringa molida en un plato, sobre una mesa de madera"
         eyebrow="Nuestra moringa"
-        title="Hoja de moringa, molida y nada más"
+        title="Hoja de moringa molida, sin agregados"
         cta={{ to: '/producto/moringa-400', label: 'Ver Moringa 400' }}
       >
         <p>Cosechamos la hoja, la secamos a la sombra y la molemos. En los comprimidos de Moringa 400 no hay excipientes ni aditivos.</p>

@@ -58,7 +58,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
       },
       {
         title: 'Suma antioxidantes de origen vegetal',
-        text: 'Los compuestos fenólicos de la hoja, como la quercetina, actúan como antioxidantes. Es una forma simple de sumarlos a lo que ya comés.',
+        text: 'Los compuestos fenólicos de la hoja, como la quercetina, actúan como antioxidantes. Una forma simple de incorporarlos a la alimentación diaria.',
         source: con(
           fuentes.moringaRevision,
           'Quercetin is a strong antioxidant […] Phenolic compounds are known to act as primary antioxidants',
@@ -143,6 +143,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     name: 'Vitamina C',
     detail: 'Ácido ascórbico',
     symbol: 'C',
+    image: 'img/ingredientes/vitamina-c.webp',
     question: '¿Por qué la vitamina C?',
     intro: 'Va en una cantidad medida en cada toma.',
     points: [
@@ -171,6 +172,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     name: 'Magnesio',
     detail: 'Mineral',
     symbol: 'Mg',
+    image: 'img/ingredientes/magnesio.webp',
     question: '¿Por qué el magnesio?',
     intro: 'Un mineral que el cuerpo usa todos los días.',
     points: [
@@ -202,6 +204,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     name: 'Zinc',
     detail: 'Mineral',
     symbol: 'Zn',
+    image: 'img/ingredientes/zinc.webp',
     question: '¿Por qué el zinc?',
     intro: 'Un mineral que el cuerpo usa todos los días, en poca cantidad.',
     points: [

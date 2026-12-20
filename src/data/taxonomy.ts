@@ -3,7 +3,7 @@ import type { Need, Format, Line } from '@/types/catalog'
 /** Las líneas de la tienda. La moringa va primero: es el centro de la marca. */
 export const lines: Line[] = [
   { id: 'moringa', name: 'Moringa', description: 'La hoja de nuestro campo, sola o combinada con otras plantas, vitaminas y minerales.', image: 'img/ingredientes/moringa.webp' },
-  { id: 'otras', name: 'Otras fórmulas', description: 'Plantas, vitaminas y minerales, sin moringa.', image: 'img/ingredientes/centella.webp' },
+  { id: 'otras', name: 'Otras fórmulas', description: 'Fórmulas con otras plantas, vitaminas y minerales.', image: 'img/ingredientes/centella.webp' },
   { id: 'hongos', name: 'Hongos', description: 'Reishi y melena de león en comprimidos.', image: 'img/ingredientes/melena.webp' },
 ]
 

@@ -43,7 +43,7 @@ export function RefundPage() {
         <ol className="grid content-start gap-7">
           {[
             ['Completá tus datos', 'Nombre, la fecha de la compra y qué productos querés devolver. No hace falta registrarse.'],
-            ['Envialo por WhatsApp', 'El mensaje se arma solo con lo que completaste.'],
+            ['Envialo por WhatsApp', 'El mensaje ya incluye los datos que completaste.'],
             ['Te mandamos el código del trámite', 'Dentro de las 24 horas, por el mismo medio, con los pasos para la devolución. El envío de vuelta corre por nuestra cuenta.'],
           ].map(([t, d], i) => (
             <li key={t} className="grid grid-cols-[3rem_1fr] gap-4">

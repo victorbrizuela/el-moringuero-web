@@ -4,6 +4,7 @@ Toma los originales de fotos-originales/stock/, los recorta con un punto de inte
 les aplica el mismo tratamiento de color (cálido y suave) y escribe las versiones web.
 Uso: python3 scripts/editorial.py
 """
+import sys
 from pathlib import Path
 from PIL import Image, ImageEnhance
 
@@ -30,18 +31,21 @@ FOTOS = {
     'tierra-colorada': ('un-1662735090003-2f0215886b8b', 'editorial', 4 / 5, .55, .6, 1.05, (600, 1200)),
     # Nosotros
     'hojas-calidas': ('un-1731918734213-cd9a81a3184a', 'editorial', 16 / 9, .5, .45, 1.0, (600, 1200, 2000)),
-    'plantin':      ('un-1631401551847-78450ef649d8', 'editorial', 4 / 5, .5, .45, 1.0, (600, 1200)),
+    'plantin':      ('un-1794113080291-1e3af1af585f', 'editorial', 4 / 5, .5, .55, 1.0, (600, 1200)),
     'secado':       ('un-1627654315169-036fc27b7c33', 'editorial', 4 / 5, .5, .45, 1.0, (600, 1200)),
     # Ingredientes, cuadradas
     'moringa':      ('px-30726910', 'ingredientes', 1, .5, .4, 1.0, (600, 1200)),
     'curcuma':      ('un-1768729340164-7d83fe18384d', 'ingredientes', 1, .5, .8, 1.0, (600, 1200)),
     'jengibre':     ('un-1635843104103-ddd88e1c5141', 'ingredientes', 1, .45, .55, 1.0, (600, 1200)),
     'pimienta':     ('un-1649952052743-5e8f37c348c5', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
-    'ibiscus':      ('un-1563636680-28d36aeb83a4', 'ingredientes', 1, .48, .5, 1.0, (600, 1200)),
-    'te-verde':     ('un-1760074057726-53a88633cf67', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
+    'ibiscus':      ('un-1790229883501-a7cc2d041b14', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
+    'te-verde':     ('un-1546852199-2d8e8c4aaada', 'ingredientes', 1, .6, .5, 1.0, (600, 1200)),
     'centella':     ('un-1750437527283-2958f14e15ce', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
     'reishi':       ('px-29215990', 'ingredientes', 1, .5, .5, 1.05, (600, 1200)),
     'melena':       ('un-1733065043057-164f79e7c7f3', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
+    'vitamina-c':   ('un-1605986723344-f60873d873fa', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
+    'magnesio':     ('un-1593095948071-474c5cc2989d', 'ingredientes', 1, .6, .5, 1.0, (600, 1200)),
+    'zinc':         ('un-1534259362708-6d0c72ccdf3e', 'ingredientes', 1, .53, .5, 1.0, (600, 1200)),
     # Líneas de la tienda
 }
 
@@ -67,7 +71,10 @@ def tratar(im, sat):
     return ImageEnhance.Color(im).enhance(sat)
 
 
+# Con nombres como argumentos, procesa solo esas fotos.
 for nombre, (archivo, carpeta, prop, fx, fy, sat, anchos) in FOTOS.items():
+    if sys.argv[1:] and nombre not in sys.argv[1:]:
+        continue
     im = Image.open(ORIG / f'{archivo}.jpg').convert('RGB')
     im = tratar(recortar(im, prop, fx, fy), sat)
     destino = RAIZ / 'public' / 'img' / carpeta

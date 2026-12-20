@@ -26,7 +26,6 @@ import { IngredientsSection } from '@/components/product/IngredientsSection'
 const hasMoringa = (p: Product) => p.ingredients.includes('moringa')
 
 /** Ingredientes sin foto: se muestran con su símbolo. */
-const simbolos: Record<string, string> = { 'vitamina-c': 'C', magnesio: 'Mg', zinc: 'Zn' }
 
 export function ProductPage() {
   const { slug = '' } = useParams()
@@ -70,7 +69,7 @@ export function ProductPage() {
                   {ing.image ? (
                     <img src={asset(ing.image.replace(/\.webp$/, '-600.webp'))} alt="" className="size-7 rounded-full object-cover" loading="lazy" />
                   ) : (
-                    <span className="grid size-7 place-items-center rounded-full bg-verde-oscuro font-serif text-[0.8rem] text-papel">{simbolos[id] ?? ing.name.slice(0, 1)}</span>
+                    <span className="grid size-7 place-items-center rounded-full bg-verde-oscuro font-serif text-[0.8rem] text-papel">{ing.symbol ?? ing.name.slice(0, 1)}</span>
                   )}
                   {ing.name}
                 </button>
@@ -190,7 +189,7 @@ export function ProductPage() {
             </div>
           )}
           <div className={ambient ? 'grid content-center gap-6 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20' : 'contenedor grid max-w-[52rem] gap-6'}>
-            <h2 className="titulo-lg">Por qué elegirlo</h2>
+            <h2 className="titulo-lg">Pensado para</h2>
             {product.forWhom.length > 0 && (
               <ul className="grid gap-3">
                 {product.forWhom.map((line) => (
@@ -207,8 +206,8 @@ export function ProductPage() {
         <section className="seccion">
           <div className="contenedor">
             <div className="mb-10 grid gap-3">
-              <h2 className="titulo-lg">{product.availability === 'coming-soon' ? 'Mientras tanto' : '¿No sabés cuál elegir?'}</h2>
-              <p className="max-w-[48ch] text-suave">{product.availability === 'coming-soon' ? 'Estos ya están en la tienda.' : `Estos productos acompañan bien a ${product.name} o sirven para lo mismo en otro formato.`}</p>
+              <h2 className="titulo-lg">{product.availability === 'coming-soon' ? 'Mientras tanto' : 'También te puede interesar'}</h2>
+              <p className="max-w-[48ch] text-suave">{product.availability === 'coming-soon' ? 'Productos que ya están disponibles en la tienda.' : `Productos que complementan ${product.name} o lo ofrecen en otro formato.`}</p>
             </div>
             <ProductCarousel
               products={related}
@@ -230,7 +229,7 @@ export function ProductPage() {
           <section className="grid bg-verde-oscuro text-papel md:grid-cols-2">
             <div className="grid content-center gap-5 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20">
               <p className="rotulo !text-lima">Origen</p>
-              <h2 className="titulo-lg">Del campo al frasco, lo hacemos nosotros</h2>
+              <h2 className="titulo-lg">Del campo al frasco, todo el proceso es nuestro</h2>
               <p className="bajada max-w-[48ch] text-papel/85">La hoja de este producto creció en {site.origin}. La cosechamos, la secamos a la sombra y la envasamos nosotros.</p>
               <Link to="/nosotros" className="enlace w-fit text-lima hover:!text-papel">Conocé el campo</Link>
             </div>

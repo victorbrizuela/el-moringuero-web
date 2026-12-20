@@ -7,7 +7,7 @@ import { getProduct } from '@/lib/catalog'
  * Los datos de cada tarjeta salen de la ficha del producto (presentación y modo de uso).
  */
 const opciones = [
-  { slug: 'moringa-400', titulo: 'En comprimidos', para: 'Para tomarla todos los días sin sentirle el gusto.' },
+  { slug: 'moringa-400', titulo: 'En comprimidos', para: 'Para tomarla todos los días, sin percibir su sabor.' },
   { slug: 'polvo-1kg', titulo: 'En polvo', para: 'Para sumarla a batidos, comidas y postres.' },
   { slug: 'moringa-triturada', titulo: 'Hoja triturada', para: 'Para el mate y las infusiones.' },
 ]

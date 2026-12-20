@@ -28,7 +28,7 @@ export function Reviews() {
             ))}
             <Reveal delay={press.length * 90} as="article" className="flex flex-col rounded-[var(--radius-tile)] bg-verde-oscuro p-7 text-papel md:p-8">
               <p className="text-[.8rem] font-bold uppercase tracking-[.16em] text-lima">Opiniones de compradores</p>
-              <h3 className="mt-5 mb-8 font-serif text-[1.55rem] leading-[1.2] md:text-[1.7rem]">Leé lo que cuentan quienes ya compraron</h3>
+              <h3 className="mt-5 mb-8 font-serif text-[1.55rem] leading-[1.2] md:text-[1.7rem]">Las opiniones de quienes ya nos compraron</h3>
               <a href={mercadoLibreLink} target="_blank" rel="noopener" className="btn btn-lima mt-auto w-fit max-w-full whitespace-normal text-center max-lg:w-full max-lg:px-4">Ver en Mercado Libre</a>
             </Reveal>
           </div>

@@ -40,9 +40,9 @@ export const products: Product[] = [
     compositionNotes: "Sin excipientes ni aditivos. Sin lactosa. Apto vegano.",
     howToTake: "2 comprimidos por día, con agua y con las comidas. Se puede tomar de forma continua.",
     forWhom: [
-      "Querés sumar hoja de moringa a tu día sin sentirle el gusto.",
-      "Preferís un comprimido antes que medir polvo.",
-      "Buscás un aporte vegetal de vitaminas y minerales."
+      "Sumar la hoja de moringa a tu rutina, sin percibir su sabor.",
+      "Quienes prefieren un comprimido a dosificar polvo.",
+      "Un aporte vegetal de vitaminas y minerales."
     ],
     faq: [
       {
@@ -134,9 +134,9 @@ export const products: Product[] = [
     compositionNotes: "",
     howToTake: "2 a 3 cápsulas por día, 30 minutos antes o después de las comidas, con agua, infusión o jugo.",
     forWhom: [
-      "Querés cúrcuma con pimienta negra en una sola toma.",
-      "Buscás acompañar la digestión y el bienestar de todos los días.",
-      "Preferís cápsulas, que no tienen sabor."
+      "Tomar cúrcuma con pimienta negra en una sola toma.",
+      "Acompañar la digestión y el bienestar diario.",
+      "Quienes prefieren cápsulas, que no tienen sabor."
     ],
     faq: [
       {
@@ -199,9 +199,9 @@ export const products: Product[] = [
     compositionNotes: "Apto vegano.",
     howToTake: "2 comprimidos por día, con agua.",
     forWhom: [
-      "Querés moringa y vitamina C en la misma toma.",
-      "Buscás un aporte diario para las defensas.",
-      "Preferís comprimidos, fáciles de llevar."
+      "Reunir moringa y vitamina C en una sola toma.",
+      "Un aporte diario para las defensas.",
+      "Quienes prefieren comprimidos, fáciles de llevar."
     ],
     faq: [
       {
@@ -264,8 +264,8 @@ export const products: Product[] = [
     compositionNotes: "Sin sabor.",
     howToTake: "3 cápsulas por día, con agua.",
     forWhom: [
-      "Querés probar la moringa con vitamina C durante un mes.",
-      "Preferís cápsulas antes que comprimidos."
+      "Probar la moringa con vitamina C durante un mes.",
+      "Quienes prefieren cápsulas a comprimidos."
     ],
     faq: [
       {
@@ -342,9 +342,9 @@ export const products: Product[] = [
     compositionNotes: "",
     howToTake: "2 cápsulas por día, con un vaso de agua, preferentemente con las comidas.",
     forWhom: [
-      "Buscás una fórmula combinada de uso diario.",
-      "Querés cúrcuma con pimienta negra y además moringa.",
-      "Buscás una opción económica para todos los días."
+      "Una fórmula combinada de uso diario.",
+      "Sumar moringa a la cúrcuma con pimienta negra.",
+      "Una opción económica para todos los días."
     ],
     faq: [
       {
@@ -399,9 +399,9 @@ export const products: Product[] = [
     compositionNotes: "",
     howToTake: "1 cápsula por día con un vaso de agua. Muchas personas prefieren tomarla a la noche.",
     forWhom: [
-      "Entrenás o tenés mucha actividad física.",
-      "Querés sumar magnesio a tu rutina de la noche.",
-      "Buscás un suplemento que dure tres meses."
+      "Personas que entrenan o tienen mucha actividad física.",
+      "Incorporar magnesio a la rutina de la noche.",
+      "Un suplemento que rinde tres meses."
     ],
     faq: [
       {
@@ -462,8 +462,8 @@ export const products: Product[] = [
     compositionNotes: "",
     howToTake: "",
     forWhom: [
-      "Querés moringa y magnesio en la misma toma.",
-      "Preferís comprimidos."
+      "Reunir moringa y magnesio en una sola toma.",
+      "Quienes prefieren comprimidos."
     ],
     faq: [
     ],
@@ -526,8 +526,8 @@ export const products: Product[] = [
     compositionNotes: "",
     howToTake: "",
     forWhom: [
-      "Buscás una fórmula con antioxidantes de origen vegetal.",
-      "Querés sumar zinc a tu día."
+      "Una fórmula con antioxidantes de origen vegetal.",
+      "Sumar zinc a la rutina diaria."
     ],
     faq: [
     ],
@@ -575,9 +575,9 @@ export const products: Product[] = [
     compositionNotes: "Un solo ingrediente.",
     howToTake: "Sumá 3 g por día a batidos, ensaladas, comidas, mate o infusiones. Conviene empezar con poca cantidad e ir aumentando. El rótulo indica un consumo máximo de 5 g por día.",
     forWhom: [
-      "Cocinás y querés sumar moringa a tus comidas.",
-      "Tomás mate o batidos todos los días.",
-      "Buscás el formato que más rinde."
+      "Incorporar moringa a tus comidas.",
+      "Quienes toman mate o batidos a diario.",
+      "El formato que más rinde."
     ],
     faq: [
       {
@@ -637,7 +637,7 @@ export const products: Product[] = [
     compositionNotes: "Un solo ingrediente.",
     howToTake: "Sumá 3 g por día a infusiones, mate, comidas y postres. El rótulo indica un consumo máximo de 5 g por día.",
     forWhom: [
-      "Querés conocer el polvo antes de pasar al paquete de 1 kg."
+      "Conocer el polvo antes de pasar al paquete de 1 kg."
     ],
     faq: [
       {
@@ -687,8 +687,8 @@ export const products: Product[] = [
     compositionNotes: "Un solo ingrediente. Apto vegano.",
     howToTake: "En el mate, mezclada con tu yerba de siempre. En infusión, con agua caliente, dejá reposar unos minutos y colá.",
     forWhom: [
-      "Tomás mate todos los días.",
-      "Te gustan las infusiones de sabor suave."
+      "Quienes toman mate todos los días.",
+      "Infusiones de sabor suave."
     ],
     faq: [
       {
@@ -756,8 +756,8 @@ export const products: Product[] = [
     compositionNotes: "Apto vegano.",
     howToTake: "3 comprimidos por día con un vaso de agua.",
     forWhom: [
-      "Ya tomás Golden Mix y preferís comprimidos.",
-      "Buscás más cúrcuma por toma."
+      "Quienes ya toman Golden Mix y prefieren comprimidos.",
+      "Más cúrcuma por toma."
     ],
     faq: [
       {
@@ -808,8 +808,8 @@ export const products: Product[] = [
     compositionNotes: "Sin excipientes ni aditivos. Sin lactosa. Apto vegano.",
     howToTake: "2 comprimidos por día, con agua y con las comidas.",
     forWhom: [
-      "Ya tomás moringa y querés tener para varios meses.",
-      "Querés compartirlo con alguien de tu casa."
+      "Quienes ya toman moringa y quieren tener para varios meses.",
+      "Compartir con alguien de la casa."
     ],
     faq: [
       {
@@ -873,8 +873,8 @@ export const products: Product[] = [
     compositionNotes: "Sin lactosa.",
     howToTake: "Los comprimidos, con las comidas. El Golden Mix, 30 minutos antes o después de las comidas.",
     forWhom: [
-      "Querés la moringa de todos los días y sumar cúrcuma con pimienta negra.",
-      "Buscás una rutina armada con las dos cosas."
+      "Sumar cúrcuma con pimienta negra a la moringa de todos los días.",
+      "Una rutina con las dos fórmulas."
     ],
     faq: [
       {

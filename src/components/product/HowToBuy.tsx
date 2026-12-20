@@ -2,7 +2,7 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 
 const steps: { icon: IconName; title: string; text: string }[] = [
   { icon: 'basket', title: 'Elegí tus productos', text: 'Sumalos a tu pedido desde la tienda o desde cada ficha.' },
-  { icon: 'chat', title: 'Envialo por WhatsApp', text: 'El mensaje se arma solo, con el detalle, el medio de pago y el total.' },
+  { icon: 'chat', title: 'Envialo por WhatsApp', text: 'El mensaje ya incluye el detalle, el medio de pago y el total.' },
   { icon: 'truck', title: 'Coordinamos la entrega', text: 'Hacemos envíos a todo el país. También podés retirar en Posadas.' },
 ]
 

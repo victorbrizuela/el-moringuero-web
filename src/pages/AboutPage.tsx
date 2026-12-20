@@ -12,7 +12,7 @@ import { HarvestCalendar } from '@/components/ui/HarvestCalendar'
 
 /** Tres fotos del mismo alto y la misma proporción, alineadas. */
 const photos = [
-  { src: 'img/editorial/plantin.webp', alt: 'Un plantín recién sacado de la bandeja', caption: 'Los plantines, antes de ir al lote' },
+  { src: 'img/editorial/plantin.webp', alt: 'Planta joven de moringa', caption: 'Una planta joven de moringa' },
   { src: 'img/editorial/hojas-oscuras.webp', alt: 'Hojas de moringa a contraluz', caption: 'La hoja, que es lo que cosechamos' },
   { src: 'img/editorial/secado.webp', alt: 'Un atado de ramas secándose colgado de un travesaño', caption: 'Las ramas se secan colgadas, a la sombra' },
 ]
@@ -79,7 +79,7 @@ export function AboutPage() {
         </Reveal>
         <Reveal className="grid content-start gap-5">
           <p className="rotulo">Con la universidad</p>
-          <h2 className="titulo-lg max-w-[14ch]">Lo que queda de la rama también sirve</h2>
+          <h2 className="titulo-lg max-w-[14ch]">Un nuevo uso para la rama</h2>
           <p className="text-[1.08rem] leading-relaxed text-suave">Después del secado, la rama vuelve al lote como materia orgánica. Junto con la Facultad de Ingeniería de la UBA estudiamos otros usos para ella, como convertirla en carbón activado para filtrar agua.</p>
         </Reveal>
       </section>

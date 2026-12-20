@@ -13,8 +13,11 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/ingredientes/curcuma | https://unsplash.com/photos/FNGJ69dNpck |
 | img/ingredientes/jengibre | https://unsplash.com/photos/Pj8qDxCuMTs |
 | img/ingredientes/pimienta | https://unsplash.com/photos (photo-1649952052743-5e8f37c348c5) |
-| img/ingredientes/ibiscus | https://unsplash.com/photos (photo-1563636680-28d36aeb83a4) |
-| img/ingredientes/te-verde | https://unsplash.com/photos (photo-1760074057726-53a88633cf67) |
+| img/ingredientes/ibiscus | https://unsplash.com/photos/TN2iZ0XlA5o (photo-1790229883501, cálices rojos de rosella) |
+| img/ingredientes/te-verde | https://unsplash.com/photos/waTzoTvrFFs (photo-1546852199, hojas de té verde en tazón) |
+| img/ingredientes/vitamina-c | https://unsplash.com/photos/k2XIlkND534 (photo-1605986723344, naranjas cortadas) |
+| img/ingredientes/magnesio | https://unsplash.com/photos/S9NchuPb79I (photo-1593095948071, polvo blanco con medidor) |
+| img/ingredientes/zinc | https://unsplash.com/photos/JwYtRXTtZBQ (photo-1534259362708, polvo mineral gris) |
 | img/ingredientes/centella | https://unsplash.com/photos (photo-1750437527283) |
 | img/ingredientes/reishi | https://www.pexels.com/photo/29215990/ (Paul Pulimoottil) |
 | img/ingredientes/melena | https://unsplash.com/photos (photo-1733065043057) |
@@ -25,7 +28,7 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/editorial/chipa | https://unsplash.com/ (photo-1559141680, pastry balls on plate) |
 | img/editorial/infusion | https://www.pexels.com/photo/37454564/ (zahara) |
 | img/editorial/hojas-calidas | https://unsplash.com/photos/ITjtJ9eWlrc |
-| img/editorial/plantin | https://unsplash.com/ (photo-1631401551847, plantín en la mano) |
+| img/editorial/plantin | https://unsplash.com/photos/apd-ZEL8sX4 (photo-1794113080291, planta joven de moringa) |
 | img/editorial/secado | https://unsplash.com/ (photo-1627654315169, atado de hierbas secándose) |
 | img/editorial/selva | https://unsplash.com/photos/_ST6_evxqgo (Lucia Durdos, Misiones) |
 | img/editorial/camino-colorado | https://unsplash.com/photos/alx7u1MU44g (Projeto Café Gato-Mourisco, Brasil) |

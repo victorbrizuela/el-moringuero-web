@@ -184,7 +184,7 @@ export const recipes: Recipe[] = [
     steps: [
       "Poné todo en la licuadora.",
       "Licuá un minuto, hasta que quede cremoso.",
-      "Tomalo en el momento, porque el color se apaga si espera."
+      "Tomalo recién hecho, antes de que pierda el color."
     ],
     pendingAmount: null,
     product: "polvo-1kg"
@@ -203,8 +203,8 @@ export const recipes: Recipe[] = [
     ],
     steps: [
       "Mezclá la moringa con la yerba antes de armar el mate.",
-      "Cebá como siempre. El sabor de la yerba sigue mandando.",
-      "Si recién empezás, poné menos y andá subiendo de a poco."
+      "Cebá como siempre. La yerba sigue siendo el sabor principal.",
+      "Si es la primera vez, empezá con poca cantidad y aumentala de a poco."
     ],
     pendingAmount: null,
     product: "moringa-triturada"
