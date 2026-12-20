@@ -20,8 +20,8 @@ export function FarmStory() {
       </div>
       <Reveal className="grid content-center gap-8 px-[clamp(1.25rem,6vw,7rem)] py-16 md:py-24">
         <div className="grid gap-4">
-          <p className="rotulo !text-lima">De nuestro campo</p>
-          <h2 className="max-w-[14ch] font-serif text-[clamp(2.3rem,4.2vw,3.8rem)] leading-[1.05]">Moringa que podés rastrear hasta la planta</h2>
+          <p className="rotulo !text-lima">Origen</p>
+          <h2 className="max-w-[14ch] font-serif text-[clamp(2.3rem,4.2vw,3.8rem)] leading-[1.05]">Del campo al frasco, lo hacemos nosotros</h2>
         </div>
         <ul className="grid gap-6">
           {steps.map((s) => (

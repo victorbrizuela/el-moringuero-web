@@ -221,8 +221,8 @@ export function ProductPage() {
         <>
           <section className="grid bg-verde-oscuro text-papel md:grid-cols-2">
             <div className="grid content-center gap-5 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20">
-              <p className="rotulo !text-lima">De nuestro campo</p>
-              <h2 className="titulo-lg">Moringa que podés rastrear hasta la planta</h2>
+              <p className="rotulo !text-lima">Origen</p>
+              <h2 className="titulo-lg">Del campo al frasco, lo hacemos nosotros</h2>
               <p className="bajada max-w-[48ch] text-papel/85">La hoja de este producto creció en {site.origin}. La cosechamos, la secamos a la sombra y la envasamos nosotros.</p>
               <Link to="/nosotros" className="enlace w-fit text-lima hover:!text-papel">Conocé el campo</Link>
             </div>
