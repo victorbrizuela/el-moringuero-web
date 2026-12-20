@@ -84,11 +84,11 @@ export function AboutPage() {
         </Reveal>
       </section>
 
-      <section className="border-t border-linea">
+      <section id="prensa" className="scroll-mt-32 border-t border-linea">
         <div className="contenedor grid gap-8 py-14 md:grid-cols-[1fr_2fr] md:py-20">
           <div className="grid content-start gap-3">
             <p className="rotulo">En los medios</p>
-            <p className="text-suave">Notas publicadas sobre nuestro trabajo.</p>
+            <p className="text-suave">Notas de diarios y canales de Misiones sobre nuestro trabajo con la moringa y el yacón.</p>
           </div>
           <ul className="grid gap-px overflow-hidden rounded-[var(--radius-tile)] border border-linea bg-linea">
             {press.map((n) => (

@@ -16,6 +16,7 @@ export const farmFacts: { value: string; label: string; short: string }[] = [
   { value: '5 a 8 cortes', short: 'por año, de octubre a junio', label: 'Por año, de octubre a junio. En invierno la planta descansa.' },
 ]
 
+/** Notas de prensa verificadas (cada una abierta en el sitio del medio), de la más nueva a la más vieja. */
 export const press: { outlet: string; date: string; title: string; url: string }[] = [
   {
     outlet: 'Canal 12 Misiones',
@@ -25,8 +26,47 @@ export const press: { outlet: string; date: string; title: string; url: string }
   },
   {
     outlet: 'Canal 12 Misiones',
+    date: 'Julio 2026',
+    title: 'Batata yacón: desde Andrade crece el mercado del tubérculo con grandes propiedades nutricionales',
+    url: 'https://www.canal12misiones.com/noticias-de-misiones/agro/conoce-la-batata-yacon-2',
+  },
+  {
+    outlet: 'Canal 12 Misiones',
+    date: 'Julio 2025',
+    title: 'Valor agregado: producen suplementos y cosméticos a base de moringa',
+    url: 'https://www.canal12misiones.com/noticias-de-misiones/agro/cosmeticos-a-base-de-moringa',
+  },
+  {
+    outlet: 'Canal 12 Misiones',
+    date: 'Julio 2025',
+    title: 'Conocé la batata yacón, un producto nutritivo y medicinal cosechado en la tierra colorada',
+    url: 'https://www.canal12misiones.com/noticias-de-misiones/agro/conoce-la-batata-yacon',
+  },
+  {
+    outlet: 'Canal 12 Misiones',
     date: 'Marzo 2025',
     title: 'En Andrade producen moringa para transformarla en carbón activado',
     url: 'https://www.canal12misiones.com/noticias-de-misiones/agro/andrade-moringa-carbon-activado',
   },
+  {
+    outlet: 'El Territorio',
+    date: 'Marzo 2025',
+    title: 'Yacón, batata nutritiva con potencial medicinal, también se da en Misiones',
+    url: 'https://www.elterritorio.com.ar/noticias/2025/03/08/849695-yacon-batata-nutritiva-con-potencial-medicinal-tambien-se-da-en-misiones',
+  },
+  {
+    outlet: 'El Territorio',
+    date: 'Octubre 2024',
+    title: 'Moringa: más proyectos industriales avivan interés',
+    url: 'https://www.elterritorio.com.ar/noticias/2024/10/26/839637-moringa-mas-proyectos-industriales-avivan-interes',
+  },
+  {
+    outlet: 'El Territorio',
+    date: 'Julio 2022',
+    title: 'Con moringa generan productos pedidos desde todo el país',
+    url: 'https://www.elterritorio.com.ar/noticias/2022/07/18/755124-con-moringa-generan-productos-pedidos-desde-todo-el-pais',
+  },
 ]
+
+/** Las dos notas que van en la portada: las más nuevas sobre moringa. */
+export const pressHome = press.filter((n) => !/yac[oó]n/i.test(n.title)).slice(0, 2)
