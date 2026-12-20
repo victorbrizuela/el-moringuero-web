@@ -5,6 +5,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/(tienda|nosotros|aprende|contacto)",
+      "destination": "/$1/index.html"
+    },
+    {
+      "source": "/producto/:slug",
+      "destination": "/producto/:slug/index.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
