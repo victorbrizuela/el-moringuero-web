@@ -74,7 +74,7 @@ function IngredientRow({ ingredient, flip, heading }: { ingredient: Ingredient; 
         {heading ? (
           <>
             <p className="rotulo">Qué tiene adentro</p>
-            <h2 id="ingredientes" className="max-w-[14ch] font-serif text-[clamp(2.3rem,4.2vw,3.6rem)] leading-[1.05]">{heading}</h2>
+            <h2 id="ingredientes" className="max-w-[14ch] titulo-editorial">{heading}</h2>
           </>
         ) : (
           <div className="grid gap-2">
@@ -115,7 +115,7 @@ export function IngredientsSection({ product }: { product: Product }) {
     <section className="bg-arena" aria-labelledby="ingredientes">
       <div className="contenedor grid gap-3 pt-20 pb-6 md:pt-28 md:pb-10">
         <p className="rotulo">Qué tiene adentro</p>
-        <h2 id="ingredientes" className="font-serif text-[clamp(2.3rem,4.2vw,3.8rem)] leading-[1.05]">Lo que aporta cada ingrediente</h2>
+        <h2 id="ingredientes" className="titulo-editorial">Lo que aporta cada ingrediente</h2>
       </div>
       <div className="grid">
         {list.map((ingredient, i) => (

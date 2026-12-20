@@ -125,7 +125,7 @@ export function ProductPage() {
               />
             ) : (
               <>
-                <p className="rounded-2xl bg-arena px-5 py-4 text-center text-[0.98rem]">
+                <p className="rounded-[var(--radius-tile)] bg-arena px-5 py-4 text-center text-[0.98rem]">
                   {product.availability === 'coming-soon' ? 'Lo estamos preparando para la tienda.' : 'Por ahora no tenemos stock.'} Escribinos y te avisamos cuando esté.
                 </p>
                 <a href={whatsappLink(`Hola, quería saber cuándo va a estar ${product.name}.`)} target="_blank" rel="noopener" className="btn btn-primario min-h-14 w-full gap-2 text-[0.95rem]">

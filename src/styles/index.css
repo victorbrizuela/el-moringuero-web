@@ -85,6 +85,8 @@
   .titulo-xl { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.6rem, 6.2vw, 5.2rem); line-height: 1.04; letter-spacing: -.005em; }
   .titulo-lg { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.1; }
   .titulo-md { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.7rem, 2.8vw, 2.4rem); line-height: 1.15; }
+  /* Títulos de los bloques editoriales grandes (portada, ficha): entre titulo-lg y titulo-xl. */
+  .titulo-editorial { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.3rem, 4.2vw, 3.8rem); line-height: 1.05; }
   .titulo-sm { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.2; }
 
   /* Bajada y texto de párrafo */

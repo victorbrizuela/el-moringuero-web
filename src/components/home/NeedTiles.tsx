@@ -21,7 +21,7 @@ export function NeedTiles() {
             return (
               <Reveal as="li" key={need.id} delay={i * 90}>
                 <Link to={`/tienda?para=${need.id}`} className="group grid gap-3">
-                  <ProductImage src={cover?.images[0]} alt="" className="rounded-2xl [&_img]:group-hover:scale-[1.04]" />
+                  <ProductImage src={cover?.images[0]} alt="" className="rounded-[var(--radius-tile)] [&_img]:group-hover:scale-[1.04]" />
                   <h3 className="flex items-center justify-between gap-3 text-[1.1rem] leading-snug font-bold group-hover:underline md:text-[1.2rem]">
                     {need.name}
                     <Icon name="right" className="size-5 shrink-0 transition-transform group-hover:translate-x-1" />

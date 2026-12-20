@@ -24,7 +24,7 @@ export function EditorialSplit({ image, alt, eyebrow, title, children, cta, flip
       </div>
       <Reveal className="grid content-center justify-items-start gap-6 px-[clamp(1.25rem,6vw,7rem)] py-16 md:py-24">
         <p className="rotulo">{eyebrow}</p>
-        <h2 className="max-w-[14ch] font-serif text-[clamp(2.3rem,4.2vw,3.8rem)] leading-[1.05]">{title}</h2>
+        <h2 className="max-w-[14ch] titulo-editorial">{title}</h2>
         <div className="grid max-w-[44ch] gap-4 text-[1.08rem] leading-relaxed text-suave">{children}</div>
         <Link to={cta.to} className="btn btn-primario mt-2">{cta.label}</Link>
       </Reveal>

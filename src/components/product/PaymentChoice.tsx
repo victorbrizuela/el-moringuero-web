@@ -22,7 +22,7 @@ export function PaymentChoice({ price, compact = false }: { price: number | null
         const selected = payment === o.id
         const best = o.id === 'transferencia'
         return (
-          <label key={o.id} className={`grid cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-4 rounded-2xl max-md:gap-x-3 max-md:px-4 border px-5 transition-colors ${compact ? 'py-3' : 'py-3 md:py-4'} ${best ? 'bg-lima-suave' : 'bg-arena/60'} ${selected ? 'border-tinta' : 'border-tinta/30 hover:border-tinta/70'}`}>
+          <label key={o.id} className={`grid cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-4 rounded-[var(--radius-tile)] max-md:gap-x-3 max-md:px-4 border px-5 transition-colors ${compact ? 'py-3' : 'py-3 md:py-4'} ${best ? 'bg-lima-suave' : 'bg-arena/60'} ${selected ? 'border-tinta' : 'border-tinta/30 hover:border-tinta/70'}`}>
             <input type="radio" name={name} checked={selected} onChange={() => setPayment(o.id)} className="size-5 accent-[var(--color-verde-oscuro)]" />
             <span className="grid gap-0.5">
               <span className="flex flex-wrap items-center gap-2 text-[1.1rem] font-bold">
