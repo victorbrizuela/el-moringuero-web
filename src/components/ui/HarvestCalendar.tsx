@@ -20,7 +20,7 @@ export function HarvestCalendar() {
               <span className="text-[.68rem] font-bold tracking-[.06em] uppercase sm:text-[.78rem]">
                 <span aria-hidden="true" className="sm:hidden">{m[0]}</span>
                 <span className="max-sm:sr-only">{m}</span>
-                <span className="sr-only">{corta ? ', meses de corte' : ', descanso'}</span>
+                <span className="sr-only">{corta ? ', mes de corte' : ', descanso'}</span>
               </span>
             </li>
           )
