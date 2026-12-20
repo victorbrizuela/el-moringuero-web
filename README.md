@@ -116,7 +116,8 @@ El mismo repositorio sirve para Vercel sin tocar nada. Las dos publicaciones con
 
 Cómo se separan las dos publicaciones:
 
-- `npm run build` (Vercel): base `/` y rutas limpias. `vercel.json` manda todas las rutas a `index.html` para que la app las resuelva, y deja en caché por un año los archivos de `/assets/`, que cambian de nombre en cada build.
+- `npm run build` (Vercel): base `/` y rutas limpias. `vercel.json` manda todas las rutas a `index.html` para que la app las resuelva, y deja en caché por un año los archivos de `/assets/` y `/fonts/`. Antes del build, `scripts/sitemap.mjs` arma `sitemap.xml` y `robots.txt`. Después, `scripts/meta-por-pagina.mjs` deja una copia de `index.html` por página y por producto con su título, descripción e imagen, para que al compartir un link por WhatsApp o redes se vea la página correcta, y un `404.html` que muestra el sitio con su página de error.
+- Imagen al compartir: la general es `public/og.jpg`. Cada producto con foto tiene la suya en `public/og/<slug>.jpg` (1200 x 630). Si se agrega un producto y no tiene imagen propia, usa la general.
 - `npm run build:pages` (GitHub Pages): base relativa `./` y rutas con # (`.env.pages` define `VITE_ROUTER=hash`), porque Pages no reescribe rutas.
 
 Las funciones de Vercel están en `api/`. Hoy hay una:
