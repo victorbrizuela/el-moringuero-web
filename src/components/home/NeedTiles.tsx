@@ -12,7 +12,7 @@ export function NeedTiles() {
       <div className="contenedor grid gap-10">
         <div className="grid gap-2">
           <p className="rotulo">Comprá por objetivo</p>
-          <h2 className="titulo-lg">¿Qué estás buscando?</h2>
+          <h2 className="titulo-lg">Para cada momento del día</h2>
         </div>
         <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-6 lg:grid-cols-4">
           {needs.map((need, i) => {

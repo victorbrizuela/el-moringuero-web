@@ -3,11 +3,11 @@ import { MisionesMap } from '@/components/ui/MisionesMap'
 import { SelvaBand } from '@/components/home/SelvaBand'
 import { asset, sizes, srcSet } from '@/lib/asset'
 import { site } from '@/config/site'
-import { Icon } from '@/components/ui/Icon'
 import { Reveal } from '@/components/ui/Reveal'
 import { Process } from '@/components/home/Process'
 import { usePageTitle } from '@/lib/usePageTitle'
-import { farmFacts, press, story } from '@/data/about'
+import { story } from '@/data/about'
+import { PressCarousel } from '@/components/home/PressCarousel'
 import { HarvestCalendar } from '@/components/ui/HarvestCalendar'
 
 /** Tres fotos del mismo alto y la misma proporción, alineadas. */
@@ -26,8 +26,8 @@ export function AboutPage() {
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(14,22,12,.85)_0%,rgba(14,22,12,.35)_45%,rgba(14,22,12,.05)_75%)]" />
         <div className="contenedor grid gap-5 pt-12 pb-14 md:pb-20">
           <p className="rotulo !text-lima">Nosotros</p>
-          <h1 className="titulo-xl max-w-[15ch]">Una familia que cultiva moringa en Misiones</h1>
-          <p className="max-w-[46ch] text-lg text-papel/90">En nuestro campo de {site.origin}, cultivamos la hoja, la secamos y elaboramos nuestros productos.</p>
+          <h1 className="titulo-xl max-w-[15ch]">Una historia que crece en la tierra colorada</h1>
+          <p className="max-w-[46ch] text-lg text-papel/90">Desde {site.origin}, cuidamos cada etapa, del cultivo de la hoja al secado a la sombra y la elaboración de cada producto.</p>
         </div>
       </header>
 
@@ -43,15 +43,7 @@ export function AboutPage() {
       </section>
 
       <section className="bg-arena">
-        <div className="contenedor grid gap-8 py-14 sm:grid-cols-3 md:py-20">
-          {farmFacts.map((f, i) => (
-            <Reveal key={f.value} delay={i * 90} className="grid content-start gap-2 border-t border-tinta/25 pt-6">
-              <p className="font-serif text-[clamp(2.4rem,4.4vw,3.6rem)] leading-none">{f.value}</p>
-              <p className="text-suave">{f.label}</p>
-            </Reveal>
-          ))}
-        </div>
-        <Reveal className="contenedor grid gap-5 pb-14 md:pb-20">
+        <Reveal className="contenedor grid gap-5 py-14 md:py-20">
           <p className="rotulo">El año en el campo</p>
           <HarvestCalendar />
         </Reveal>
@@ -79,31 +71,13 @@ export function AboutPage() {
         </Reveal>
         <Reveal className="grid content-start gap-5">
           <p className="rotulo">Con la universidad</p>
-          <h2 className="titulo-lg max-w-[14ch]">Un nuevo uso para la rama</h2>
+          <h2 className="titulo-lg max-w-[14ch]">La rama también tiene futuro</h2>
           <p className="text-[1.08rem] leading-relaxed text-suave">Después del secado, la rama vuelve al lote como materia orgánica. Junto con la Facultad de Ingeniería de la UBA estudiamos otros usos para ella, como convertirla en carbón activado para filtrar agua.</p>
         </Reveal>
       </section>
 
-      <section id="prensa" className="scroll-mt-32 border-t border-linea">
-        <div className="contenedor grid gap-8 py-14 md:grid-cols-[1fr_2fr] md:py-20">
-          <div className="grid content-start gap-3">
-            <p className="rotulo">En los medios</p>
-            <p className="text-suave">Notas de medios de Misiones y de la UBA sobre nuestro trabajo con la moringa, el yacón y la huerta.</p>
-          </div>
-          <ul className="grid gap-px overflow-hidden rounded-[var(--radius-tile)] border border-linea bg-linea">
-            {press.map((n) => (
-              <li key={n.url} className="bg-fondo">
-                <a href={n.url} target="_blank" rel="noopener" className="group grid grid-cols-[1fr_auto] items-center gap-4 p-6 transition-colors hover:bg-arena">
-                  <span className="grid gap-1">
-                    <span className="text-[0.8rem] tracking-[0.12em] text-suave uppercase">{n.outlet} · {n.date}</span>
-                    <span className="font-serif text-[1.3rem] leading-snug">{n.title}</span>
-                  </span>
-                  <Icon name="right" className="size-5 transition-transform group-hover:translate-x-1" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section id="prensa" className="seccion scroll-mt-32 border-t border-linea">
+        <PressCarousel eyebrow="En los medios" title="Nuestro trabajo, contado por otros" intro="Notas de medios de Misiones y de la UBA sobre la moringa, el yacón y la huerta." />
       </section>
 
       <section className="bg-arena">
@@ -113,7 +87,7 @@ export function AboutPage() {
             <span>Hoja de moringa admitida en el Código Alimentario Argentino</span>
             <span>Industria Argentina</span>
           </p>
-          <Link to="/tienda" className="btn btn-primario">Ver los productos</Link>
+          <Link to="/tienda" className="btn btn-primario">Descubrí la tienda</Link>
         </div>
       </section>
     </>

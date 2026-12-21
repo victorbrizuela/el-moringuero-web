@@ -27,7 +27,7 @@ export function HarvestCalendar() {
         })}
       </ol>
       <figcaption className="flex flex-wrap gap-x-6 gap-y-2 text-[.92rem] text-suave">
-        <span className="flex items-center gap-2"><span aria-hidden="true" className="size-3 rounded-sm bg-[color-mix(in_oklab,var(--color-verde)_80%,var(--color-lima))]" />Cortamos la rama, de 5 a 8 veces por temporada</span>
+        <span className="flex items-center gap-2"><span aria-hidden="true" className="size-3 rounded-sm bg-[color-mix(in_oklab,var(--color-verde)_80%,var(--color-lima))]" />Meses de cosecha</span>
         <span className="flex items-center gap-2"><span aria-hidden="true" className="size-3 rounded-sm border border-dashed border-tinta/50" />En invierno la planta descansa</span>
       </figcaption>
     </figure>

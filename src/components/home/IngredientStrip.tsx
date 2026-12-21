@@ -7,19 +7,21 @@ import { asset, srcSet } from '@/lib/asset'
 
 /** Los ingredientes con foto, en círculos. Cada uno lleva a un producto que lo tiene, donde se explica qué aporta. */
 export function IngredientStrip() {
-  // Solo los ingredientes de productos que hoy se pueden comprar, con foto.
-  const list = Object.values(ingredients).filter((i) => i.image && catalog.some((p) => p.ingredients.includes(i.id) && p.availability === 'available'))
+  // Todos los ingredientes con foto que están en algún producto del catálogo, también los que todavía no están a la venta.
+  const list = Object.values(ingredients).filter((i) => i.image && catalog.some((p) => p.ingredients.includes(i.id)))
   return (
     <section className="seccion">
       <div className="contenedor grid gap-14">
         <Reveal className="grid justify-items-center gap-4 text-center">
           <RamaDivider />
           <p className="rotulo">Qué hay en cada frasco</p>
-          <h2 className="max-w-[18ch] titulo-editorial">Pocos ingredientes, cada uno elegido por una razón</h2>
+          <h2 className="max-w-[18ch] titulo-editorial">Pocos ingredientes, cada uno con un propósito</h2>
         </Reveal>
         <ul className="grid grid-cols-3 gap-x-5 gap-y-10 md:grid-cols-6 md:gap-x-8">
           {list.map((ing, i) => {
-            const product = catalog.find((p) => p.ingredients.includes(ing.id) && p.availability === 'available')
+            // Lleva a un producto que lo tiene, primero uno a la venta.
+            const conIngrediente = catalog.filter((p) => p.ingredients.includes(ing.id))
+            const product = conIngrediente.find((p) => p.availability === 'available') ?? conIngrediente[0]
             return (
               <Reveal as="li" key={ing.id} delay={i * 80}>
                 <Link to={product ? `/producto/${product.slug}` : '/tienda'} className="group grid justify-items-center gap-4 text-center">

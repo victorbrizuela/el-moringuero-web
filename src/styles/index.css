@@ -151,6 +151,8 @@
   .carrusel > * { scroll-snap-align: start; }
   @media (min-width: 640px) { .carrusel { grid-auto-columns: calc((100% - 1.25rem) / 2); } }
   @media (min-width: 1024px) { .carrusel { grid-auto-columns: calc((100% - 4.5rem) / 4); gap: 1.5rem; } }
+  /* Variante de tres por fila en computadora (notas de prensa). */
+  @media (min-width: 1024px) { .carrusel.tres { grid-auto-columns: calc((100% - 3rem) / 3); } }
 }
 
 /* Aparición suave al hacer scroll (ver components/ui/Reveal.tsx) */

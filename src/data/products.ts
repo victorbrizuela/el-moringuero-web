@@ -22,9 +22,11 @@ export const products: Product[] = [
       "img/productos/moringa-400-3.webp"
     ],
     unit: "comprimido",
-    dailyDose: 2,
-    daysSupply: 90,
-    supplyText: "180 comprimidos, 2 por día, 90 días",
+    dailyDose: 3,
+    dailyDoseMin: 2,
+    daysSupply: 60,
+    daysSupplyMax: 90,
+    supplyText: "180 comprimidos, 2 a 3 por día, 60 a 90 días",
     ingredients: [
       "moringa"
     ],
@@ -38,7 +40,7 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 2 comprimidos",
     compositionNotes: "Sin excipientes ni aditivos. Sin lactosa. Apto vegano.",
-    howToTake: "2 comprimidos por día, con agua y con las comidas. Se puede tomar de forma continua.",
+    howToTake: "2 a 3 comprimidos por día, con agua y con las comidas. Se puede tomar de forma continua.",
     forWhom: [
       "Sumar la hoja de moringa a tu rutina, sin percibir su sabor.",
       "Quienes prefieren un comprimido a dosificar polvo.",
@@ -47,7 +49,7 @@ export const products: Product[] = [
     faq: [
       {
         q: "¿Cuánto dura?",
-        a: "90 días tomando 2 comprimidos por día."
+        a: "Entre 60 y 90 días, según tomes 3 o 2 comprimidos por día."
       },
       {
         q: "¿Tiene sabor?",
@@ -174,9 +176,11 @@ export const products: Product[] = [
       "img/productos/moringa-vitc-comprimidos-2.webp"
     ],
     unit: "comprimido",
-    dailyDose: 2,
-    daysSupply: 90,
-    supplyText: "180 comprimidos, 2 por día, 90 días",
+    dailyDose: 3,
+    dailyDoseMin: 2,
+    daysSupply: 60,
+    daysSupplyMax: 90,
+    supplyText: "180 comprimidos, 2 a 3 por día, 60 a 90 días",
     ingredients: [
       "moringa",
       "vitamina-c"
@@ -197,7 +201,7 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 2 comprimidos (800 mg)",
     compositionNotes: "Apto vegano.",
-    howToTake: "2 comprimidos por día, con agua.",
+    howToTake: "2 a 3 comprimidos por día, con agua.",
     forWhom: [
       "Reunir moringa y vitamina C en una sola toma.",
       "Un aporte diario para las defensas.",
@@ -206,11 +210,11 @@ export const products: Product[] = [
     faq: [
       {
         q: "¿Cuánto dura?",
-        a: "90 días tomando 2 comprimidos por día."
+        a: "Entre 60 y 90 días, según tomes 3 o 2 comprimidos por día."
       },
       {
         q: "¿En qué se diferencia de las cápsulas?",
-        a: "Es la misma combinación. Los comprimidos rinden 3 meses y las cápsulas vienen en un pote de 90 que rinde 30 días."
+        a: "Es la misma combinación. Los comprimidos vienen en dos potes de 90 y rinden de 60 a 90 días. Las cápsulas vienen en un pote de 90 que rinde de 30 a 45 días."
       }
     ],
     related: [
@@ -240,8 +244,10 @@ export const products: Product[] = [
     ],
     unit: "cápsula",
     dailyDose: 3,
+    dailyDoseMin: 2,
     daysSupply: 30,
-    supplyText: "90 cápsulas, 3 por día, 30 días",
+    daysSupplyMax: 45,
+    supplyText: "90 cápsulas, 2 a 3 por día, 30 a 45 días",
     ingredients: [
       "moringa",
       "vitamina-c"
@@ -262,15 +268,15 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 3 cápsulas (660 mg)",
     compositionNotes: "Sin sabor.",
-    howToTake: "3 cápsulas por día, con agua.",
+    howToTake: "2 a 3 cápsulas por día, con agua.",
     forWhom: [
-      "Probar la moringa con vitamina C durante un mes.",
+      "Probar la moringa con vitamina C con un solo pote.",
       "Quienes prefieren cápsulas a comprimidos."
     ],
     faq: [
       {
         q: "¿Cuánto dura?",
-        a: "30 días tomando 3 cápsulas por día."
+        a: "Entre 30 y 45 días, según tomes 3 o 2 cápsulas por día."
       },
       {
         q: "¿Tiene sabor?",
@@ -303,9 +309,11 @@ export const products: Product[] = [
       "img/productos/curcuma-plus-2.webp"
     ],
     unit: "cápsula",
-    dailyDose: 2,
-    daysSupply: 45,
-    supplyText: "90 cápsulas, 2 por día, 45 días",
+    dailyDose: 3,
+    dailyDoseMin: 2,
+    daysSupply: 30,
+    daysSupplyMax: 45,
+    supplyText: "90 cápsulas, 2 a 3 por día, 30 a 45 días",
     ingredients: [
       "curcuma",
       "pimienta",
@@ -340,7 +348,7 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 2 cápsulas (440 mg)",
     compositionNotes: "",
-    howToTake: "2 cápsulas por día, con un vaso de agua, preferentemente con las comidas.",
+    howToTake: "2 a 3 cápsulas por día, con un vaso de agua, preferentemente con las comidas.",
     forWhom: [
       "Una fórmula combinada de uso diario.",
       "Sumar moringa a la cúrcuma con pimienta negra.",
@@ -368,7 +376,7 @@ export const products: Product[] = [
   {
     slug: "citrato-magnesio",
     name: "Citrato de Magnesio",
-    summary: "Magnesio en forma de citrato, una cápsula por día.",
+    summary: "Magnesio en forma de citrato, en cápsulas.",
     presentation: "90 cápsulas de 350 mg",
     format: "capsulas",
     needs: [
@@ -381,9 +389,11 @@ export const products: Product[] = [
       "img/productos/citrato-magnesio-1.webp"
     ],
     unit: "cápsula",
-    dailyDose: 1,
-    daysSupply: 90,
-    supplyText: "90 cápsulas, 1 por día, 90 días",
+    dailyDose: 3,
+    dailyDoseMin: 2,
+    daysSupply: 30,
+    daysSupplyMax: 45,
+    supplyText: "90 cápsulas, 2 a 3 por día, 30 a 45 días",
     ingredients: [
       "magnesio"
     ],
@@ -397,11 +407,11 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 1 cápsula",
     compositionNotes: "",
-    howToTake: "1 cápsula por día con un vaso de agua. Muchas personas prefieren tomarla a la noche.",
+    howToTake: "2 a 3 cápsulas por día con un vaso de agua. Muchas personas prefieren tomarlas a la noche.",
     forWhom: [
       "Personas que entrenan o tienen mucha actividad física.",
       "Incorporar magnesio a la rutina de la noche.",
-      "Un suplemento que rinde tres meses."
+      "Quienes prefieren cápsulas."
     ],
     faq: [
       {
@@ -410,7 +420,7 @@ export const products: Product[] = [
       },
       {
         q: "¿Cuánto dura?",
-        a: "90 días tomando 1 cápsula por día."
+        a: "Entre 30 y 45 días, según tomes 3 o 2 cápsulas por día."
       }
     ],
     related: [
@@ -723,8 +733,10 @@ export const products: Product[] = [
     ],
     unit: "comprimido",
     dailyDose: 3,
+    dailyDoseMin: 2,
     daysSupply: 60,
-    supplyText: "180 comprimidos, 3 por día, 60 días",
+    daysSupplyMax: 90,
+    supplyText: "180 comprimidos, 2 a 3 por día, 60 a 90 días",
     ingredients: [
       "curcuma",
       "vitamina-c",
@@ -754,7 +766,7 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 3 comprimidos (1.350 mg de activos)",
     compositionNotes: "Apto vegano.",
-    howToTake: "3 comprimidos por día con un vaso de agua.",
+    howToTake: "2 a 3 comprimidos por día con un vaso de agua.",
     forWhom: [
       "Quienes ya toman Golden Mix y prefieren comprimidos.",
       "Más cúrcuma por toma."
@@ -762,7 +774,7 @@ export const products: Product[] = [
     faq: [
       {
         q: "¿Cápsulas o comprimidos?",
-        a: "Los comprimidos tienen 1.350 mg de activos por porción de 3 y rinden 60 días."
+        a: "Los comprimidos tienen 1.350 mg de activos por porción de 3 y rinden de 60 a 90 días."
       }
     ],
     related: [
@@ -777,7 +789,7 @@ export const products: Product[] = [
   {
     slug: "pack-4-meses",
     name: "Pack 4 meses",
-    summary: "Tres potes de Moringa 400 mg para más de cuatro meses.",
+    summary: "Tres potes de Moringa 400 mg, para varios meses.",
     presentation: "270 comprimidos (3 potes de 90)",
     format: "pack",
     needs: [
@@ -790,9 +802,11 @@ export const products: Product[] = [
       "img/productos/pack-4-meses-1.webp"
     ],
     unit: "comprimido",
-    dailyDose: 2,
-    daysSupply: 135,
-    supplyText: "270 comprimidos, 2 por día, 135 días",
+    dailyDose: 3,
+    dailyDoseMin: 2,
+    daysSupply: 90,
+    daysSupplyMax: 135,
+    supplyText: "270 comprimidos, 2 a 3 por día, 90 a 135 días",
     ingredients: [
       "moringa"
     ],
@@ -806,7 +820,7 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 2 comprimidos",
     compositionNotes: "Sin excipientes ni aditivos. Sin lactosa. Apto vegano.",
-    howToTake: "2 comprimidos por día, con agua y con las comidas.",
+    howToTake: "2 a 3 comprimidos por día, con agua y con las comidas.",
     forWhom: [
       "Quienes ya toman moringa y quieren tener para varios meses.",
       "Compartir con alguien de la casa."
@@ -814,7 +828,7 @@ export const products: Product[] = [
     faq: [
       {
         q: "¿Cuánto dura?",
-        a: "135 días tomando 2 por día, más de 4 meses."
+        a: "Entre 90 y 135 días, según tomes 3 o 2 comprimidos por día. Con 2 por día, rinde más de cuatro meses."
       },
       {
         q: "¿Es el mismo producto que Moringa 400 mg?",
@@ -846,8 +860,8 @@ export const products: Product[] = [
     ],
     unit: "toma",
     dailyDose: null,
-    daysSupply: null,
-    supplyText: "La moringa rinde 90 días con 2 comprimidos por día. El Golden Mix rinde de 30 a 45 días con 2 a 3 cápsulas por día.",
+    daysSupply: 90,
+    supplyText: "Con 2 comprimidos de moringa y 1 cápsula de Golden Mix por día, los dos rinden 90 días y se terminan juntos.",
     ingredients: [
       "moringa",
       "curcuma",
@@ -871,7 +885,7 @@ export const products: Product[] = [
     ],
     servingText: "Rutina diaria de 2 comprimidos de moringa y 2 a 3 cápsulas de Golden Mix",
     compositionNotes: "Sin lactosa.",
-    howToTake: "Los comprimidos, con las comidas. El Golden Mix, 30 minutos antes o después de las comidas.",
+    howToTake: "Por día, 2 comprimidos de moringa con las comidas y 1 cápsula de Golden Mix, 30 minutos antes o después de las comidas.",
     forWhom: [
       "Sumar cúrcuma con pimienta negra a la moringa de todos los días.",
       "Una rutina con las dos fórmulas."
@@ -879,7 +893,7 @@ export const products: Product[] = [
     faq: [
       {
         q: "¿Cuánto dura?",
-        a: "La moringa rinde 90 días con 2 comprimidos por día. El Golden Mix rinde de 30 a 45 días con 2 a 3 cápsulas por día."
+        a: "Con 2 comprimidos de moringa y 1 cápsula de Golden Mix por día, los dos rinden 90 días y se terminan juntos."
       },
       {
         q: "¿Se pueden tomar juntos?",

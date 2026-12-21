@@ -184,7 +184,7 @@ function RecipesSection() {
   return (
     <section id="recetas" className="seccion lisa scroll-mt-24">
       <div className="contenedor">
-        <SectionHeading kicker="Recetas" title="Ideas simples para todos los días">
+        <SectionHeading kicker="Recetas" title="Para el mate, el batido y la mesa">
           Si es tu primera vez con moringa, empezá con poca cantidad.
         </SectionHeading>
         <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-6">

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { site } from '@/config/site'
 import { asset, sizes, srcSet } from '@/lib/asset'
 import { Icon, type IconName } from '@/components/ui/Icon'
-import { farmFacts } from '@/data/about'
 
 const steps: { icon: IconName; title: string; text: string }[] = [
   { icon: 'sprout', title: 'La plantamos', text: `En nuestro campo de ${site.origin}.` },
@@ -21,7 +20,7 @@ export function FarmStory() {
       <Reveal className="grid content-center gap-8 px-[clamp(1.25rem,6vw,7rem)] py-16 md:py-24">
         <div className="grid gap-4">
           <p className="rotulo !text-lima">Origen</p>
-          <h2 className="max-w-[14ch] titulo-editorial">Del campo al frasco, todo el proceso es nuestro</h2>
+          <h2 className="max-w-[14ch] titulo-editorial">Del lote al frasco, en nuestras manos</h2>
         </div>
         <ul className="grid gap-6">
           {steps.map((s) => (
@@ -34,15 +33,7 @@ export function FarmStory() {
             </li>
           ))}
         </ul>
-        <dl className="grid grid-cols-3 gap-4 border-t border-papel/20 pt-6">
-          {farmFacts.map((f) => (
-            <div key={f.value} className="grid content-start gap-1">
-              <dt className="font-serif text-[clamp(1.4rem,2.2vw,1.9rem)] leading-tight text-lima">{f.value}</dt>
-              <dd className="text-[.85rem] leading-snug text-papel/75">{f.short}</dd>
-            </div>
-          ))}
-        </dl>
-        <Link to="/nosotros" className="enlace enlace-flecha w-fit text-lima hover:!text-papel">Conocé el campo</Link>
+        <Link to="/nosotros" className="enlace enlace-flecha w-fit text-lima hover:!text-papel">Recorré el campo</Link>
       </Reveal>
     </section>
   )

@@ -15,7 +15,7 @@ export function LineTiles() {
       <div className="contenedor grid gap-10">
         <Reveal className="grid gap-3 md:max-w-[40rem]">
           <p className="rotulo">Nuestras líneas</p>
-          <h2 className="titulo-lg">Tres líneas, con la moringa como base</h2>
+          <h2 className="titulo-lg">La moringa al centro, y lo que creció a su alrededor</h2>
         </Reveal>
         <ul className="grid gap-4 md:grid-cols-[1.3fr_1fr_1fr] md:gap-5">
           {lines.map((l, i) => {

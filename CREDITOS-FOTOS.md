@@ -10,7 +10,7 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/editorial/hojas-oscuras | https://www.pexels.com/photo/37911594/ |
 | img/editorial/hojas-sol | https://unsplash.com/photos (photo-1790053101987-edded0e97537) |
 | img/ingredientes/moringa | https://www.pexels.com/photo/30726910/ |
-| img/ingredientes/curcuma | https://unsplash.com/photos/FNGJ69dNpck |
+| img/ingredientes/curcuma | https://unsplash.com/photos/zALm5VkUBWw (photo-1741513599050, raíz de cúrcuma) |
 | img/ingredientes/jengibre | https://unsplash.com/photos/Pj8qDxCuMTs |
 | img/ingredientes/pimienta | https://unsplash.com/photos (photo-1649952052743-5e8f37c348c5) |
 | img/ingredientes/ibiscus | https://unsplash.com/photos/TN2iZ0XlA5o (photo-1790229883501, cálices rojos de rosella) |

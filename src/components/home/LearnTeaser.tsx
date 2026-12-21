@@ -10,7 +10,7 @@ export function LearnTeaser() {
       alt="Una taza de vidrio con infusión de hojas, sobre una mesa de madera al sol"
       eyebrow="Notas y recetas"
       title="Moringa en el mate, el batido y la ensalada"
-      cta={{ to: '/aprende', label: 'Ver notas y recetas' }}
+      cta={{ to: '/aprende', label: 'Explorá notas y recetas' }}
       flip
     >
       <p>{article.lead}</p>

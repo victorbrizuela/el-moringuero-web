@@ -35,7 +35,7 @@ FOTOS = {
     'secado':       ('un-1627654315169-036fc27b7c33', 'editorial', 4 / 5, .5, .45, 1.0, (600, 1200)),
     # Ingredientes, cuadradas
     'moringa':      ('px-30726910', 'ingredientes', 1, .5, .4, 1.0, (600, 1200)),
-    'curcuma':      ('un-1768729340164-7d83fe18384d', 'ingredientes', 1, .5, .8, 1.0, (600, 1200)),
+    'curcuma':      ('un-1741513599050-487ccfb86275', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
     'jengibre':     ('un-1635843104103-ddd88e1c5141', 'ingredientes', 1, .45, .55, 1.0, (600, 1200)),
     'pimienta':     ('un-1649952052743-5e8f37c348c5', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),
     'ibiscus':      ('un-1790229883501-a7cc2d041b14', 'ingredientes', 1, .5, .5, 1.0, (600, 1200)),

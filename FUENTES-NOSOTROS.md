@@ -11,8 +11,8 @@ Todo lo que dice la página Nosotros (src/data/about.ts y src/pages/AboutPage.ts
 | Envíos a Buenos Aires y al resto del país | Canal 12, 5/10/2026 |
 | "Lidera la producción nacional de moringa" (título de la nota) | Canal 12, 5/10/2026 |
 | Otras plantas y hongos (centella asiática, reishi, melena de león) | Victor, 20/12/2026; certificado de centella y fichas de proveedor en la carpeta compartida "EL MORINGUERO COMPARTIDO" |
-| Dos lotes (Andrade y Colonia Alemana), casi 1 ha, marco de unos 70 cm, secano | Tesis, cap. 2, "Configuración física del establecimiento" |
-| 5 a 8 cortes por año, de octubre a junio; dormancia invernal | Tesis, cap. 2, "Calendario productivo" |
+| Cultivo en secano (sin riego) | Tesis, cap. 2, "Configuración física del establecimiento" |
+| Cosecha de octubre a junio; dormancia invernal | Tesis, cap. 2, "Calendario productivo" |
 | Corte manual de rama entera; secado colgado en invernadero hasta que la hoja se desprende | Tesis, cap. 2, "Manejo de cosecha" y "Proceso industrial" |
 | Lombricompuesto, sin herbicidas ni insecticidas, solo cebo para hormigas en el suelo, especies en el perímetro | Tesis, cap. 2, "Manejo sin agroquímicos"; Canal 12, 13/3/2025 (lombricompuesto) |
 | La rama vuelve al lote; trabajo con FIUBA sobre carbón activado | Tesis, cap. 2; Canal 12, 13/3/2025 |
@@ -27,3 +27,5 @@ Notas:
 
 ## ANMAT
 La frase "Nuestra moringa está habilitada por ANMAT" (preguntas frecuentes) la autorizó Victor el 20/12/2026, en términos generales y sin detallar producto por producto. No se menciona RNPA porque no todos los productos lo tienen.
+
+Por pedido de la empresa, el sitio no muestra datos productivos (cantidad y ubicación de lotes, superficie, marco de plantación ni cantidad de cortes por año).

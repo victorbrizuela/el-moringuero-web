@@ -10,12 +10,6 @@ export const story: string[] = [
   'Hoy enviamos nuestros productos a todo el país.',
 ]
 
-export const farmFacts: { value: string; label: string; short: string }[] = [
-  { value: '2 lotes', short: 'en Andrade y Colonia Alemana', label: 'Uno en Olegario Víctor Andrade y otro en Colonia Alemana, a pocos kilómetros.' },
-  { value: 'Casi 1 ha', short: 'de moringa cultivada', label: 'Entre los dos lotes, con las plantas a unos 70 centímetros entre sí.' },
-  { value: '5 a 8 cortes', short: 'por año, de octubre a junio', label: 'Por año, de octubre a junio. En invierno la planta descansa.' },
-]
-
 /** Notas de prensa verificadas (cada una abierta en el sitio del medio), de la más nueva a la más vieja. */
 export const press: { outlet: string; date: string; title: string; url: string }[] = [
   {
@@ -80,5 +74,3 @@ export const press: { outlet: string; date: string; title: string; url: string }
   },
 ]
 
-/** Las dos notas que van en la portada: las más nuevas sobre moringa. */
-export const pressHome = press.filter((n) => !/yac[oó]n/i.test(n.title)).slice(0, 2)

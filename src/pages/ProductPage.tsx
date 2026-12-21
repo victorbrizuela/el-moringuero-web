@@ -50,7 +50,7 @@ export function ProductPage() {
       {((dose && countable) || days) && (
         <p>
           {dose && countable && <>{dose === '1' ? 'Se toma' : 'Se toman'} <strong>{dose} {dose === '1' ? product.unit : `${product.unit}s`}</strong> por día. </>}
-          {days && <>Un envase rinde <strong>{days} días</strong>.</>}
+          {days && <>Rinde <strong>{days} días</strong>.</>}
         </p>
       )}
       {product.supplyText && !days && <p className="text-suave">{product.supplyText}</p>}
@@ -229,9 +229,9 @@ export function ProductPage() {
           <section className="grid bg-verde-oscuro text-papel md:grid-cols-2">
             <div className="grid content-center gap-5 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20">
               <p className="rotulo !text-lima">Origen</p>
-              <h2 className="titulo-lg">Del campo al frasco, todo el proceso es nuestro</h2>
+              <h2 className="titulo-lg">Del lote al frasco, en nuestras manos</h2>
               <p className="bajada max-w-[48ch] text-papel/85">La hoja de este producto creció en {site.origin}. La cosechamos, la secamos a la sombra y la envasamos nosotros.</p>
-              <Link to="/nosotros" className="enlace enlace-flecha w-fit text-lima hover:!text-papel">Conocé el campo</Link>
+              <Link to="/nosotros" className="enlace enlace-flecha w-fit text-lima hover:!text-papel">Recorré el campo</Link>
             </div>
             <div className="foto-ambiente min-h-[20rem]">
               <img src={asset('img/editorial/hojas-oscuras.webp')} srcSet={srcSet('img/editorial/hojas-oscuras.webp')} sizes={sizes.half} alt="Hojas de moringa a contraluz" loading="lazy" />

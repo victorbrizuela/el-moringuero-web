@@ -27,9 +27,9 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(8,22,14,.85)_0%,rgba(8,22,14,.4)_50%,rgba(8,22,14,0)_75%)] md:bg-[linear-gradient(90deg,rgba(8,22,14,.7)_0%,rgba(8,22,14,.25)_45%,rgba(8,22,14,0)_65%)]" />
       <div className="contenedor grid justify-items-start gap-6 pt-40 pb-12 md:py-20 [&>*]:animate-[subir_1s_var(--ease-suave)_both] [&>*:nth-child(2)]:[animation-delay:.1s] [&>*:nth-child(3)]:[animation-delay:.2s] [&>*:nth-child(4)]:[animation-delay:.3s] [&>*:nth-child(5)]:[animation-delay:.4s]">
         <p className="rotulo !text-lima">Cultivo propio en Misiones</p>
-        <h1 className="max-w-[13ch] font-serif text-[clamp(3rem,min(6.2vw,10svh),6.2rem)] leading-[0.98]">Moringa que crece en nuestro campo</h1>
-        <p className="max-w-[36ch] text-[1.15rem] leading-relaxed text-papel/85 md:text-[1.25rem]">La plantamos, la secamos a la sombra y la envasamos nosotros.</p>
-        <Link to="/tienda" className="btn btn-lima mt-2 min-w-[15rem]">Ver los productos</Link>
+        <h1 className="max-w-[13ch] font-serif text-[clamp(3rem,min(6.2vw,10svh),6.2rem)] leading-[0.98]">Nace en la tierra colorada</h1>
+        <p className="max-w-[36ch] text-[1.15rem] leading-relaxed text-papel/85 md:text-[1.25rem]">Cada hoja pasa por nuestras manos, desde el lote hasta el frasco.</p>
+        <Link to="/tienda" className="btn btn-lima mt-2 min-w-[15rem]">Descubrí la tienda</Link>
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[.92rem] text-papel/85" aria-label="Por qué El Moringuero">
           {garantias.map((g) => (
             <li key={g.text} className="flex items-center gap-2"><Icon name={g.icon} className="size-5 text-lima" />{g.text}</li>
