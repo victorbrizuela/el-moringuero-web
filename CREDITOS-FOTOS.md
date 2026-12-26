@@ -42,3 +42,7 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 La ramita que acompaña la rama del costado y los separadores (`src/components/ui/ramitaCalcada.ts`) es un calco en vector de https://www.pexels.com/photo/9521514/ (ramas de moringa sobre fondo negro). Los scripts están en `scripts/calcar-ramita/`.
 
 Licencias: https://www.pexels.com/license/ y https://unsplash.com/license
+
+## Logos de los medios
+
+Los logos de public/img/medios (Canal 12 Misiones / doce tv, El Territorio, Primera Edición, UBA Noticias) son marcas de cada medio. Se vectorizaron en un solo color desde el encabezado de su propio sitio y se usan solo para identificar la nota que enlazan.

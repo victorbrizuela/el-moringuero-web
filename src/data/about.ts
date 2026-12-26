@@ -11,6 +11,17 @@ export const story: string[] = [
 ]
 
 /** Notas de prensa verificadas (cada una abierta en el sitio del medio), de la más nueva a la más vieja. */
+/**
+ * Logo de cada medio, en un solo color (vectorizado desde el encabezado de su sitio).
+ * ratio es ancho sobre alto, para que todos ocupen más o menos la misma superficie. scale agranda un logo con mucho detalle fino.
+ */
+export const outlets: Record<string, { logo: string; ratio: number; scale?: number }> = {
+  'Canal 12 Misiones': { logo: 'img/medios/canal12.svg', ratio: 2.94 },
+  'El Territorio': { logo: 'img/medios/el-territorio.svg', ratio: 8.22 },
+  'Primera Edición': { logo: 'img/medios/primera-edicion.svg', ratio: 4.49, scale: 1.4 },
+  'UBA Noticias': { logo: 'img/medios/uba-noticias.svg', ratio: 10.09 },
+}
+
 export const press: { outlet: string; date: string; title: string; url: string }[] = [
   {
     outlet: 'Canal 12 Misiones',
