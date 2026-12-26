@@ -3,34 +3,53 @@ import { HojaCompuesta, type Hoja } from '@/components/ui/HojaMoringa'
 
 /**
  * Rama de moringa que acompaña al bajar por la página, en el margen derecho.
- * Es un SVG generado según el alto de la página: un tallo fino que ondula y, cada tanto,
- * una hoja compuesta de moringa: raquis con pinnas opuestas y folíolos ovalados en pares.
- * El tallo se va dibujando con el scroll y las hojas aparecen cuando el tallo llega a ellas.
+ * Es un SVG generado según el alto de la página: un tallo que ondula y se afina hacia la punta
+ * y, cada tanto, una ramita de moringa calcada de una foto (ver HojaMoringa).
+ * El tallo es más grueso que el eje de cada ramita, como en la planta. Se va descubriendo con el
+ * scroll (una máscara con un trazo que avanza) y las ramitas aparecen cuando el tallo llega a ellas.
  * Queda detrás de las secciones: las bandas con fondo la tapan y reaparece en las claras.
  * Solo en pantallas anchas (hay margen libre) y sin animación si se pide movimiento reducido.
  */
 
 const ANCHO = 96
 const PASO = 210 // distancia vertical entre hojas
-const X0 = 58
+const X0 = 34 // tallo hacia la izquierda del SVG: deja lugar a las ramitas que salen hacia el borde
 
-function tallo(alto: number) {
+const GROSOR_BASE = 8 // ancho del tallo arriba, donde nace
+const GROSOR_PUNTA = 4.6 // ancho al final de la página: sigue siendo más que el eje de una ramita
+
+const xTallo = (y: number) => X0 + Math.sin(y / 230) * 11 + Math.sin(y / 71) * 2.5
+
+/** Línea central del tallo: guía la máscara que lo va descubriendo. */
+function eje(alto: number) {
   const puntos: string[] = []
-  for (let y = 0; y <= alto; y += 12) {
-    const x = X0 + Math.sin(y / 230) * 11 + Math.sin(y / 71) * 2.5
-    puntos.push(`${y === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y}`)
-  }
+  for (let y = 0; y <= alto; y += 12) puntos.push(`${y === 0 ? 'M' : 'L'}${xTallo(y).toFixed(1)} ${y}`)
   return puntos.join(' ')
+}
+
+/** Silueta del tallo: el eje con un ancho que baja de GROSOR_BASE a GROSOR_PUNTA. */
+function tallo(alto: number) {
+  const izq: string[] = []
+  const der: string[] = []
+  for (let y = 0; y <= alto; y += 12) {
+    const medio = (GROSOR_BASE + (GROSOR_PUNTA - GROSOR_BASE) * (y / alto)) / 2
+    const x = xTallo(y)
+    izq.push(`${(x - medio).toFixed(1)} ${y}`)
+    der.unshift(`${(x + medio).toFixed(1)} ${y}`)
+  }
+  return `M${izq.join(' L')} L${der.join(' L')}Z`
 }
 
 function hojas(alto: number): Hoja[] {
   const lista: Hoja[] = []
   let lado: 1 | -1 = 1
   for (let y = 70; y < alto - 40; y += PASO + Math.sin(y) * 14) {
-    const x = X0 + Math.sin(y / 230) * 11 + Math.sin(y / 71) * 2.5
+    const x = xTallo(y)
     // pseudoaleatorio estable: la misma página siempre dibuja la misma rama
     const r = Math.abs(Math.sin(y * 12.9898) * 43758.5453) % 1
-    lista.push({ x, y, angulo: lado * (38 + r * 22), escala: 0.82 + r * 0.3, lado })
+    // las de la derecha van más erguidas: del lado del borde de la pantalla hay menos lugar
+    const angulo = lado === 1 ? 20 + r * 14 : -(38 + r * 22)
+    lista.push({ x, y, angulo, escala: 0.82 + r * 0.3, lado })
     lado = lado === 1 ? -1 : 1
   }
   return lista
@@ -97,12 +116,17 @@ export function LeafTrail() {
       height={alto}
       viewBox={`0 0 ${ANCHO} ${alto}`}
     >
-      <path
-        ref={caminoRef}
-        d={tallo(alto)}
-        className="rama-tallo"
-        style={largo ? { strokeDasharray: largo, strokeDashoffset: largo * (1 - avance) } : undefined}
-      />
+      <mask id="rama-crece" maskUnits="userSpaceOnUse" x="0" y="0" width={ANCHO} height={alto}>
+        <path
+          ref={caminoRef}
+          d={eje(alto)}
+          fill="none"
+          stroke="#fff"
+          strokeWidth={GROSOR_BASE + 4}
+          style={largo ? { strokeDasharray: largo, strokeDashoffset: largo * (1 - avance) } : undefined}
+        />
+      </mask>
+      <path d={tallo(alto)} className="rama-tallo-lleno" mask="url(#rama-crece)" />
       {lista.map((h) => (
         <HojaCompuesta key={h.y} h={h} visible={h.y < puntaY} tamano={1.05} />
       ))}

@@ -37,4 +37,8 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/editorial/tierra-colorada | https://unsplash.com/photos/alx7u1MU44g (Projeto Café Gato-Mourisco, Brasil) |
 | img/editorial/hojas-luz | https://www.pexels.com/photo/37937214/ (Jahra Tasfia Reza) |
 
+## Dibujo de la ramita
+
+La ramita que acompaña la rama del costado y los separadores (`src/components/ui/ramitaCalcada.ts`) es un calco en vector de https://www.pexels.com/photo/9521514/ (ramas de moringa sobre fondo negro). Los scripts están en `scripts/calcar-ramita/`.
+
 Licencias: https://www.pexels.com/license/ y https://unsplash.com/license
