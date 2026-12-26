@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { HojaCompuesta, type Hoja } from '@/components/ui/HojaMoringa'
 
 /**
@@ -15,17 +15,10 @@ const ANCHO = 96
 const PASO = 210 // distancia vertical entre hojas
 const X0 = 34 // tallo hacia la izquierda del SVG: deja lugar a las ramitas que salen hacia el borde
 
-const GROSOR_BASE = 8 // ancho del tallo arriba, donde nace
-const GROSOR_PUNTA = 4.6 // ancho al final de la página: sigue siendo más que el eje de una ramita
+const GROSOR_BASE = 5 // ancho del tallo arriba, donde nace
+const GROSOR_PUNTA = 3 // ancho al final de la página: sigue siendo más que el eje de una ramita
 
 const xTallo = (y: number) => X0 + Math.sin(y / 230) * 11 + Math.sin(y / 71) * 2.5
-
-/** Línea central del tallo: guía la máscara que lo va descubriendo. */
-function eje(alto: number) {
-  const puntos: string[] = []
-  for (let y = 0; y <= alto; y += 12) puntos.push(`${y === 0 ? 'M' : 'L'}${xTallo(y).toFixed(1)} ${y}`)
-  return puntos.join(' ')
-}
 
 /** Silueta del tallo: el eje con un ancho que baja de GROSOR_BASE a GROSOR_PUNTA. */
 function tallo(alto: number) {
@@ -58,8 +51,6 @@ function hojas(alto: number): Hoja[] {
 export function LeafTrail() {
   const [alto, setAlto] = useState(0)
   const [avance, setAvance] = useState(0)
-  const caminoRef = useRef<SVGPathElement>(null)
-  const [largo, setLargo] = useState(0)
 
   // Alto de la página: se mide al cargar y cada vez que cambia (fotos que terminan de cargar, acordeones).
   useEffect(() => {
@@ -70,10 +61,6 @@ export function LeafTrail() {
     if (main) ro.observe(main)
     return () => ro.disconnect()
   }, [])
-
-  useEffect(() => {
-    if (caminoRef.current) setLargo(caminoRef.current.getTotalLength())
-  }, [alto])
 
   useEffect(() => {
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -116,19 +103,13 @@ export function LeafTrail() {
       height={alto}
       viewBox={`0 0 ${ANCHO} ${alto}`}
     >
-      <mask id="rama-crece" maskUnits="userSpaceOnUse" x="0" y="0" width={ANCHO} height={alto}>
-        <path
-          ref={caminoRef}
-          d={eje(alto)}
-          fill="none"
-          stroke="#fff"
-          strokeWidth={GROSOR_BASE + 4}
-          style={largo ? { strokeDasharray: largo, strokeDashoffset: largo * (1 - avance) } : undefined}
-        />
-      </mask>
-      <path d={tallo(alto)} className="rama-tallo-lleno" mask="url(#rama-crece)" />
+      {/* El tallo se va descubriendo de arriba hacia abajo. Un recorte recto alcanza porque el tallo es casi vertical. */}
+      <clipPath id="rama-crece">
+        <rect x="0" y="0" width={ANCHO} height={puntaY} />
+      </clipPath>
+      <path d={tallo(alto)} className="rama-tallo-lleno" clipPath="url(#rama-crece)" />
       {lista.map((h) => (
-        <HojaCompuesta key={h.y} h={h} visible={h.y < puntaY} tamano={1.05} />
+        <HojaCompuesta key={h.y} h={h} visible={h.y < puntaY} tamano={0.78} />
       ))}
     </svg>
   )
