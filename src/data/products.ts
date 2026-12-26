@@ -65,7 +65,7 @@ export const products: Product[] = [
       }
     ],
     related: [
-      "pack-4-meses",
+      "pack-3-meses",
       "combo-3-meses",
       "moringa-vitc-comprimidos"
     ],
@@ -787,9 +787,9 @@ export const products: Product[] = [
     ]
   },
   {
-    slug: "pack-4-meses",
-    name: "Pack 4 meses",
-    summary: "Tres potes de Moringa 400 mg, para varios meses.",
+    slug: "pack-3-meses",
+    name: "Pack 3 meses",
+    summary: "Tres potes de Moringa 400 mg, para tres meses.",
     presentation: "270 comprimidos (3 potes de 90)",
     format: "pack",
     needs: [
@@ -799,14 +799,12 @@ export const products: Product[] = [
     availability: "available",
     featured: true,
     images: [
-      "img/productos/pack-4-meses-1.webp"
+      "img/productos/pack-3-meses-1.webp"
     ],
     unit: "comprimido",
     dailyDose: 3,
-    dailyDoseMin: 2,
     daysSupply: 90,
-    daysSupplyMax: 135,
-    supplyText: "270 comprimidos, 2 a 3 por día, 90 a 135 días",
+    supplyText: "270 comprimidos, 3 por día, 90 días",
     ingredients: [
       "moringa"
     ],
@@ -814,21 +812,21 @@ export const products: Product[] = [
       {
         ingredient: "Hoja de Moringa oleifera",
         perUnit: "400 mg",
-        perServing: "800 mg",
-        perDay: "800 mg"
+        perServing: "1200 mg",
+        perDay: "1200 mg"
       }
     ],
-    servingText: "Porción de 2 comprimidos",
+    servingText: "Porción de 3 comprimidos",
     compositionNotes: "Sin excipientes ni aditivos. Sin lactosa. Apto vegano.",
-    howToTake: "2 a 3 comprimidos por día, con agua y con las comidas.",
+    howToTake: "3 comprimidos por día, con agua y con las comidas.",
     forWhom: [
-      "Quienes ya toman moringa y quieren tener para varios meses.",
+      "Quienes ya toman moringa y quieren tener para tres meses.",
       "Compartir con alguien de la casa."
     ],
     faq: [
       {
         q: "¿Cuánto dura?",
-        a: "Entre 90 y 135 días, según tomes 3 o 2 comprimidos por día. Con 2 por día, rinde más de cuatro meses."
+        a: "Cada pote trae 90 comprimidos y dura un mes con 3 por día. Los tres potes rinden 90 días."
       },
       {
         q: "¿Es el mismo producto que Moringa 400 mg?",
@@ -846,7 +844,7 @@ export const products: Product[] = [
     slug: "combo-3-meses",
     name: "Combo 3 meses",
     summary: "Dos potes de Moringa 400 mg y un pote de Golden Mix.",
-    presentation: "180 comprimidos de moringa + 90 cápsulas de Golden Mix",
+    presentation: "180 comprimidos de moringa (2 potes de 90) + 90 cápsulas de Golden Mix",
     format: "pack",
     needs: [
       "energia",
@@ -879,11 +877,11 @@ export const products: Product[] = [
       {
         ingredient: "Golden Mix (cápsula de 220 mg)",
         perUnit: "220 mg",
-        perServing: "440 a 660 mg",
-        perDay: "440 a 660 mg"
+        perServing: "220 mg",
+        perDay: "220 mg"
       }
     ],
-    servingText: "Rutina diaria de 2 comprimidos de moringa y 2 a 3 cápsulas de Golden Mix",
+    servingText: "Rutina diaria de 2 comprimidos de moringa y 1 cápsula de Golden Mix",
     compositionNotes: "Sin lactosa.",
     howToTake: "Por día, 2 comprimidos de moringa con las comidas y 1 cápsula de Golden Mix, 30 minutos antes o después de las comidas.",
     forWhom: [
@@ -903,11 +901,9 @@ export const products: Product[] = [
     related: [
       "moringa-400",
       "golden-mix-capsulas",
-      "pack-4-meses"
+      "pack-3-meses"
     ],
-    pending: [
-      "Con 2 a 3 cápsulas por día, el pote de Golden Mix del combo rinde de 30 a 45 días y la moringa 90. Definir si el combo lleva más Golden Mix o si cambia el nombre \"3 meses\"."
-    ]
+    pending: []
   },
   {
     slug: "centella-vitc",

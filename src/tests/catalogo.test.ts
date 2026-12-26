@@ -51,7 +51,7 @@ describe('catálogo', () => {
 
 describe('pedido', () => {
   const moringa = catalog.find((p) => p.slug === 'moringa-400')!
-  const pack = catalog.find((p) => p.slug === 'pack-4-meses')!
+  const pack = catalog.find((p) => p.slug === 'pack-3-meses')!
 
   it('la transferencia descuenta 5 % y redondea al peso', () => {
     expect(priceWith(24990, 'transferencia')).toBe(23741)
