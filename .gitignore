@@ -4,3 +4,4 @@ dist
 *.local
 dist-pages
 __pycache__/
+.hoja-prev.mjs

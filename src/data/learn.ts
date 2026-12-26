@@ -272,6 +272,51 @@ export const recipes: Recipe[] = [
     ],
     pendingAmount: null,
     product: "polvo-1kg"
+  },
+  {
+    slug: "limonada-moringa",
+    name: "Limonada con moringa",
+    with: "Polvo de moringa",
+    time: "5 minutos",
+    yields: "1 jarra",
+    image: "img/editorial/limonada.webp",
+    imageFocus: "50% 35%",
+    ingredients: [
+      "1 litro de agua fría",
+      "Jugo de 3 limones",
+      "1 porción de polvo de moringa (3 g)",
+      "Menta, hielo y miel a gusto"
+    ],
+    steps: [
+      "Disolvé el polvo en un poco del jugo de limón, para que no queden grumos.",
+      "Sumá el agua, la menta y la miel, y mezclá bien.",
+      "Serví con hielo y revolvé la jarra antes de cada vaso, porque el polvo se asienta."
+    ],
+    pendingAmount: null,
+    product: "polvo-40g"
+  },
+  {
+    slug: "hummus-verde",
+    name: "Hummus verde",
+    with: "Polvo de moringa",
+    time: "10 minutos",
+    yields: "1 bol",
+    image: "img/editorial/hummus.webp",
+    imageFocus: "50% 55%",
+    ingredients: [
+      "1 lata de garbanzos cocidos, escurridos",
+      "2 cucharadas de pasta de sésamo",
+      "Jugo de medio limón y 1 diente de ajo",
+      "1 porción de polvo de moringa (3 g)",
+      "Aceite de oliva, sal y comino a gusto"
+    ],
+    steps: [
+      "Procesá los garbanzos con la pasta de sésamo, el limón y el ajo.",
+      "Sumá la moringa y un chorrito de agua fría, hasta que quede cremoso.",
+      "Serví con un hilo de aceite de oliva y pan o bastones de verdura."
+    ],
+    pendingAmount: null,
+    product: "polvo-1kg"
   }
 ]
 

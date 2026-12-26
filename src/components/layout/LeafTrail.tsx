@@ -4,7 +4,7 @@ import { HojaCompuesta, type Hoja } from '@/components/ui/HojaMoringa'
 /**
  * Rama de moringa que acompaña al bajar por la página, en el margen derecho.
  * Es un SVG generado según el alto de la página: un tallo fino que ondula y, cada tanto,
- * una hoja compuesta (folíolos en pares, como la hoja real de moringa).
+ * una hoja compuesta de moringa: raquis con pinnas opuestas y folíolos ovalados en pares.
  * El tallo se va dibujando con el scroll y las hojas aparecen cuando el tallo llega a ellas.
  * Queda detrás de las secciones: las bandas con fondo la tapan y reaparece en las claras.
  * Solo en pantallas anchas (hay margen libre) y sin animación si se pide movimiento reducido.
@@ -104,7 +104,7 @@ export function LeafTrail() {
         style={largo ? { strokeDasharray: largo, strokeDashoffset: largo * (1 - avance) } : undefined}
       />
       {lista.map((h) => (
-        <HojaCompuesta key={h.y} h={h} visible={h.y < puntaY} />
+        <HojaCompuesta key={h.y} h={h} visible={h.y < puntaY} tamano={1.05} />
       ))}
     </svg>
   )

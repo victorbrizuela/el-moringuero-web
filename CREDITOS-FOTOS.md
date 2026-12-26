@@ -26,6 +26,8 @@ Los originales están en `fotos-originales/stock/` y las versiones web salen de 
 | img/editorial/mate | https://unsplash.com/ (photo-1784475844948, yerba mate en mate con bombilla) |
 | img/editorial/ensalada | https://unsplash.com/ (photo-1631311309788, ensalada con aderezo) |
 | img/editorial/chipa | https://unsplash.com/ (photo-1559141680, pastry balls on plate) |
+| img/editorial/limonada | https://unsplash.com/photos/p5EiqkBYIEE (photo-1507281549113, limonada con menta) |
+| img/editorial/hummus | https://unsplash.com/photos/-ulJ5sF0NPg (photo-1673960854897, hummus en bol) |
 | img/editorial/infusion | https://www.pexels.com/photo/37454564/ (zahara) |
 | img/editorial/hojas-calidas | https://unsplash.com/photos/ITjtJ9eWlrc |
 | img/editorial/plantin | https://unsplash.com/photos/apd-ZEL8sX4 (photo-1794113080291, planta joven de moringa) |

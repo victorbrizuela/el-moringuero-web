@@ -42,6 +42,8 @@ export interface Recipe {
   time: string
   yields: string
   image: string | null
+  /** Punto de la foto que queda a la vista cuando se recorta apaisada (object-position). Por defecto, abajo al centro. */
+  imageFocus?: string
   ingredients: string[]
   steps: string[]
   pendingAmount: string | null
