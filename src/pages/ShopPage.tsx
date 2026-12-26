@@ -15,7 +15,7 @@ import type { FormatId, LineId, NeedId } from '@/types/catalog'
  * Los filtros viven en la dirección (?linea=...&para=...&formato=...) para poder compartirlos.
  */
 export function ShopPage() {
-  usePageTitle('Tienda', 'Moringa en comprimidos, cápsulas, polvo y hoja triturada, y fórmulas con cúrcuma, magnesio, hibisco y hongos.')
+  usePageTitle('Tienda', 'Moringa en comprimidos, cápsulas, polvo y triturada, y fórmulas con cúrcuma, magnesio, hibisco y hongos.')
   const [params, setParams] = useSearchParams()
   const need = params.get('para') as NeedId | null
   const format = params.get('formato') as FormatId | null

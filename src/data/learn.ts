@@ -335,7 +335,7 @@ export const generalFaq: Faq[] = [
   },
   {
     q: "¿Comprimidos, cápsulas o polvo?",
-    a: "Los comprimidos y las cápsulas no tienen sabor y son prácticos para llevar. El polvo rinde más y se puede sumar a las comidas. La hoja triturada es para el mate y las infusiones."
+    a: "Los comprimidos y las cápsulas no tienen sabor y son prácticos para llevar. El polvo rinde más y se puede sumar a las comidas. La moringa triturada es para el mate y las infusiones."
   },
   {
     q: "¿Cómo compro?",

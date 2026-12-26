@@ -26,7 +26,7 @@ export const needs: Need[] = [
   {
     id: "cocinar",
     name: "Para cocinar",
-    description: "Polvo y hoja triturada para batidos, comidas y mate."
+    description: "Polvo y moringa triturada para batidos, comidas y mate."
   }
 ]
 
@@ -45,7 +45,7 @@ export const formats: Format[] = [
   },
   {
     id: "hoja",
-    name: "Hoja triturada"
+    name: "Triturada"
   },
   {
     id: "tintura",

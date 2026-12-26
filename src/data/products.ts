@@ -673,7 +673,7 @@ export const products: Product[] = [
     ],
     composition: [
       {
-        ingredient: "Hoja de Moringa oleifera triturada",
+        ingredient: "Moringa oleifera triturada (hojas y ramitas finas)",
         perUnit: "",
         perServing: "",
         perDay: ""
