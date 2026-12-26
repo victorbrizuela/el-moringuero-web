@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { lineOf, lineName, getProduct, relatedProducts, featuredProducts, isPurchasable, needName, formatName, doseText, supplyDaysText, displayImages } from '@/lib/catalog'
+import { lineOf, lineName, getProduct, relatedProducts, featuredProducts, isPurchasable, needName, formatName, doseText, displayImages, productFaq } from '@/lib/catalog'
 import { Gallery } from '@/components/product/Gallery'
 import { AddToCartButton } from '@/components/product/AddToCartButton'
 import { CompositionTable } from '@/components/product/CompositionTable'
@@ -42,7 +42,8 @@ export function ProductPage() {
   const moringa = hasMoringa(product)
   const ambient = product.ambientImage
   const dose = doseText(product)
-  const days = supplyDaysText(product)
+  const days = product.daysSupply ? String(product.daysSupplyMax ?? product.daysSupply) : null
+  const faq = productFaq(product)
   const countable = ['comprimido', 'cápsula', 'gota'].includes(product.unit)
   const summary = (
     <div className="grid gap-2 text-[1.05rem]">
@@ -50,7 +51,7 @@ export function ProductPage() {
       {((dose && countable) || days) && (
         <p>
           {dose && countable && <>{dose === '1' ? 'Se toma' : 'Se toman'} <strong>{dose} {dose === '1' ? product.unit : `${product.unit}s`}</strong> por día. </>}
-          {days && <>Rinde <strong>{days} días</strong>.</>}
+          {days && <>Rinde {product.daysSupplyMax ? 'hasta ' : ''}<strong>{days} días</strong>.</>}
         </p>
       )}
       {product.supplyText && !days && <p className="text-suave">{product.supplyText}</p>}
@@ -181,7 +182,7 @@ export function ProductPage() {
       <IngredientsSection product={product} />
 
       {/* Para quién es y preguntas. La foto de ambiente aparece solo si el producto tiene una propia. */}
-      {(product.forWhom.length > 0 || product.faq.length > 0) && (
+      {(product.forWhom.length > 0 || faq.length > 0) && (
         <section className={ambient ? 'grid md:grid-cols-2' : 'seccion'}>
           {ambient && (
             <div className="foto-ambiente min-h-[22rem] md:min-h-[36rem]">
@@ -197,7 +198,7 @@ export function ProductPage() {
                 ))}
               </ul>
             )}
-            {product.faq.length > 0 && <Accordion items={product.faq} firstOpen />}
+            {faq.length > 0 && <Accordion items={faq} firstOpen />}
           </div>
         </section>
       )}

@@ -22,6 +22,7 @@ export const products: Product[] = [
       "img/productos/moringa-400-3.webp"
     ],
     unit: "comprimido",
+    containers: { count: 2, units: 90, name: "pote" },
     dailyDose: 3,
     dailyDoseMin: 2,
     daysSupply: 60,
@@ -40,17 +41,13 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 2 comprimidos",
     compositionNotes: "Sin excipientes ni aditivos. Sin lactosa. Apto vegano.",
-    howToTake: "2 a 3 comprimidos por día, con agua y con las comidas. Se puede tomar de forma continua.",
+    howToTake: "2 a 3 comprimidos por día, con agua. Se puede tomar en ayunas o con las comidas, de forma continua.",
     forWhom: [
       "Sumar la hoja de moringa a tu rutina, sin percibir su sabor.",
       "Quienes prefieren un comprimido a dosificar polvo.",
       "Un aporte vegetal de vitaminas y minerales."
     ],
     faq: [
-      {
-        q: "¿Cuánto dura?",
-        a: "Entre 60 y 90 días, según tomes 3 o 2 comprimidos por día."
-      },
       {
         q: "¿Tiene sabor?",
         a: "No. Los comprimidos se tragan con agua y no dejan gusto."
@@ -88,6 +85,7 @@ export const products: Product[] = [
       "img/productos/golden-mix-capsulas-1.webp"
     ],
     unit: "cápsula",
+    containers: { count: 2, units: 90, name: "pote" },
     dailyDose: 3,
     dailyDoseMin: 2,
     daysSupply: 60,
@@ -142,10 +140,6 @@ export const products: Product[] = [
     ],
     faq: [
       {
-        q: "¿Cuánto dura?",
-        a: "Entre 60 y 90 días, según tomes 3 o 2 cápsulas por día."
-      },
-      {
         q: "¿Ayuda con la inflamación?",
         a: "Puede ayudar. En estudios con personas con dolor articular, la cúrcuma ayudó a reducir el dolor y las molestias ligadas a la inflamación. El jengibre, además, se usa tradicionalmente para aliviar dolores articulares leves."
       }
@@ -176,6 +170,7 @@ export const products: Product[] = [
       "img/productos/moringa-vitc-comprimidos-2.webp"
     ],
     unit: "comprimido",
+    containers: { count: 2, units: 90, name: "pote" },
     dailyDose: 3,
     dailyDoseMin: 2,
     daysSupply: 60,
@@ -201,17 +196,13 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 2 comprimidos (800 mg)",
     compositionNotes: "Apto vegano.",
-    howToTake: "2 a 3 comprimidos por día, con agua.",
+    howToTake: "2 a 3 comprimidos por día, con agua, en ayunas o con las comidas.",
     forWhom: [
       "Reunir moringa y vitamina C en una sola toma.",
       "Un aporte diario para las defensas.",
       "Quienes prefieren comprimidos, fáciles de llevar."
     ],
     faq: [
-      {
-        q: "¿Cuánto dura?",
-        a: "Entre 60 y 90 días, según tomes 3 o 2 comprimidos por día."
-      },
       {
         q: "¿En qué se diferencia de las cápsulas?",
         a: "Es la misma combinación. Los comprimidos vienen en dos potes de 90 y rinden de 60 a 90 días. Las cápsulas vienen en un pote de 90 que rinde de 30 a 45 días."
@@ -243,6 +234,7 @@ export const products: Product[] = [
       "img/productos/moringa-vitc-capsulas-2.webp"
     ],
     unit: "cápsula",
+    containers: { count: 1, units: 90, name: "pote" },
     dailyDose: 3,
     dailyDoseMin: 2,
     daysSupply: 30,
@@ -268,16 +260,12 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 3 cápsulas (660 mg)",
     compositionNotes: "Sin sabor.",
-    howToTake: "2 a 3 cápsulas por día, con agua.",
+    howToTake: "2 a 3 cápsulas por día, con agua, en ayunas o con las comidas.",
     forWhom: [
       "Probar la moringa con vitamina C con un solo pote.",
       "Quienes prefieren cápsulas a comprimidos."
     ],
     faq: [
-      {
-        q: "¿Cuánto dura?",
-        a: "Entre 30 y 45 días, según tomes 3 o 2 cápsulas por día."
-      },
       {
         q: "¿Tiene sabor?",
         a: "No, las cápsulas no tienen sabor."
@@ -309,6 +297,7 @@ export const products: Product[] = [
       "img/productos/curcuma-plus-2.webp"
     ],
     unit: "cápsula",
+    containers: { count: 1, units: 90, name: "pote" },
     dailyDose: 3,
     dailyDoseMin: 2,
     daysSupply: 30,
@@ -389,6 +378,7 @@ export const products: Product[] = [
       "img/productos/citrato-magnesio-1.webp"
     ],
     unit: "cápsula",
+    containers: { count: 1, units: 90, name: "pote" },
     dailyDose: 3,
     dailyDoseMin: 2,
     daysSupply: 30,
@@ -417,10 +407,6 @@ export const products: Product[] = [
       {
         q: "¿Qué es el citrato de magnesio?",
         a: "Es magnesio unido al ácido cítrico, una sal orgánica de magnesio."
-      },
-      {
-        q: "¿Cuánto dura?",
-        a: "Entre 30 y 45 días, según tomes 3 o 2 cápsulas por día."
       }
     ],
     related: [
@@ -732,6 +718,7 @@ export const products: Product[] = [
       "img/productos/golden-mix-comprimidos-2.webp"
     ],
     unit: "comprimido",
+    containers: { count: 2, units: 90, name: "frasco" },
     dailyDose: 3,
     dailyDoseMin: 2,
     daysSupply: 60,
@@ -766,7 +753,7 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 3 comprimidos (1.350 mg de activos)",
     compositionNotes: "Apto vegano.",
-    howToTake: "2 a 3 comprimidos por día con un vaso de agua.",
+    howToTake: "2 a 3 comprimidos por día con un vaso de agua, en ayunas o con las comidas.",
     forWhom: [
       "Quienes ya toman Golden Mix y prefieren comprimidos.",
       "Más cúrcuma por toma."
@@ -802,6 +789,7 @@ export const products: Product[] = [
       "img/productos/pack-3-meses-1.webp"
     ],
     unit: "comprimido",
+    containers: { count: 3, units: 90, name: "pote" },
     dailyDose: 3,
     daysSupply: 90,
     supplyText: "270 comprimidos, 3 por día, 90 días",
@@ -818,7 +806,7 @@ export const products: Product[] = [
     ],
     servingText: "Porción de 3 comprimidos",
     compositionNotes: "Sin excipientes ni aditivos. Sin lactosa. Apto vegano.",
-    howToTake: "3 comprimidos por día, con agua y con las comidas.",
+    howToTake: "3 comprimidos por día, con agua, en ayunas o con las comidas.",
     forWhom: [
       "Quienes ya toman moringa y quieren tener para tres meses.",
       "Compartir con alguien de la casa."

@@ -1,7 +1,7 @@
 import { products } from '@/data/products'
 import { needs, formats, lines } from '@/data/taxonomy'
 import { ingredients } from '@/data/ingredients'
-import type { FormatId, LineId, NeedId, Product } from '@/types/catalog'
+import type { Faq, FormatId, LineId, NeedId, Product } from '@/types/catalog'
 
 export const catalog = products
 
@@ -64,10 +64,47 @@ export function doseText(p: Product) {
   return p.dailyDoseMin ? `${p.dailyDoseMin} a ${p.dailyDose}` : String(p.dailyDose)
 }
 
-/** "60" o "60 a 90" */
-export function supplyDaysText(p: Product) {
-  if (!p.daysSupply) return null
-  return p.daysSupplyMax ? `${p.daysSupply} a ${p.daysSupplyMax}` : String(p.daysSupply)
+const plural = (n: number, w: string) => (n === 1 ? w : w.endsWith('n') ? `${w.slice(0, -2)}ones` : `${w}s`)
+
+/**
+ * Preguntas de dosis que se arman solas a partir de la dosis y los envases:
+ * cuánto dura el pote tomando 2 o 3 por día, y cómo conviene empezar.
+ * Van antes de las preguntas propias del producto.
+ */
+export function doseFaq(p: Product): Faq[] {
+  const c = p.containers
+  if (!c || !p.dailyDose) return []
+  const doses = p.dailyDoseMin ? [p.dailyDoseMin, p.dailyDose] : [p.dailyDose]
+  const u = plural(c.units, p.unit)
+  const out: Faq[] = []
+  if (p.dailyDoseMin) {
+    const one = doses.map((d) => `tomando ${d} por día dura ${Math.round(c.units / d)} días`)
+    let a = `${c.count === 1 ? `El ${c.name}` : `Cada ${c.name}`} trae ${c.units} ${u}. ${cap(one[0])} y ${one[1].replace(' dura ', ', ')}.`
+    if (c.count > 1) {
+      const all = doses.map((d) => Math.round((c.units * c.count) / d))
+      a += ` Los ${numero[c.count] ?? c.count} ${c.name}s rinden ${all[0]} días con ${doses[0]} por día y ${all[1]} días con ${doses[1]}.`
+    }
+    out.push({ q: `¿Cuánto dura el ${c.name}?`, a })
+  }
+  const top = p.dailyDose
+  out.push({
+    q: '¿Cómo conviene empezar?',
+    a: top === 3 && p.dailyDoseMin === 2
+      ? `Empezá con 1 ${p.unit} por día. Después pasá a 2 y, si querés, a 3.`
+      : `Empezá con 1 ${p.unit} por día y subí de a poco hasta ${top}.`,
+  })
+  return out
+}
+
+const numero: Record<number, string> = { 2: 'dos', 3: 'tres', 4: 'cuatro' }
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
+
+/** Todas las preguntas de la ficha: las de dosis primero. */
+export function productFaq(p: Product): Faq[] {
+  const dose = doseFaq(p)
+  const start = dose.filter((f) => f.q === '¿Cómo conviene empezar?')
+  const duration = [...dose.filter((f) => !start.includes(f)), ...p.faq.filter((f) => f.q.startsWith('¿Cuánto'))]
+  return [...duration, ...start, ...p.faq.filter((f) => !duration.includes(f))]
 }
 
 export function needName(id: NeedId) {

@@ -51,6 +51,8 @@ export interface Product {
   /** Foto de ambiente (el producto en una escena). Si falta, la ficha usa una foto del campo. */
   ambientImage?: string
   unit: string
+  /** Cuántos envases trae y cuántas unidades tiene cada uno. Con esto la ficha arma la pregunta de cuánto dura el pote. */
+  containers?: { count: number; units: number; name: 'pote' | 'frasco' }
   /** Dosis diaria. Si la dosis es un rango (por ejemplo 2 a 3), acá va la mayor y en dailyDoseMin la menor. */
   dailyDose: number | null
   dailyDoseMin?: number
