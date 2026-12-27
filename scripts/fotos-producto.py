@@ -127,6 +127,23 @@ def sombra(alfa_producto: Image.Image, caja_en_lienzo) -> Image.Image:
     return tinte
 
 
+MAESTROS = Path("fotos-originales/maestros")  # copia sin pérdida de cada portada (no va al repo)
+
+
+def guardar(lienzo: Image.Image, destino: Path) -> None:
+    """Guarda la foto en WebP de alta calidad (1200 y 600 px) y una copia PNG sin pérdida.
+
+    Todo lo que se arma encima de una portada (las fotos con ingredientes) sale de esa copia PNG,
+    nunca del WebP: si no, cada vuelta comprime de nuevo una imagen ya comprimida y la etiqueta
+    pierde nitidez.
+    """
+    MAESTROS.mkdir(parents=True, exist_ok=True)
+    lienzo.save(MAESTROS / f"{destino.stem}.png")
+    lienzo.save(destino, "WEBP", quality=93, alpha_quality=100, method=6)
+    chica = lienzo.resize((CHICA, CHICA), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=0.6, percent=60, threshold=2))
+    chica.save(destino.with_name(f"{destino.stem}-{CHICA}.webp"), "WEBP", quality=92, alpha_quality=100, method=6)
+
+
 def preparar(origen: Path, destino: Path):
     img = Image.open(origen)
     tiene_alfa = "A" in img.getbands() and img.getchannel("A").getextrema()[0] < 250
@@ -149,10 +166,7 @@ def preparar(origen: Path, destino: Path):
     lienzo.alpha_composite(producto, (x, y))
 
     destino.parent.mkdir(parents=True, exist_ok=True)
-    lienzo.save(destino, "WEBP", quality=82, alpha_quality=100, method=6)
-    lienzo.resize((CHICA, CHICA), Image.LANCZOS).save(
-        destino.with_name(f"{destino.stem}-{CHICA}.webp"), "WEBP", quality=80, alpha_quality=100, method=6
-    )
+    guardar(lienzo, destino)
     return "recortada" if tiene_alfa else "fondo blanco quitado", producto.size
 
 

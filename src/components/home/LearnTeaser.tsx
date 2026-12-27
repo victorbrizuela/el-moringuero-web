@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { article, recipes } from '@/data/learn'
+import { recipes } from '@/data/learn'
 import { EditorialSplit } from './EditorialSplit'
 
 /** Notas y recetas: foto a un lado y, al otro, la nota principal y tres recetas en lista. */
@@ -9,11 +9,11 @@ export function LearnTeaser() {
       image="img/editorial/infusion.webp"
       alt="Una taza de vidrio con infusión de hojas, sobre una mesa de madera al sol"
       eyebrow="Notas y recetas"
-      title="Moringa en el mate, el batido y la ensalada"
+      title="Una cucharadita, muchas formas"
       cta={{ to: '/recetas', label: 'Ver todas las recetas' }}
       flip
     >
-      <p>{article.lead}</p>
+      <p>Batidos, infusiones y platos de todos los días a los que se suma la hoja en polvo.</p>
       <ul className="grid divide-y divide-tinta/20 border-y border-tinta/20 text-tinta">
         {recipes.slice(0, 3).map((r) => (
           <li key={r.slug}>

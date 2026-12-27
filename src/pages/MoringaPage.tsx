@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { article, leafNutrients } from '@/data/learn'
+import { article } from '@/data/learn'
+import { GramoPorGramo } from '@/components/moringa/GramoPorGramo'
 import { asset, srcSet } from '@/lib/asset'
 import { Icon } from '@/components/ui/Icon'
 import { Reveal } from '@/components/ui/Reveal'
@@ -88,50 +89,11 @@ function ArticleSection() {
                 <p className={`text-[1.1rem] leading-[1.75] text-tinta/85 ${i === 0 ? 'primera-letra' : ''}`}>{b.text}</p>
                 {b.source && <p className="text-[0.82rem] text-suave">Fuente: <a href={b.source.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-tinta">{b.source.label}</a></p>}
               </Reveal>
-              {i === 2 && <LeafNutrients />}
+              {i === 2 && <GramoPorGramo />}
             </Fragment>
           ))}
         </div>
       </div>
     </article>
-  )
-}
-
-/** Lo que aporta la hoja seca cada 100 g: la hoja en el centro y los nutrientes alrededor. */
-function LeafNutrients() {
-  const n = leafNutrients.items.length
-  return (
-    <Reveal as="figure" className="grid gap-6 rounded-[var(--radius-tile)] bg-arena p-6 md:p-10">
-      <figcaption className="grid gap-1">
-        <p className="rotulo">Gramo por gramo</p>
-        <p className="titulo-sm">Lo que aporta la hoja seca, cada 100 g</p>
-      </figcaption>
-      {/* En compu, los nutrientes rodean la foto de la hoja. En el celular, van en dos columnas. */}
-      <div className="relative mx-auto hidden aspect-square w-full max-w-[34rem] md:block">
-        <div className="absolute inset-[27%] overflow-hidden rounded-full border-4 border-papel shadow-[0_10px_30px_-12px_rgba(40,40,30,.45)]">
-          <img src={asset('img/editorial/hojas-sol.webp')} srcSet={srcSet('img/editorial/hojas-sol.webp')} sizes="18rem" alt="Hojas de moringa" loading="lazy" className="size-full object-cover" />
-        </div>
-        {leafNutrients.items.map((it, i) => {
-          const ang = (i / n) * 2 * Math.PI - Math.PI / 2
-          return (
-            <div key={it.name} className="absolute grid w-[9.5rem] -translate-x-1/2 -translate-y-1/2 justify-items-center gap-0.5 text-center" style={{ left: `${50 + 40 * Math.cos(ang)}%`, top: `${50 + 40 * Math.sin(ang)}%` }}>
-              <span className="font-serif text-[1.7rem] leading-none text-verde-oscuro">{it.value}</span>
-              <span className="text-[.8rem] font-bold tracking-[.12em] uppercase">{it.name}</span>
-              <span className="text-[.8rem] leading-snug text-suave">{it.note}</span>
-            </div>
-          )
-        })}
-      </div>
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-5 md:hidden">
-        {leafNutrients.items.map((it) => (
-          <li key={it.name} className="grid gap-0.5">
-            <span className="font-serif text-[1.5rem] leading-none text-verde-oscuro">{it.value}</span>
-            <span className="text-[.75rem] font-bold tracking-[.12em] uppercase">{it.name}</span>
-            <span className="text-[.8rem] leading-snug text-suave">{it.note}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="text-[0.82rem] text-suave">Valores medidos en hoja seca de moringa. Fuente: <a href={leafNutrients.source.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-tinta">{leafNutrients.source.label}</a></p>
-    </Reveal>
   )
 }

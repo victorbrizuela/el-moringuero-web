@@ -16,10 +16,16 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).parent))
 from collage import ML, ingredientes, pote, ubicar_frascos  # noqa: E402
+
+import importlib.util  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("fotos_producto", Path(__file__).parent / "fotos-producto.py")
+_fp = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_fp)
+guardar = _fp.guardar  # mismo formato y calidad que las portadas
 
 SALIDA = Path("public/img/productos")
 
@@ -57,9 +63,9 @@ TALLOS = {
     "rosella": ((0.82, 0.99), -105),  # foto de Victor (fotos-originales/stock/rosella-victor.png)
 }
 MANUALES = {
-    "hibiscus-1": [("rosella", 0.50, -132, 0.74, -0.04), ("rosella:espejo", 0.52, -48, 0.56, 0.04),
-                   ("hojas-te", 0.80, 12, 0.30, 0.08), ("hojas-te:espejo", 0.84, 196, 0.26, -0.08),
-                   ("hexagono-zn", 0.66, 0, 0.22, 0.40)],
+    # Como Cúrcuma Plus: un elemento grande en cada esquina, asomando desde atrás del frasco.
+    "hibiscus-1": [("rosella-a", 0.30, -14, 0.44, -0.28), ("hojas-te", 0.30, 0, 0.38, 0.22),
+                   ("rosella-c", 0.76, 8, 0.40, -0.29), ("hexagono-zn", 0.74, 0, 0.27, 0.28)],
     "moringa-magnesio-1": [("rama-moringa", 0.40, -42, 0.68, 0.06), ("hexagono-mg", 0.48, 0, 0.34, -0.40), ("hexagono-mg", 0.80, 0, 0.18, -0.31)],
     "citrato-magnesio-1": [("hexagono-mg-celeste", 0.45, 0, 0.34, -0.38), ("hexagono-mg-celeste", 0.70, 0, 0.22, 0.37), ("hexagono-mg-celeste", 0.30, 0, 0.14, 0.33)],
     "polvo-40g-1": [("rama-moringa", 0.34, -40, 0.66, 0.06), ("rama-moringa:espejo", 0.58, -150, 0.52, -0.06)],
@@ -68,7 +74,7 @@ MANUALES = {
 
 
 def escena_manual(portada: str, lista) -> Image.Image:
-    base = Image.open(SALIDA / f"{portada}.webp").convert("RGBA")
+    base = cargar_portada(portada)
     x0, y0, w, h = cajas_grupo(base)
     eje = x0 + w / 2
     lienzo = Image.new("RGBA", base.size, (0, 0, 0, 0))
@@ -78,10 +84,17 @@ def escena_manual(portada: str, lista) -> Image.Image:
             continue
         el = Image.open(ELEMENTOS / f"{nombre}.png").convert("RGBA")
         eh = round(largo * h); ew = round(el.width * eh / el.height)
+        agranda = eh > el.height * 1.3
         el = el.resize((ew, eh), Image.LANCZOS)
+        if agranda:  # recortes chicos: se agrandan y se les devuelve algo de nitidez
+            el = el.filter(ImageFilter.UnsharpMask(radius=1.2, percent=70, threshold=2))
         px, py = eje + ax * h, y0 + ay * h
-        if nombre not in TALLOS:  # hexágonos: derechos y centrados en el punto
-            lienzo.paste(el, (round(px - ew / 2), round(py - eh / 2)), el)
+        if nombre not in TALLOS:  # sin tallo: centrado en el punto, girado lo que diga el ángulo
+            if mod == "espejo":
+                el = el.transpose(Image.FLIP_LEFT_RIGHT)
+            if angulo:
+                el = el.rotate(-angulo, resample=Image.BICUBIC, expand=True)
+            lienzo.paste(el, (round(px - el.width / 2), round(py - el.height / 2)), el)
             continue
         (bx, by), natural = TALLOS[nombre]
         if mod == "espejo":
@@ -98,6 +111,14 @@ def escena_manual(portada: str, lista) -> Image.Image:
     lienzo = suavizar_bordes(lienzo)
     lienzo.alpha_composite(base)
     return lienzo
+
+
+def cargar_portada(nombre: str) -> Image.Image:
+    """La portada sin pérdida (fotos-originales/maestros, la deja fotos-producto.py)."""
+    maestro = Path("fotos-originales/maestros") / f"{nombre}.png"
+    if not maestro.exists():
+        raise SystemExit(f"Falta {maestro}: correr antes scripts/fotos-producto.py")
+    return Image.open(maestro).convert("RGBA")
 
 
 def cajas_grupo(img: Image.Image):
@@ -162,7 +183,7 @@ def suavizar_bordes(img: Image.Image, ancho: int = 60) -> Image.Image:
 
 
 def escena(portada: str, collage: str, frasco_png: str, n: int, ref, ajustes: dict) -> Image.Image:
-    base = Image.open(SALIDA / f"{portada}.webp").convert("RGBA")
+    base = cargar_portada(portada)
     col = Image.open(ML / collage)
     frasco = pote(frasco_png)
     cajas_c = ubicar_frascos(col, frasco, n)
@@ -213,16 +234,14 @@ def main() -> None:
             continue
         img = escena(portada, *resto)
         nombre = portada.removesuffix("-1").removesuffix("-2") + "-escena"
-        img.save(SALIDA / f"{nombre}.webp", quality=88)
-        img.resize((600, 600), Image.LANCZOS).save(SALIDA / f"{nombre}-600.webp", quality=86)
+        guardar(img, SALIDA / f"{nombre}.webp")
         print(nombre)
     for portada, lista in MANUALES.items():
         if solo and not any(portada.startswith(x) for x in solo):
             continue
         img = escena_manual(portada, lista)
         nombre = portada.removesuffix("-1") + "-escena"
-        img.save(SALIDA / f"{nombre}.webp", quality=88)
-        img.resize((600, 600), Image.LANCZOS).save(SALIDA / f"{nombre}-600.webp", quality=86)
+        guardar(img, SALIDA / f"{nombre}.webp")
         print(nombre)
 
 

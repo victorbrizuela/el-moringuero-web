@@ -58,6 +58,22 @@ export const leafNutrients = {
   ],
 }
 
+/**
+ * Comparaciones "gramo por gramo" de la hoja seca. SIN VERIFICAR: son las que circulan desde
+ * Fuglie (2001) y se repiten sin una fuente primaria a mano. Se muestran marcadas como a verificar
+ * hasta reemplazarlas por cuentas propias con tablas de composición (USDA, ARGENFOODS).
+ */
+export const leafComparisons = {
+  verified: false,
+  items: [
+    { times: 17, nutrient: "Calcio", food: "Leche", against: "que la leche", image: "img/comparacion/leche.webp" },
+    { times: 25, nutrient: "Hierro", food: "Espinaca", against: "que la espinaca", image: "img/comparacion/espinaca.webp" },
+    { times: 15, nutrient: "Potasio", food: "Banana", against: "que la banana", image: "img/comparacion/banana.webp" },
+    { times: 10, nutrient: "Vitamina A", food: "Zanahoria", against: "que la zanahoria", image: "img/comparacion/zanahoria.webp" },
+    { times: 9, nutrient: "Proteína", food: "Yogur", against: "que el yogur", image: "img/comparacion/yogur.webp" },
+  ],
+}
+
 export const ingredients: Ingredient[] = [
   {
     id: "moringa",
