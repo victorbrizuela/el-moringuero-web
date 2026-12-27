@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { formatPrice } from '@/lib/format'
-import { fecha, panel, type PedidoPanel } from '@/lib/pedidos'
+import { fecha, panel, subirFactura, type PedidoPanel } from '@/lib/pedidos'
 import { usePageTitle } from '@/lib/usePageTitle'
 
 const campo = 'min-h-11 w-full rounded-[var(--radius-tile)] border border-linea bg-fondo px-3 text-[0.95rem] outline-none focus:border-tinta/60'
@@ -28,6 +28,15 @@ export function PanelPage() {
     const r = await panel(clave, { numero, ...datos })
     const d = await r.json().catch(() => ({}))
     if (!r.ok) { setError(d.error || 'No se pudo guardar.'); return }
+    setPedidos((ps) => ps?.map((p) => (p.numero === numero ? d : p)) ?? null)
+  }
+
+  async function factura(numero: string, archivo: File | undefined) {
+    if (!archivo) return
+    setError('')
+    const r = await subirFactura(clave, numero, archivo)
+    const d = await r.json().catch(() => ({}))
+    if (!r.ok) { setError(d.error || 'No se pudo subir la factura.'); return }
     setPedidos((ps) => ps?.map((p) => (p.numero === numero ? d : p)) ?? null)
   }
 
@@ -73,10 +82,13 @@ export function PanelPage() {
             <div className="grid content-start gap-2 text-[0.95rem]">
               <p className="flex flex-wrap gap-x-3"><span className="font-bold">{p.numero}</span><span className="text-suave">{fecha(p.creado)}</span><span>{p.pago === 'transferencia' ? 'Transferencia' : 'Mercado Pago'}</span><span className="cifra font-bold">{formatPrice(p.total)}</span></p>
               <p>{p.lineas.map((l) => `${l.cantidad} x ${l.nombre}`).join(' · ')}</p>
-              <p>{p.comprador.nombre} · DNI/CUIT {(p.comprador as { documento?: string }).documento || 'sin dato'} · <a className="enlace" href={`mailto:${p.comprador.email}`}>{p.comprador.email}</a> · <a className="enlace" href={`https://wa.me/${p.comprador.telefono.replace(/\D/g, '').replace(/^0/, '').replace(/^(?!54)/, '549')}`} target="_blank" rel="noopener">{p.comprador.telefono}</a></p>
+              <p>{p.comprador.nombre} · DNI/CUIT {p.comprador.documento || 'sin dato'} · <a className="enlace" href={`mailto:${p.comprador.email}`}>{p.comprador.email}</a> · <a className="enlace" href={`https://wa.me/${p.comprador.telefono.replace(/\D/g, '').replace(/^0/, '').replace(/^(?!54)/, '549')}`} target="_blank" rel="noopener">{p.comprador.telefono}</a></p>
               <p className="text-suave">{p.entrega.tipo === 'retiro' ? 'Retira en Posadas' : `${p.entrega.direccion}, ${p.entrega.ciudad}, ${p.entrega.provinciaNombre || p.entrega.provincia} (${p.entrega.cp})`}</p>
-              {(p.comprobantes || []).length > 0 && (
-                <p className="flex flex-wrap gap-2">{p.comprobantes!.map((c, i) => <button key={c} type="button" onClick={() => verArchivo(c)} className="chip">Comprobante {i + 1}</button>)}</p>
+              {((p.comprobantes || []).length > 0 || (p.facturas || []).length > 0) && (
+                <p className="flex flex-wrap gap-2">
+                  {(p.comprobantes || []).map((c, i) => <button key={c} type="button" onClick={() => verArchivo(c)} className="chip">Comprobante {i + 1}</button>)}
+                  {(p.facturas || []).map((c, i) => <button key={c} type="button" onClick={() => verArchivo(c)} className="chip">Factura {i + 1}</button>)}
+                </p>
               )}
             </div>
             <div className="grid content-start gap-2">
@@ -84,6 +96,10 @@ export function PanelPage() {
                 {Object.entries(estados).map(([id, t]) => <option key={id} value={id}>{t}</option>)}
               </select>
               <input defaultValue={p.seguimiento || ''} placeholder="Número de seguimiento" onBlur={(e) => e.target.value !== (p.seguimiento || '') && cambiar(p.numero, { seguimiento: e.target.value })} className={campo} aria-label={`Seguimiento del pedido ${p.numero}`} />
+              <label className="btn btn-contorno cursor-pointer text-[0.8rem]">
+                {(p.facturas || []).length ? 'Adjuntar otra factura' : 'Adjuntar factura'}
+                <input type="file" accept="application/pdf,image/*" className="sr-only" onChange={(e) => factura(p.numero, e.currentTarget.files?.[0])} />
+              </label>
               <input defaultValue={p.notaInterna || ''} placeholder="Nota interna" onBlur={(e) => e.target.value !== (p.notaInterna || '') && cambiar(p.numero, { nota: e.target.value })} className={campo} aria-label={`Nota del pedido ${p.numero}`} />
             </div>
           </li>

@@ -1,9 +1,10 @@
 /**
  * Mis pedidos, para el comprador, sin cuenta: entra con el número de pedido y el correo con que compró.
  * POST { numero, email } → el pedido (vista del comprador) o 404.
+ * POST { numero, email, archivo } → descarga una factura de ese pedido.
  * PUT con el archivo en el cuerpo y los encabezados x-numero, x-email y content-type → guarda el comprobante.
  */
-import { disponible, guardar, guardarComprobante, leer, vistaComprador } from './_pedidos.js'
+import { disponible, guardar, guardarArchivo, leer, leerArchivo, vistaComprador } from './_pedidos.js'
 import { avisar } from './_aviso.js'
 import { sinCache } from './_pedido.js'
 
@@ -41,6 +42,16 @@ export default async function handler(req, res) {
         res.status(404).json({ error: 'No encontramos un pedido con ese número y ese correo.' })
         return
       }
+      if (cuerpo.archivo) {
+        const a = (p.facturas || []).includes(cuerpo.archivo) ? await leerArchivo(cuerpo.archivo, p.numero) : null
+        if (!a) {
+          res.status(404).json({ error: 'No encontramos la factura.' })
+          return
+        }
+        res.setHeader('Content-Type', a.tipo)
+        res.status(200).send(a.datos)
+        return
+      }
       res.status(200).json(vistaComprador(p))
       return
     }
@@ -51,14 +62,12 @@ export default async function handler(req, res) {
         return
       }
       const datos = await leerCuerpo(req)
-      const archivo = await guardarComprobante(p.numero, String(req.headers['content-type'] || '').split(';')[0], datos)
+      const archivo = await guardarArchivo(p.numero, 'comprobante', String(req.headers['content-type'] || '').split(';')[0], datos)
       if (!archivo) {
         res.status(400).json({ error: 'Subí una foto o un PDF de hasta 4 MB.' })
         return
       }
-      const cambios = { comprobantes: [...(p.comprobantes || []), archivo] }
-      if (p.estado === 'esperando-transferencia') cambios.estado = 'comprobante-recibido'
-      const nuevo = await guardar(p, cambios)
+      const nuevo = await guardar(p, p.estado === 'esperando-transferencia' ? { estado: 'comprobante-recibido' } : {})
       await avisar(`Comprobante del pedido ${p.numero}`, `El comprador subió el comprobante del pedido ${p.numero}. Lo ves en el panel de pedidos.`)
       res.status(200).json(vistaComprador(nuevo || p))
       return

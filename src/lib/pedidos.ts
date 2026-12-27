@@ -15,12 +15,14 @@ export interface PedidoComprador {
   entrega: { tipo: 'retiro' } | { tipo: 'envio'; direccion?: string; ciudad?: string }
   seguimiento: string
   comprobantes: number
+  facturas: string[]
   historial: { estado: string; fecha: string }[]
 }
-export interface PedidoPanel extends Omit<PedidoComprador, 'estadoTexto' | 'comprobantes' | 'historial' | 'entrega'> {
-  comprador: { nombre: string; email: string; telefono: string }
+export interface PedidoPanel extends Omit<PedidoComprador, 'estadoTexto' | 'comprobantes' | 'facturas' | 'historial' | 'entrega'> {
+  comprador: { nombre: string; email: string; telefono: string; documento?: string }
   entrega: { tipo: 'retiro' } | { tipo: 'envio'; direccion: string; ciudad: string; provinciaNombre?: string; provincia: string; cp: string }
   comprobantes?: string[]
+  facturas?: string[]
   historial?: { estado: string; fecha: string }[]
   notaInterna?: string
   pagoId?: string
@@ -40,6 +42,12 @@ export const buscarPedido = (numero: string, email: string) =>
 
 export const subirComprobante = (numero: string, email: string, archivo: File) =>
   fetch('/api/mi-pedido', { method: 'PUT', headers: { 'Content-Type': archivo.type, 'x-numero': numero, 'x-email': email }, body: archivo }).then((r) => json<PedidoComprador>(r))
+
+export const descargarFactura = (numero: string, email: string, archivo: string) =>
+  fetch('/api/mi-pedido', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ numero, email, archivo }) })
+
+export const subirFactura = (clave: string, numero: string, archivo: File) =>
+  fetch('/api/panel', { method: 'PUT', headers: { 'Content-Type': archivo.type, 'x-clave': clave, 'x-numero': numero, 'x-nombre': encodeURIComponent(archivo.name) }, body: archivo })
 
 export const panel = (clave: string, datos: Record<string, string> = {}) =>
   fetch('/api/panel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ clave, ...datos }) })

@@ -108,3 +108,9 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 - Mg de vitamina C de Moringa + Vitamina C.
 - Mg de zinc y de té verde del Hibiscus Complex.
 - Mg de cúrcuma y de jengibre del Golden Mix en cápsulas.
+
+
+## Base de pedidos (Supabase)
+- Proyecto el-moringuero (gratis, aparte de Marcha). Tablas pedidos, pedido_eventos, pedido_archivos con RLS y bucket privado documentos.
+- En Vercel: SUPABASE_SECRET_KEY (Supabase > Project Settings > API Keys > Secret keys) y PANEL_CLAVE (10 caracteres o más). Sin la clave secreta los pedidos no se guardan, pero el sitio sigue vendiendo.
+- Etapa 2: cuentas de clientes y puntos. Etapa 3: factura electrónica de ARCA.

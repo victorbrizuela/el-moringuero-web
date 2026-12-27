@@ -1,11 +1,14 @@
 /**
- * Pedidos guardados en un almacén privado de Vercel Blob (Storage > Blob, acceso Private, conectado al proyecto).
- * Con el almacén conectado Vercel carga BLOB_STORE_ID (y el token OIDC) solo; sin almacén, nada se guarda
- * y el sitio sigue funcionando igual (aviso por correo y pedido en Mercado Pago).
+ * Pedidos guardados en Supabase (proyecto el-moringuero): tablas pedidos, pedido_eventos y pedido_archivos,
+ * y el bucket privado "documentos" para comprobantes y facturas.
  *
- * Cada pedido es pedidos/<numero>.json. Los comprobantes van en comprobantes/<numero>/<fecha>.<ext>.
+ * Variables en Vercel:
+ *   SUPABASE_URL           https://dftwjgcxceovnesuwphf.supabase.co (no es secreta; si falta se usa esta)
+ *   SUPABASE_SECRET_KEY    clave secreta del proyecto (Supabase > Project Settings > API Keys > Secret keys)
+ * Sin la clave secreta nada se guarda y el sitio sigue funcionando igual (aviso por correo y pedido en Mercado Pago).
+ * Las tablas tienen RLS sin políticas: el navegador no puede leerlas, solo este servidor.
  */
-import { get, list, put } from '@vercel/blob'
+import { createClient } from '@supabase/supabase-js'
 
 export const ESTADOS = {
   'esperando-transferencia': 'Esperando la transferencia',
@@ -19,34 +22,91 @@ export const ESTADOS = {
   cancelado: 'Cancelado',
 }
 
-export const disponible = () => Boolean(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN)
-const ruta = (numero) => `pedidos/${numero}.json`
+const URL_POR_DEFECTO = 'https://dftwjgcxceovnesuwphf.supabase.co'
+const BUCKET = 'documentos'
+let cliente = null
+
+export const disponible = () => Boolean(process.env.SUPABASE_SECRET_KEY)
+function db() {
+  if (!cliente) cliente = createClient(process.env.SUPABASE_URL || URL_POR_DEFECTO, process.env.SUPABASE_SECRET_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
+  return cliente
+}
 const numeroValido = (n) => /^EM-\d{6}-[A-Z0-9]{4}$/.test(String(n || ''))
 
-async function leerJson(pathname) {
-  const r = await get(pathname, { access: 'private', useCache: false })
-  if (!r || r.statusCode !== 200) return null
-  return JSON.parse(await new Response(r.stream).text())
+/** Fila de la base → objeto del sitio (mismos nombres que arma _pedido.js). */
+function aPedido(f, eventos = [], archivos = []) {
+  return {
+    numero: f.numero,
+    creado: f.creado,
+    actualizado: f.actualizado,
+    estado: f.estado,
+    pago: f.pago,
+    comprador: f.comprador,
+    entrega: f.entrega,
+    lineas: f.lineas,
+    subtotal: f.subtotal,
+    descuento: f.descuento,
+    envio: f.envio,
+    total: f.total,
+    seguimiento: f.seguimiento,
+    notaInterna: f.nota_interna,
+    pagoId: f.pago_id,
+    historial: eventos.map((e) => ({ estado: e.estado, fecha: e.fecha, ...(e.nota ? { nota: e.nota } : {}) })),
+    comprobantes: archivos.filter((a) => a.tipo === 'comprobante').map((a) => a.ruta),
+    facturas: archivos.filter((a) => a.tipo === 'factura').map((a) => a.ruta),
+  }
+}
+
+async function completar(filas) {
+  if (!filas.length) return []
+  const numeros = filas.map((f) => f.numero)
+  const [{ data: ev }, { data: ar }] = await Promise.all([
+    db().from('pedido_eventos').select('numero, estado, nota, fecha').in('numero', numeros).order('fecha'),
+    db().from('pedido_archivos').select('numero, tipo, ruta').in('numero', numeros).order('creado'),
+  ])
+  return filas.map((f) => aPedido(f, (ev || []).filter((e) => e.numero === f.numero), (ar || []).filter((a) => a.numero === f.numero)))
 }
 
 export async function leer(numero) {
   if (!disponible() || !numeroValido(numero)) return null
   try {
-    return await leerJson(ruta(numero))
+    const { data } = await db().from('pedidos').select('*').eq('numero', numero).maybeSingle()
+    return data ? (await completar([data]))[0] : null
   } catch {
     return null
   }
 }
 
-/** Guarda el pedido; si ya existe, mezcla los cambios y suma una línea al historial. Nunca tira error. */
+/** Crea el pedido o le aplica cambios (estado, seguimiento, nota, pagoId). Suma el cambio de estado al historial. Nunca tira error. */
 export async function guardar(pedido, cambios = {}, nota) {
   if (!disponible() || !numeroValido(pedido?.numero)) return null
   try {
-    const previo = (await leer(pedido.numero)) || { ...pedido, creado: new Date().toISOString(), historial: [] }
-    const nuevo = { ...previo, ...cambios, actualizado: new Date().toISOString() }
-    if (cambios.estado && cambios.estado !== previo.estado) nuevo.historial = [...(previo.historial || []), { estado: cambios.estado, fecha: nuevo.actualizado, ...(nota ? { nota } : {}) }]
-    await put(ruta(pedido.numero), JSON.stringify(nuevo), { access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60 })
-    return nuevo
+    const previo = await leer(pedido.numero)
+    if (!previo) {
+      const { error } = await db().from('pedidos').insert({
+        numero: pedido.numero,
+        estado: cambios.estado || 'esperando-pago',
+        pago: pedido.pago,
+        comprador: pedido.comprador,
+        entrega: pedido.entrega,
+        lineas: pedido.lineas,
+        subtotal: pedido.subtotal,
+        descuento: pedido.descuento,
+        envio: pedido.envio,
+        total: pedido.total,
+      })
+      if (error) return null
+      await db().from('pedido_eventos').insert({ numero: pedido.numero, estado: cambios.estado || 'esperando-pago', nota: nota || null })
+      return leer(pedido.numero)
+    }
+    const fila = {}
+    if (cambios.estado) fila.estado = cambios.estado
+    if (typeof cambios.seguimiento === 'string') fila.seguimiento = cambios.seguimiento
+    if (typeof cambios.notaInterna === 'string') fila.nota_interna = cambios.notaInterna
+    if (cambios.pagoId) fila.pago_id = cambios.pagoId
+    if (Object.keys(fila).length) await db().from('pedidos').update(fila).eq('numero', pedido.numero)
+    if (cambios.estado && cambios.estado !== previo.estado) await db().from('pedido_eventos').insert({ numero: pedido.numero, estado: cambios.estado, nota: nota || null })
+    return leer(pedido.numero)
   } catch {
     return null
   }
@@ -54,30 +114,33 @@ export async function guardar(pedido, cambios = {}, nota) {
 
 export async function listar(limite = 200) {
   if (!disponible()) return []
-  const { blobs } = await list({ prefix: 'pedidos/', limit: 1000 })
-  const recientes = blobs.sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt)).slice(0, limite)
-  const pedidos = await Promise.all(recientes.map((b) => leerJson(b.pathname).catch(() => null)))
-  return pedidos.filter(Boolean)
+  const { data } = await db().from('pedidos').select('*').order('creado', { ascending: false }).limit(limite)
+  return completar(data || [])
 }
 
 const TIPOS = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/heic': 'heic', 'application/pdf': 'pdf' }
 
-/** Guarda un comprobante (imagen o PDF, hasta 4 MB) y devuelve su ruta. */
-export async function guardarComprobante(numero, tipo, datos) {
-  const ext = TIPOS[tipo]
-  if (!disponible() || !numeroValido(numero) || !ext || !datos?.length || datos.length > 4 * 1024 * 1024) return null
-  const pathname = `comprobantes/${numero}/${Date.now()}.${ext}`
-  await put(pathname, datos, { access: 'private', contentType: tipo, addRandomSuffix: false })
-  return pathname
+/** Guarda un comprobante o una factura (imagen o PDF, hasta 4 MB) y devuelve su ruta. */
+export async function guardarArchivo(numero, tipo, contentType, datos, nombre) {
+  const ext = TIPOS[contentType]
+  if (!disponible() || !numeroValido(numero) || !['comprobante', 'factura'].includes(tipo) || !ext || !datos?.length || datos.length > 4 * 1024 * 1024) return null
+  const ruta = `${numero}/${tipo}-${Date.now()}.${ext}`
+  const { error } = await db().storage.from(BUCKET).upload(ruta, datos, { contentType, upsert: false })
+  if (error) return null
+  await db().from('pedido_archivos').insert({ numero, tipo, ruta, nombre: nombre ? String(nombre).slice(0, 120) : null })
+  return ruta
 }
 
-export async function leerArchivo(pathname) {
-  if (!disponible() || !/^comprobantes\/EM-\d{6}-[A-Z0-9]{4}\/\d+\.(jpg|png|webp|heic|pdf)$/.test(pathname)) return null
-  const r = await get(pathname, { access: 'private' })
-  return r && r.statusCode === 200 ? r : null
+/** Descarga un archivo. Con `numero`, solo si pertenece a ese pedido. */
+export async function leerArchivo(ruta, numero) {
+  if (!disponible() || !/^EM-\d{6}-[A-Z0-9]{4}\/(comprobante|factura)-\d+\.(jpg|png|webp|heic|pdf)$/.test(String(ruta))) return null
+  if (numero && !String(ruta).startsWith(`${numero}/`)) return null
+  const { data, error } = await db().storage.from(BUCKET).download(ruta)
+  if (error || !data) return null
+  return { tipo: data.type || 'application/octet-stream', datos: Buffer.from(await data.arrayBuffer()) }
 }
 
-/** Lo que ve el comprador en Mis pedidos: sin datos de otros ni notas internas. */
+/** Lo que ve el comprador en Mis pedidos: sin notas internas ni datos de pago. */
 export function vistaComprador(p) {
   return {
     numero: p.numero,
@@ -93,6 +156,7 @@ export function vistaComprador(p) {
     entrega: p.entrega?.tipo === 'retiro' ? { tipo: 'retiro' } : { tipo: 'envio', direccion: p.entrega?.direccion, ciudad: p.entrega?.ciudad },
     seguimiento: p.seguimiento || '',
     comprobantes: (p.comprobantes || []).length,
+    facturas: p.facturas || [],
     historial: (p.historial || []).map((h) => ({ estado: ESTADOS[h.estado] || h.estado, fecha: h.fecha })),
   }
 }

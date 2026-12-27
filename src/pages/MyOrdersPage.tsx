@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { formatPrice } from '@/lib/format'
-import { buscarPedido, fecha, seguimientoDisponible, subirComprobante, type PedidoComprador } from '@/lib/pedidos'
+import { buscarPedido, descargarFactura, fecha, seguimientoDisponible, subirComprobante, type PedidoComprador } from '@/lib/pedidos'
 import { whatsappLink } from '@/lib/whatsapp'
 import { Icon } from '@/components/ui/Icon'
 import { usePageTitle } from '@/lib/usePageTitle'
@@ -34,6 +34,13 @@ export function MyOrdersPage() {
       setError((err as Error).message)
     }
     setCargando(false)
+  }
+
+  async function bajarFactura(archivo: string) {
+    if (!pedido) return
+    const r = await descargarFactura(pedido.numero, email, archivo)
+    if (!r.ok) { setError('No pudimos abrir la factura.'); return }
+    window.open(URL.createObjectURL(await r.blob()), '_blank', 'noopener')
   }
 
   async function subir(archivo: File | undefined) {
@@ -93,6 +100,12 @@ export function MyOrdersPage() {
           <p className="text-[0.95rem]">{pedido.entrega.tipo === 'retiro' ? 'Retiro en Posadas.' : `Envío a ${pedido.entrega.direccion}, ${pedido.entrega.ciudad}.`}</p>
           {pedido.seguimiento && (
             <p className="text-[0.95rem]">Seguimiento de Correo Argentino <span className="font-bold tabular-nums">{pedido.seguimiento}</span>. <a href="https://www.correoargentino.com.ar/formularios/e-commerce" target="_blank" rel="noopener" className="enlace">Seguir el envío</a></p>
+          )}
+
+          {pedido.facturas.length > 0 && (
+            <div className="flex flex-wrap gap-2 border-t border-linea pt-5">
+              {pedido.facturas.map((f, i) => <button key={f} type="button" onClick={() => bajarFactura(f)} className="btn btn-oscuro">{pedido.facturas.length > 1 ? `Descargar factura ${i + 1}` : 'Descargar factura'}</button>)}
+            </div>
           )}
 
           {pedido.pago === 'transferencia' && (
