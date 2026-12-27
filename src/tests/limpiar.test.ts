@@ -15,7 +15,7 @@ describe('datos ocultos', () => {
     const xmp = doc.context.stream('<x:xmpmeta><dc:creator>Persona Rastreable</dc:creator></x:xmpmeta>', { Type: 'Metadata', Subtype: 'XML' })
     doc.catalog.set(PDFName.of('Metadata'), doc.context.register(xmp))
     doc.catalog.set(PDFName.of('Lang'), PDFString.of('es'))
-    const original = new File([await doc.save({ useObjectStreams: false })], 'Escritorio de Persona.pdf', { type: 'application/pdf' })
+    const original = new File([(await doc.save({ useObjectStreams: false })) as BlobPart], 'Escritorio de Persona.pdf', { type: 'application/pdf' })
     expect(texto(new Uint8Array(await original.arrayBuffer()))).toContain('Persona Rastreable')
 
     const limpio = await limpiarArchivo(original)
