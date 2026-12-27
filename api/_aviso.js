@@ -24,13 +24,14 @@ export function resumen(p) {
   ].filter((x) => x !== null).join('\n')
 }
 
-export async function avisar(asunto, cuerpo) {
+/** Correo a la casilla de pedidos y, si se pasa `para`, al comprador. */
+export async function avisar(asunto, cuerpo, para) {
   const { BREVO_API_KEY, PEDIDOS_EMAIL, PEDIDOS_REMITENTE } = process.env
   if (!BREVO_API_KEY || !PEDIDOS_EMAIL || !PEDIDOS_REMITENTE) return false
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': BREVO_API_KEY, 'content-type': 'application/json' },
-    body: JSON.stringify({ sender: { email: PEDIDOS_REMITENTE, name: 'El Moringuero' }, to: [{ email: PEDIDOS_EMAIL }], subject: asunto, textContent: cuerpo }),
+    body: JSON.stringify({ sender: { email: PEDIDOS_REMITENTE, name: 'El Moringuero' }, to: [{ email: para || PEDIDOS_EMAIL }], subject: asunto, textContent: cuerpo, ...(para ? { replyTo: { email: PEDIDOS_EMAIL } } : {}) }),
   }).catch(() => null)
   return Boolean(r && r.ok)
 }

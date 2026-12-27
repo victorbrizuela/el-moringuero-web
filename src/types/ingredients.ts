@@ -16,6 +16,7 @@ export type IngredientId =
   | 'carqueja'
   | 'frambuesa'
   | 'pasionaria'
+  | 'ortiga'
   | 'yacon'
 
 /** De dónde sale cada afirmación. La cita va en el idioma original, tal como está en la fuente. */

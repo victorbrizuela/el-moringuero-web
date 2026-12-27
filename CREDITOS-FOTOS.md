@@ -46,3 +46,14 @@ Licencias: https://www.pexels.com/license/ y https://unsplash.com/license
 ## Logos de los medios
 
 Los logos de public/img/medios (Canal 12 Misiones / doce tv, El Territorio, Primera Edición, UBA Noticias) son marcas de cada medio. Se vectorizaron en un solo color desde el encabezado de su propio sitio y se usan solo para identificar la nota que enlazan.
+
+## Ingredientes (27/12, fotos nuevas, Unsplash, licencia Unsplash)
+- Hibiscus (rosella): Amy Vo, unsplash.com/photos/-dYICcCwhH0
+- Graviola en la planta: Jaime Gusmao, unsplash.com/photos/VvEikYzNdRg
+- Ortiga: Róbert Maruškanič, unsplash.com/photos/DUnW4XBQvsw
+- Pasionaria: Mauro Fossati, unsplash.com/photos/S3nfwVeUCPA
+- Jengibre: NoonBrew, unsplash.com/photos/ziCb4_EKmak
+- Magnesio (semillas de zapallo): CHUTTERSNAP, unsplash.com/photos/J8_U_vokuKk
+- Vitamina B6 (garbanzos): Karyna Panchenko, unsplash.com/photos/5352eOUYay4
+- Té verde (plantación): Colin Roe, unsplash.com/photos/H1RWuPMIgBY
+Recortes en scripts/ingredientes-fotos.py (cuadrado y 16:9 para la cabecera de Ingredientes).

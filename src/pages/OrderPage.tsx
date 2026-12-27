@@ -11,7 +11,7 @@ const textos = {
   aprobado: { titulo: '¡Gracias por tu compra!', texto: 'Recibimos tu pago. Te escribimos para coordinar la entrega.' },
   pendiente: { titulo: 'Tu pago está en proceso', texto: 'Apenas se acredite, te escribimos para coordinar la entrega.' },
   rechazado: { titulo: 'No se pudo hacer el pago', texto: 'Tu pedido quedó guardado. Probá con otro medio de pago.' },
-  transferencia: { titulo: 'Recibimos tu pedido', texto: 'Para terminar, hacé la transferencia y mandanos el comprobante.' },
+  transferencia: { titulo: 'Recibimos tu pedido', texto: 'Tu pedido quedó reservado. Lo despachamos cuando se acredite la transferencia.' },
 } as const
 
 /** Página a la que se vuelve después de pagar con Mercado Pago o de confirmar una transferencia. */
@@ -28,7 +28,7 @@ function Pedido({ estado, numero }: { estado: keyof typeof textos; numero: strin
   usePageTitle(t.titulo)
   const { clear } = useCart()
   const [pedido] = useState<PedidoTransferencia | null>(() => {
-    try { return JSON.parse(sessionStorage.getItem(PEDIDO_KEY) ?? 'null') } catch { return null }
+    try { return JSON.parse(localStorage.getItem(PEDIDO_KEY) ?? sessionStorage.getItem(PEDIDO_KEY) ?? 'null') } catch { return null }
   })
   useEffect(() => { if (estado === 'aprobado' || estado === 'pendiente') clear() }, [estado, clear])
   const transferencia = estado === 'transferencia' && pedido?.numero === numero ? pedido : null
@@ -40,24 +40,62 @@ function Pedido({ estado, numero }: { estado: keyof typeof textos; numero: strin
       {numero && <p className="rotulo">Pedido {numero}</p>}
       <p className="text-lg text-suave">{t.texto}</p>
       {transferencia && (
-        <div className="grid gap-4 rounded-[var(--radius-tile)] bg-arena p-6">
-          <p className="flex items-baseline justify-between"><span className="font-bold">Total a transferir</span><span className="cifra font-serif text-3xl">{formatPrice(transferencia.total)}</span></p>
+        <div className="grid gap-5 rounded-[var(--radius-tile)] bg-arena p-6 md:p-8">
+          <div className="grid gap-1">
+            <p className="rotulo">Paso 1 · Transferí</p>
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="font-bold">Total a transferir</span>
+              <span className="cifra font-serif text-3xl">{formatPrice(transferencia.total)}</span>
+            </div>
+          </div>
           {transferencia.cuenta ? (
-            <dl className="grid gap-1 text-[0.95rem]">
-              {transferencia.cuenta.alias && <div className="flex justify-between gap-4"><dt>Alias</dt><dd className="font-bold">{transferencia.cuenta.alias}</dd></div>}
-              {transferencia.cuenta.cbu && <div className="flex justify-between gap-4"><dt>CBU</dt><dd className="font-bold tabular-nums">{transferencia.cuenta.cbu}</dd></div>}
-              {transferencia.cuenta.titular && <div className="flex justify-between gap-4"><dt>Titular</dt><dd>{transferencia.cuenta.titular}</dd></div>}
-              {transferencia.cuenta.banco && <div className="flex justify-between gap-4"><dt>Banco</dt><dd>{transferencia.cuenta.banco}</dd></div>}
+            <dl className="grid gap-2">
+              {transferencia.cuenta.alias && <Dato etiqueta="Alias" valor={transferencia.cuenta.alias} />}
+              {transferencia.cuenta.cbu && <Dato etiqueta="CBU" valor={transferencia.cuenta.cbu} />}
+              {transferencia.cuenta.titular && <Dato etiqueta="Titular" valor={transferencia.cuenta.titular} copiar={false} />}
+              {transferencia.cuenta.banco && <Dato etiqueta="Banco" valor={transferencia.cuenta.banco} copiar={false} />}
+              <Dato etiqueta="Monto" valor={String(Math.round(transferencia.total))} mostrar={formatPrice(transferencia.total)} />
             </dl>
           ) : (
-            <p className="text-[0.95rem] text-suave">Te pasamos los datos de la cuenta por WhatsApp.</p>
+            <p className="text-[0.95rem] text-suave">Te escribimos con los datos de la cuenta.</p>
           )}
-          <a href={whatsappLink(`Hola, les mando el comprobante del pedido ${numero}.\n\n${transferencia.resumen}`)} target="_blank" rel="noopener" className="btn btn-primario w-full"><Icon name="chat" />Enviar comprobante</a>
+          <div className="grid gap-3 border-t border-linea pt-5">
+            <p className="rotulo">Paso 2 · Mandanos el comprobante</p>
+            <p className="text-[0.95rem] text-suave">Indicá el número de pedido {numero}. También te lo enviamos por correo.</p>
+            <a href={whatsappLink(`Hola, les mando el comprobante del pedido ${numero}.\n\n${transferencia.resumen}`)} target="_blank" rel="noopener" className="btn btn-primario w-full sm:w-fit"><Icon name="chat" />Enviar comprobante</a>
+          </div>
         </div>
       )}
       <div className="flex flex-wrap gap-3">
         {estado === 'rechazado' ? <Link to="/checkout" className="btn btn-oscuro">Volver al pago</Link> : <Link to="/tienda" className="btn btn-contorno">Seguir comprando</Link>}
       </div>
     </section>
+  )
+}
+
+/** Una fila de los datos de la cuenta, con botón para copiar. */
+function Dato({ etiqueta, valor, mostrar, copiar = true }: { etiqueta: string; valor: string; mostrar?: string; copiar?: boolean }) {
+  const [copiado, setCopiado] = useState(false)
+  async function copiarValor() {
+    try {
+      await navigator.clipboard.writeText(valor)
+      setCopiado(true)
+      setTimeout(() => setCopiado(false), 1800)
+    } catch {
+      setCopiado(false)
+    }
+  }
+  return (
+    <div className="flex items-center justify-between gap-4 rounded-xl bg-fondo px-4 py-3">
+      <div className="grid min-w-0">
+        <dt className="text-[0.8rem] text-suave">{etiqueta}</dt>
+        <dd className="font-bold break-all tabular-nums">{mostrar ?? valor}</dd>
+      </div>
+      {copiar && (
+        <button type="button" onClick={copiarValor} className="chip shrink-0" aria-label={`Copiar ${etiqueta.toLowerCase()}`}>
+          {copiado ? 'Copiado' : 'Copiar'}
+        </button>
+      )}
+    </div>
   )
 }

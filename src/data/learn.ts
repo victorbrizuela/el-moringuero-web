@@ -218,6 +218,16 @@ export const ingredients: Ingredient[] = [
     products: []
   },
   {
+    id: "vitamina-b6",
+    name: "Vitamina B6",
+    scientificName: "Piridoxina",
+    color: "#C9A25A",
+    whatItIs: "Una vitamina del grupo B que el cuerpo usa todos los días y no puede guardar, así que hay que sumarla con la alimentación.",
+    use: "Contribuye a reducir el cansancio y al funcionamiento normal del sistema nervioso y del sistema inmunitario.",
+    source: { label: "Reglamento (UE) 432/2012, declaraciones autorizadas", url: "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32012R0432" },
+    products: []
+  },
+  {
     id: "graviola",
     name: "Graviola",
     scientificName: "Annona muricata",
@@ -260,6 +270,16 @@ export const ingredients: Ingredient[] = [
     color: "#B0682C",
     whatItIs: "Una raíz de origen andino, jugosa y de sabor dulce. También se cultiva en Misiones.",
     use: "La ofrecemos en comprimidos.",
+    products: []
+  },
+  {
+    id: "ortiga",
+    name: "Ortiga",
+    scientificName: "Urtica dioica",
+    color: "#4E7A3A",
+    whatItIs: "Una planta de hojas dentadas que se usa desde hace siglos en infusiones y en la cocina.",
+    use: "Se usa tradicionalmente para acompañar las articulaciones y como diurético suave.",
+    source: { label: "Agencia Europea de Medicamentos, monografía de Urtica dioica", url: "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-urtica-dioica-l-urtica-urens-l-folium_en.pdf" },
     products: []
   }
 ]

@@ -43,9 +43,9 @@ export function IngredientsPage() {
           </div>
           <div aria-live="polite" className="grid content-start gap-8 overflow-hidden rounded-[var(--radius-tile)] bg-arena">
             {/* Foto grande arriba, con el nombre encima; abajo qué es, para qué se usa y sus propiedades con fuente. */}
-            <div className="relative isolate grid min-h-[16rem] items-end overflow-hidden md:min-h-[22rem]">
+            <div className="relative isolate grid aspect-[16/9] items-end overflow-hidden">
               {foto ? (
-                <img key={foto} src={asset(foto)} srcSet={srcSet(foto)} sizes="(min-width: 768px) 50rem, 92vw" alt="" className="absolute inset-0 -z-10 size-full object-cover [animation:aparecer_.5s_ease]" />
+                <img key={foto} src={asset(foto.replace(/\.webp$/, '-ancho.webp'))} srcSet={srcSet(foto.replace(/\.webp$/, '-ancho.webp'))} sizes="(min-width: 768px) 50rem, 92vw" alt="" className="absolute inset-0 -z-10 size-full object-cover [animation:aparecer_.5s_ease]" />
               ) : (
                 <div className="absolute inset-0 -z-10" style={{ background: active.color }} />
               )}

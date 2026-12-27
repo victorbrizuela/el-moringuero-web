@@ -35,6 +35,11 @@ const fuentes = {
     url: 'https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-camellia-sinensis-l-kuntze-non-fermentatum-folium_en.pdf',
     quote: 'Traditional herbal medicinal product for relief of fatigue and sensation of weakness.',
   },
+  emaOrtiga: {
+    label: 'Agencia Europea de Medicamentos, monografía de Urtica dioica (hoja)',
+    url: 'https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-urtica-dioica-l-urtica-urens-l-folium_en.pdf',
+    quote: '',
+  },
 } satisfies Record<string, IngredientSource>
 
 const con = (base: IngredientSource, quote: string): IngredientSource => ({ ...base, quote })
@@ -282,6 +287,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
   'vitamina-b6': {
     id: 'vitamina-b6',
     name: 'Vitamina B6',
+    image: 'img/ingredientes/vitamina-b6.webp',
     detail: 'Piridoxina',
     symbol: 'B6',
     question: '¿Para qué sirve la vitamina B6?',
@@ -332,6 +338,26 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     question: '¿Qué es el yacón?',
     intro: 'Una raíz de origen andino, jugosa y de sabor dulce. También se cultiva en Misiones.',
     points: [],
+  },
+  ortiga: {
+    id: 'ortiga',
+    name: 'Ortiga',
+    detail: 'Hoja de Urtica dioica',
+    image: 'img/ingredientes/ortiga.webp',
+    question: '¿Qué es la ortiga?',
+    intro: 'Una planta de hojas dentadas que se usa desde hace siglos en infusiones y en la cocina.',
+    points: [
+      {
+        title: 'Acompaña a las articulaciones',
+        text: 'La hoja de ortiga se usa tradicionalmente para aliviar molestias articulares leves.',
+        source: con(fuentes.emaOrtiga, 'Traditional herbal medicinal product for relief of minor articular pain.'),
+      },
+      {
+        title: 'Diurético suave',
+        text: 'Se usa tradicionalmente para aumentar la cantidad de orina y ayudar a limpiar las vías urinarias.',
+        source: con(fuentes.emaOrtiga, 'Traditional herbal medicinal product to increase the amount of urine to achieve flushing of the urinary tract'),
+      },
+    ],
   },
 }
 

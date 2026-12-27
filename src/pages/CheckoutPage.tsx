@@ -69,7 +69,7 @@ export function CheckoutPage() {
         return
       }
       const pedido = await crearPedido(lines, comprador, entrega)
-      sessionStorage.setItem(PEDIDO_KEY, JSON.stringify(pedido))
+      localStorage.setItem(PEDIDO_KEY, JSON.stringify(pedido))
       clear()
       navigate(`/pedido?estado=transferencia&numero=${pedido.numero}`)
     } catch (err) {
