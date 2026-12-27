@@ -10,14 +10,14 @@ export function LearnTeaser() {
       alt="Una taza de vidrio con infusión de hojas, sobre una mesa de madera al sol"
       eyebrow="Notas y recetas"
       title="Moringa en el mate, el batido y la ensalada"
-      cta={{ to: '/aprende', label: 'Explorá notas y recetas' }}
+      cta={{ to: '/recetas', label: 'Ver todas las recetas' }}
       flip
     >
       <p>{article.lead}</p>
       <ul className="grid divide-y divide-tinta/20 border-y border-tinta/20 text-tinta">
         {recipes.slice(0, 3).map((r) => (
           <li key={r.slug}>
-            <Link to={`/aprende#receta-${r.slug}`} className="flex items-baseline justify-between gap-4 py-3 hover:underline">
+            <Link to={`/recetas#receta-${r.slug}`} className="flex items-baseline justify-between gap-4 py-3 hover:underline">
               <span className="font-bold">{r.name}</span>
               <span className="shrink-0 text-[0.85rem] text-suave">{r.time}</span>
             </Link>

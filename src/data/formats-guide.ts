@@ -8,5 +8,5 @@ export const formatGuide: { id: FormatId; name: string; taste: string; bestFor: 
   { id: 'hoja', name: 'Triturada', taste: 'Vegetal suave', bestFor: 'Mate e infusiones', image: 'img/productos/triturada-1.webp' },
 ]
 
-/** Lo que aporta la hoja, según la nota de Aprendé. Sin cantidades: no hay análisis cargado todavía. */
+/** Lo que aporta la hoja, según la página de la moringa. Sin cantidades: no hay análisis cargado todavía. */
 export const leafNutrients = ['Proteína vegetal', 'Vitamina A', 'Vitamina C', 'Calcio', 'Hierro', 'Antioxidantes']

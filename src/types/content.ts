@@ -18,7 +18,6 @@ export interface Article {
   lead: string
   image: string
   imageAlt: string
-  readingTime: string
   /** Cada bloque puede citar la fuente de lo que afirma. */
   blocks: { title: string; text: string; source?: { label: string; url: string } }[]
 }
@@ -38,6 +37,12 @@ export interface Ingredient {
 export interface Recipe {
   slug: string
   name: string
+  /** Bebida o comida: ordena la página de recetas. */
+  kind: 'bebida' | 'comida'
+  /** Una o dos frases que cuentan la receta antes de los ingredientes. */
+  intro: string
+  /** Un consejo para que salga mejor. */
+  tip?: string
   with: string
   time: string
   yields: string

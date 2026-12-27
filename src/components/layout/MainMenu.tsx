@@ -47,7 +47,7 @@ export function MainMenu({ onNavigate }: { onNavigate: () => void }) {
           <ul className="grid gap-3">
             <li>
               <button onClick={() => setProductsOpen((v) => !v)} aria-expanded={productsOpen} className="flex w-full items-center justify-between font-serif text-[1.65rem]">
-                Productos <Icon name={productsOpen ? 'up' : 'down'} className="size-4" />
+                {navigation[0].label} <Icon name={productsOpen ? 'up' : 'down'} className="size-4" />
               </button>
               {productsOpen && (
                 <ul className="mt-2 grid gap-1">

@@ -30,11 +30,11 @@ export function Footer() {
             <Link to="/tienda">Todos los productos</Link>
             {lines.map((l) => <Link key={l.id} to={`/tienda?linea=${l.id}`}>{l.name}</Link>)}
           </FooterColumn>
-          <FooterColumn title="Aprendé">
-            <Link to="/aprende">Qué es la moringa</Link>
-            <Link to="/aprende#ingredientes">Ingredientes</Link>
-            <Link to="/aprende#recetas">Recetas</Link>
-            <Link to="/aprende#preguntas">Preguntas frecuentes</Link>
+          <FooterColumn title="Conocé">
+            <Link to="/moringa">La moringa</Link>
+            <Link to="/ingredientes">Ingredientes</Link>
+            <Link to="/recetas">Recetas</Link>
+            <Link to="/contacto#preguntas">Preguntas frecuentes</Link>
           </FooterColumn>
           <FooterColumn title="El Moringuero">
             <Link to="/nosotros">Nuestro campo</Link>

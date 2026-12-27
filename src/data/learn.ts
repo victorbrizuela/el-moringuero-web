@@ -1,18 +1,17 @@
 import type { Article, Ingredient, Recipe, Faq } from '@/types/content'
 
-// Textos de la sección Aprendé. Son suplementos dietarios: los beneficios van en positivo y con fuente, nunca "cura" ni "trata".
+// Textos de La moringa, Ingredientes, Recetas y preguntas. Son suplementos dietarios: los beneficios van en positivo y con fuente, nunca "cura" ni "trata".
 
 export const article: Article = {
   kicker: "Nota de tapa",
   title: "¿Qué es la moringa?",
-  lead: "Un árbol de hojas pequeñas que se adaptó muy bien al clima de Misiones. De dónde viene, a qué sabe y cómo incorporarla.",
+  lead: "Un árbol de hojas pequeñas que se adaptó muy bien al clima de Misiones. De dónde viene, qué aporta y cómo sumarla a tu día.",
   image: "img/editorial/hojas-sol.webp",
   imageAlt: "Ramas de moringa al sol",
-  readingTime: "3 minutos de lectura",
   blocks: [
     {
       title: "Un árbol que llegó de lejos",
-      text: "La moringa (Moringa oleifera) es originaria de las laderas del Himalaya, en el norte de la India, y hoy se cultiva en las regiones tropicales y subtropicales de todo el mundo. En nuestro campo la cortamos de octubre a junio, y en invierno la planta descansa.",
+      text: "La moringa (Moringa oleifera) es originaria de las laderas del Himalaya, en el norte de la India, y hoy se cultiva en las regiones tropicales y subtropicales de todo el mundo. Crece rápido y aguanta bien el calor y la sequía.",
       source: { label: "Saini y otros, 3 Biotech, 2016", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5033775/" }
     },
     {
@@ -21,23 +20,42 @@ export const article: Article = {
     },
     {
       title: "Qué aporta",
-      text: "La hoja de moringa contiene vitaminas, minerales y compuestos vegetales como la quercetina y el kaempferol, que tienen acción antioxidante. Es una manera simple de sumar nutrientes a la alimentación de todos los días.",
+      text: "La hoja seca concentra minerales, proteína y vitaminas. Tiene además compuestos vegetales como la quercetina y el kaempferol, con acción antioxidante. Por eso una porción chica suma bastante a la alimentación de todos los días.",
       source: { label: "Vergara-Jiménez y otros, Antioxidants, 2017", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5745501/" }
     },
     {
       title: "Reconocida como alimento",
-      text: "Desde 2018 la hoja de moringa forma parte del Código Alimentario Argentino como hierba para infusiones. El rótulo debe indicar un consumo máximo equivalente a 5 gramos por día.",
+      text: "Desde 2018 la hoja de moringa forma parte del Código Alimentario Argentino. Se consume en infusiones y como ingrediente, igual que otras hierbas.",
       source: { label: "Resolución Conjunta 15/2018, Boletín Oficial", url: "https://www.boletinoficial.gob.ar/detalleAviso/primera/196328/20181121" }
     },
     {
       title: "Cómo se toma",
-      text: "En comprimidos o cápsulas, con agua y junto con las comidas. En polvo, una porción por día en batidos, comidas o mate. Triturada, en el mate o en infusión. Si es la primera vez, conviene empezar con poca cantidad."
+      text: "En comprimidos o cápsulas, con agua, en ayunas o con las comidas. En polvo, en batidos, jugos, comidas o el mate. Triturada, en el mate o en infusión. Conviene empezar de a poco y subir hasta la dosis de cada producto."
     },
     {
       title: "Cómo la elaboramos",
-      text: "La cultivamos sin agroquímicos en Olegario Víctor Andrade. Cortamos la rama entera a mano y la colgamos a secar a la sombra, en el invernadero, hasta que la hoja se desprende sola. Después la molemos y la envasamos nosotros."
+      text: "La cultivamos sin agroquímicos en Olegario Víctor Andrade, en el entorno de la selva misionera. Cortamos la rama a mano y la secamos a la sombra, para que la hoja conserve su color. Después la molemos y la envasamos nosotros."
     }
   ]
+}
+
+/**
+ * Lo que aporta la hoja seca, cada 100 g. Valores medidos en hoja seca de Moringa oleifera
+ * (Moyo y otros, African Journal of Biotechnology 10(60):12925-12933, 2011).
+ * Para comparar con otros alimentos ("X veces más que...") hace falta una tabla oficial
+ * de composición de esos alimentos: queda pendiente hasta tenerla.
+ */
+export const leafNutrients = {
+  source: { label: "Moyo y otros, African Journal of Biotechnology, 2011", url: "https://www.ajol.info/index.php/ajb/article/view/96497" },
+  items: [
+    { name: "Calcio", value: "3,65 g", note: "para los huesos y los músculos" },
+    { name: "Proteína", value: "30 g", note: "un tercio de la hoja seca" },
+    { name: "Potasio", value: "1,5 g", note: "para el corazón y los músculos" },
+    { name: "Magnesio", value: "500 mg", note: "ayuda a reducir el cansancio" },
+    { name: "Hierro", value: "49 mg", note: "para la sangre" },
+    { name: "Vitamina E", value: "77 mg", note: "antioxidante" },
+    { name: "Betacaroteno", value: "18,5 mg", note: "el cuerpo lo convierte en vitamina A" },
+  ],
 }
 
 export const ingredients: Ingredient[] = [
@@ -170,6 +188,9 @@ export const ingredients: Ingredient[] = [
 export const recipes: Recipe[] = [
   {
     slug: "batido-verde",
+    kind: "bebida",
+    intro: "Un desayuno rápido que se arma en la licuadora. La banana le da cuerpo y tapa el gusto vegetal de la hoja.",
+    tip: "Con fruta congelada queda más espeso y frío, sin agregar hielo.",
     name: "Batido verde de banana",
     with: "Polvo de moringa",
     time: "5 minutos",
@@ -191,6 +212,9 @@ export const recipes: Recipe[] = [
   },
   {
     slug: "mate-moringa",
+    kind: "bebida",
+    intro: "La forma más simple de tomar moringa todos los días. Va mezclada con la yerba y casi no cambia el sabor del mate.",
+    tip: "Mezclala bien con la yerba antes de cebar, así no se va al fondo.",
     name: "Mate con moringa",
     with: "Moringa triturada",
     time: "2 minutos",
@@ -211,6 +235,9 @@ export const recipes: Recipe[] = [
   },
   {
     slug: "infusion",
+    kind: "bebida",
+    intro: "Una taza suave para la tarde o después de comer. Sola tiene gusto a hierba seca y con limón queda más fresca.",
+    tip: "Con agua hirviendo la hoja se amarga. Dejá que baje un minuto antes de verterla.",
     name: "Infusión de hoja",
     with: "Moringa triturada",
     time: "6 minutos",
@@ -231,6 +258,9 @@ export const recipes: Recipe[] = [
   },
   {
     slug: "aderezo",
+    kind: "comida",
+    intro: "Un aderezo verde que levanta cualquier ensalada de hojas, tomate o legumbres.",
+    tip: "También sirve para pinchar con pan o para terminar verduras asadas.",
     name: "Aderezo verde para ensaladas",
     with: "Polvo de moringa",
     time: "3 minutos",
@@ -252,6 +282,9 @@ export const recipes: Recipe[] = [
   },
   {
     slug: "chipa-verde",
+    kind: "comida",
+    intro: "La chipa de siempre, con un toque verde. La moringa se nota poco en el sabor y mucho en el color.",
+    tip: "Si la masa queda seca, sumá leche de a cucharadas hasta que se despegue de las manos.",
     name: "Chipa verde",
     with: "Polvo de moringa",
     time: "40 minutos",
@@ -275,6 +308,9 @@ export const recipes: Recipe[] = [
   },
   {
     slug: "limonada-moringa",
+    kind: "bebida",
+    intro: "Una limonada para los días de calor. El limón y la menta hacen que la moringa casi no se sienta.",
+    tip: "Dejala en la heladera media hora antes de servir y queda más rica.",
     name: "Limonada con moringa",
     with: "Polvo de moringa",
     time: "5 minutos",
@@ -297,6 +333,9 @@ export const recipes: Recipe[] = [
   },
   {
     slug: "hummus-verde",
+    kind: "comida",
+    intro: "Un hummus cremoso y bien verde, para la picada o para untar en el pan.",
+    tip: "Con el agua bien fría queda más liviano y suave.",
     name: "Hummus verde",
     with: "Polvo de moringa",
     time: "10 minutos",

@@ -9,7 +9,7 @@ import { headerLinks } from './navigation'
 
 /**
  * Encabezado: barra de avisos arriba y, debajo, una fila de tres partes.
- * A la izquierda el menú y "Tienda", en el centro el logo, a la derecha "Conocé la moringa" y el pedido.
+ * A la izquierda el menú y "Tienda", en el centro el logo, a la derecha "La moringa" y el pedido.
  * La barra de avisos se va con el scroll; la fila del logo queda pegada arriba.
  */
 export function Header() {

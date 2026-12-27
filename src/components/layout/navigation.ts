@@ -1,16 +1,16 @@
 /** Enlaces del encabezado, a los costados del logo. */
-export const headerLinks = {
-  left: { to: '/tienda', label: 'Tienda' },
-  right: { to: '/aprende', label: 'Conocé la moringa' },
-}
-
-/** Secciones del menú principal (el que abre el botón de tres rayas). */
+/** Secciones del sitio. El menú de tres rayas las muestra todas, con los mismos nombres que el encabezado. */
 export const navigation = [
-  { to: '/tienda', label: 'Productos' },
-  { to: '/aprende', label: 'Aprendé' },
+  { to: '/tienda', label: 'Tienda' },
+  { to: '/moringa', label: 'La moringa' },
+  { to: '/ingredientes', label: 'Ingredientes' },
+  { to: '/recetas', label: 'Recetas' },
   { to: '/nosotros', label: 'Nosotros' },
   { to: '/contacto', label: 'Contacto' },
 ]
+
+/** Enlaces del encabezado, a los costados del logo: las dos primeras secciones. */
+export const headerLinks = { left: navigation[0], right: navigation[1] }
 
 /** Avisos que rotan en la barra de arriba. La parte "highlight" va en lima. */
 export const announcements = [

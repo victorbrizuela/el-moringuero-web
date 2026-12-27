@@ -67,9 +67,9 @@ export function ContactPage() {
       <div className="pt-16 md:pt-20">
         <HowToBuy />
       </div>
-      <section className="seccion">
+      <section id="preguntas" className="seccion scroll-mt-24">
         <div className="contenedor grid gap-10 md:grid-cols-[1fr_1.6fr]">
-          <div className="self-start"><SectionHeading kicker="Preguntas" title="Antes de escribirnos" /></div>
+          <div className="self-start"><SectionHeading kicker="Ayuda" title="Preguntas frecuentes" /></div>
           <Accordion items={generalFaq} />
         </div>
       </section>
