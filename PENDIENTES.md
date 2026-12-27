@@ -120,3 +120,6 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 - Proyecto Pages el-moringuero conectado a main (y vista previa de la rama prueba-pagos). Vercel queda de respaldo hasta que todo esté probado en Cloudflare.
 - Dominio: zona elmoringuero.com.ar creada en Cloudflare. Falta delegarla en nic.ar a celeste.ns.cloudflare.com y phil.ns.cloudflare.com. Después, cargar SITE_URL=https://elmoringuero.com.ar.
 - Tiempo de cálculo medido en Cloudflare: 2,1 ms la mitad de las llamadas y 3 ms el peor caso, contra 10 ms de límite gratis.
+
+## Mercado Pago: Preferences y Orders
+- El cobro usa Checkout Pro con la API de Preferences (`/checkout/preferences`). Mercado Pago ya ofrece Checkout Pro con la API de Orders (`POST /v1/orders`, `type: online`, `processing_mode: manual`, devuelve `checkout_url`). En la documentación de Orders que revisé el 27/12/2026 no figura una fecha de baja de Preferences, así que se mantiene hasta probar la compra completa. Para pasar a Orders falta confirmar en la documentación cómo se cargan las direcciones de vuelta y el aviso de pago (webhook) de una orden.
