@@ -49,7 +49,7 @@ export function PanelPage() {
     setSubiendo('')
     if (!r.ok) { setError(d.error || 'No se pudo subir la factura.'); return }
     reemplazar(p.numero, d)
-    setAvisos((a) => ({ ...a, [p.numero]: `Factura subida: ${archivo.name}. Le avisamos a ${p.comprador.email} para que la descargue.` }))
+    setAvisos((a) => ({ ...a, [p.numero]: `Factura subida, sin datos ocultos. Le avisamos a ${p.comprador.email} para que la descargue.` }))
   }
 
   async function quitarFactura(p: PedidoPanel, f: Archivo) {
@@ -137,7 +137,7 @@ function Archivos({ p, onVer, onQuitar, onReemplazar }: { p: PedidoPanel; onVer:
       {facturas.length === 0 && <p className="text-[0.9rem] text-suave">Sin factura todavía.</p>}
       {facturas.map((f) => (
         <div key={f.ruta} className={fila}>
-          <span className="text-[0.9rem]"><span className="font-bold">✓ {nombreArchivo(f, 'Factura')}</span> <span className="text-suave">· subida el {fecha(f.creado)}</span></span>
+          <span className="text-[0.9rem]"><span className="font-bold">✓ Factura del pedido {p.numero}</span> <span className="text-suave">· subida el {fecha(f.creado)}</span></span>
           <span className="flex flex-wrap gap-2">
             <button type="button" onClick={() => onVer(f.ruta)} className="chip">Ver factura</button>
             <label className="chip cursor-pointer">Reemplazar<input type="file" accept="application/pdf,image/*" className="sr-only" onChange={(e) => { onReemplazar(f, e.currentTarget.files?.[0]); e.currentTarget.value = '' }} /></label>

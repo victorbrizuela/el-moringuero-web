@@ -76,9 +76,7 @@ export default async function miPedido(request) {
       const p = await autorizado(request, request.headers.get('x-numero'), request.headers.get('x-llave'))
       if (!p) return json({ error: NO_ESTA }, 404)
       const datos = await cuerpoBytes(request, 4 * 1024 * 1024)
-      let nombre = request.headers.get('x-nombre') || ''
-      try { nombre = decodeURIComponent(nombre) } catch { /* queda como vino */ }
-      const ruta = await guardarArchivo(p.numero, 'comprobante', String(request.headers.get('content-type') || '').split(';')[0], datos, nombre)
+      const ruta = await guardarArchivo(p.numero, 'comprobante', String(request.headers.get('content-type') || '').split(';')[0], datos)
       if (!ruta) return json({ error: 'Subí una foto o un PDF de hasta 4 MB.' }, 400)
       const nuevo = await guardar(p, p.estado === 'esperando-transferencia' ? { estado: 'comprobante-recibido' } : {})
       await enviar(vendedorComprobante(p, sitio(request)))

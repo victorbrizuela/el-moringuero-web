@@ -8,6 +8,7 @@
  * Sin la clave secreta nada se guarda y el sitio sigue funcionando igual (aviso por correo y pedido en Mercado Pago).
  * Las tablas tienen RLS sin políticas: el navegador no puede leerlas, solo este servidor.
  */
+import { limpiarImagen } from './limpiar.js'
 import { createClient } from '@supabase/supabase-js'
 
 export const ESTADOS = {
@@ -77,7 +78,7 @@ function aPedido(f, eventos = [], archivos = []) {
     historial: eventos.map((e) => ({ estado: e.estado, fecha: e.fecha, ...(e.nota ? { nota: e.nota } : {}) })),
     comprobantes: archivos.filter((a) => a.tipo === 'comprobante').map((a) => a.ruta),
     facturas: archivos.filter((a) => a.tipo === 'factura').map((a) => a.ruta),
-    archivos: archivos.map((a) => ({ ruta: a.ruta, tipo: a.tipo, nombre: a.nombre || '', creado: a.creado })),
+    archivos: archivos.map((a) => ({ ruta: a.ruta, tipo: a.tipo, nombre: '', creado: a.creado })),
   }
 }
 
@@ -144,14 +145,16 @@ export async function listar(limite = 200) {
 
 const TIPOS = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/heic': 'heic', 'application/pdf': 'pdf' }
 
-/** Guarda un comprobante o una factura (imagen o PDF, hasta 4 MB) y devuelve su ruta. */
-export async function guardarArchivo(numero, tipo, contentType, datos, nombre) {
+/** Guarda un comprobante o una factura (imagen o PDF, hasta 4 MB) con nombre neutro y sin datos ocultos, y devuelve su ruta. */
+export async function guardarArchivo(numero, tipo, contentType, datos) {
   const ext = TIPOS[contentType]
+  datos = datos?.length ? limpiarImagen(datos, contentType) : datos
   if (!disponible() || !numeroValido(numero) || !['comprobante', 'factura'].includes(tipo) || !ext || !datos?.length || datos.length > 4 * 1024 * 1024) return null
   const ruta = `${numero}/${tipo}-${Date.now()}.${ext}`
   const { error } = await db().storage.from(BUCKET).upload(ruta, datos, { contentType, upsert: false })
   if (error) return null
-  await db().from('pedido_archivos').insert({ numero, tipo, ruta, nombre: nombre ? String(nombre).slice(0, 120) : null })
+  // No se guarda el nombre original del archivo: puede tener datos personales. Se muestra como "Factura" o "Comprobante".
+  await db().from('pedido_archivos').insert({ numero, tipo, ruta, nombre: null })
   return ruta
 }
 

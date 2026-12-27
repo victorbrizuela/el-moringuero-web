@@ -217,7 +217,7 @@ export function compradorFactura(p, sitio) {
   const contenido = `
     ${rotulo(`Pedido ${p.numero}`)}${espacio(10)}
     ${titulo('Tu factura está lista')}${espacio(14)}
-    ${parrafo(`Hola ${esc(nombreDePila(p))}, ya podés descargar la factura de tu pedido desde Mis pedidos, con el número de pedido y este correo.`)}
+    ${parrafo(`Hola ${esc(nombreDePila(p))}, ya está la factura de tu pedido. Tocá el botón para verla y descargarla.`)}
     ${espacio(22)}${boton('Descargar factura', misPedidos)}`
   const texto = `Hola ${nombreDePila(p)}, ya está la factura de tu pedido ${p.numero}. La descargás en ${misPedidos}`
   return { asunto: `Tu factura del pedido ${p.numero}`, html: marco({ preencabezado: 'Ya podés descargarla desde Mis pedidos.', contenido, sitio }), texto }

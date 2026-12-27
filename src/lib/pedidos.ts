@@ -1,3 +1,5 @@
+import { limpiarArchivo } from './limpiar'
+
 /** Mis pedidos (comprador) y panel (vendedor), contra las funciones api/mi-pedido.js y api/panel.js. */
 
 export interface Linea { slug: string; nombre: string; precio: number; cantidad: number }
@@ -50,8 +52,11 @@ export const entrar = (email: string, codigo: string) =>
 export const listarMisPedidos = (sesion: string) => postMiPedido({ accion: 'pedidos' }, sesion).then((r) => json<{ email: string; pedidos: PedidoComprador[] }>(r))
 export const verPedido = (a: Acceso) => postMiPedido({ numero: a.numero, llave: a.llave }, a.sesion).then((r) => json<PedidoComprador>(r))
 export const descargarArchivo = (a: Acceso, archivo: string) => postMiPedido({ numero: a.numero, llave: a.llave, archivo }, a.sesion)
-export const subirComprobante = (a: Acceso, archivo: File) =>
-  fetch('/api/mi-pedido', { method: 'PUT', headers: { 'Content-Type': archivo.type, 'x-numero': a.numero, ...(a.llave ? { 'x-llave': a.llave } : {}), ...conSesion(a.sesion), 'x-nombre': encodeURIComponent(archivo.name) }, body: archivo }).then((r) => json<PedidoComprador>(r))
+export async function subirComprobante(a: Acceso, original: File) {
+  const archivo = await limpiarArchivo(original)
+  const r = await fetch('/api/mi-pedido', { method: 'PUT', headers: { 'Content-Type': archivo.type, 'x-numero': a.numero, ...(a.llave ? { 'x-llave': a.llave } : {}), ...conSesion(a.sesion) }, body: archivo })
+  return json<PedidoComprador>(r)
+}
 
 /** Sesión de Mis pedidos guardada en este navegador (30 días). */
 const SESION = 'el-moringuero:sesion'
@@ -60,8 +65,10 @@ export function sesionGuardada(): { sesion: string; email: string } | null {
 }
 export const guardarSesion = (s: { sesion: string; email: string } | null) => (s ? localStorage.setItem(SESION, JSON.stringify(s)) : localStorage.removeItem(SESION))
 
-export const subirFactura = (clave: string, numero: string, archivo: File) =>
-  fetch('/api/panel', { method: 'PUT', headers: { 'Content-Type': archivo.type, 'x-clave': clave, 'x-numero': numero, 'x-nombre': encodeURIComponent(archivo.name) }, body: archivo })
+export async function subirFactura(clave: string, numero: string, original: File) {
+  const archivo = await limpiarArchivo(original)
+  return fetch('/api/panel', { method: 'PUT', headers: { 'Content-Type': archivo.type, 'x-clave': clave, 'x-numero': numero }, body: archivo })
+}
 
 export const panel = (clave: string, datos: Record<string, string> = {}) =>
   fetch('/api/panel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ clave, ...datos }) })
@@ -79,7 +86,7 @@ export async function abrirArchivo(pedir: () => Promise<Response>): Promise<bool
   return true
 }
 
-/** Nombre corto para mostrar: el nombre original del archivo o, si no lo hay, el tipo. */
+/** Nombre para mostrar. El original no se guarda (puede tener datos personales), así que es el tipo. */
 export const nombreArchivo = (a: Archivo, tipo: string) => a.nombre || tipo
 
 export const fecha = (iso: string) => new Date(iso).toLocaleString('es-AR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })

@@ -31,9 +31,7 @@ async function adjuntarFactura(request) {
   if (!p) return json({ error: 'No encontramos ese pedido.' }, 404)
   try {
     const datos = await cuerpoBytes(request, 4 * 1024 * 1024)
-    let nombre = request.headers.get('x-nombre') || ''
-    try { nombre = decodeURIComponent(nombre) } catch { /* queda como vino */ }
-    const ruta = await guardarArchivo(p.numero, 'factura', String(request.headers.get('content-type') || '').split(';')[0], datos, nombre)
+    const ruta = await guardarArchivo(p.numero, 'factura', String(request.headers.get('content-type') || '').split(';')[0], datos)
     if (!ruta) return json({ error: 'Subí la factura en PDF o imagen, de hasta 4 MB.' }, 400)
     await enviar(compradorFactura(p, sitio(request)), p.comprador?.email)
     return json(await leer(p.numero))
