@@ -60,6 +60,7 @@ export function Footer() {
             )}
           </div>
           <p className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link to="/mis-pedidos" className="underline underline-offset-4">Mis pedidos</Link>
             <Link to="/arrepentimiento" className="font-bold text-tinta underline underline-offset-4">Botón de arrepentimiento</Link>
             <Link to="/privacidad" className="underline underline-offset-4">Privacidad</Link>
             <span>RNE {site.rne} · © {new Date().getFullYear()}</span>

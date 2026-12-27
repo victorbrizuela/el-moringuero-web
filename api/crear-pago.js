@@ -11,6 +11,7 @@
  */
 import { armarPedido, sinCache } from './_pedido.js'
 import { sumarEnvio } from './_micorreo.js'
+import { guardar } from './_pedidos.js'
 
 export default async function handler(req, res) {
   sinCache(res)
@@ -57,5 +58,6 @@ export default async function handler(req, res) {
     return
   }
   const data = await r.json()
+  await guardar(pedido, { estado: 'esperando-pago' })
   res.status(200).json({ url: data.init_point, numero: pedido.numero })
 }

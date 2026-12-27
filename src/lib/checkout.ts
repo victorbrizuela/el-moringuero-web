@@ -1,6 +1,6 @@
 import type { CartLine, PaymentMethod } from '@/state/cart'
 
-export interface Comprador { nombre: string; email: string; telefono: string }
+export interface Comprador { nombre: string; email: string; telefono: string; documento: string }
 /** provincia es el código de una letra que usa MiCorreo (src/data/provincias.json). */
 export type Entrega = { tipo: 'retiro' } | { tipo: 'envio'; calle: string; numero: string; piso: string; depto: string; ciudad: string; provincia: string; cp: string }
 

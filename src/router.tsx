@@ -50,6 +50,8 @@ const routes: RouteObject[] = [
       { path: '/contacto', lazy: async () => ({ Component: (await pagina(() => import('@/pages/ContactPage'))).ContactPage }) },
       { path: '/checkout', lazy: async () => ({ Component: (await pagina(() => import('@/pages/CheckoutPage'))).CheckoutPage }) },
       { path: '/pedido', lazy: async () => ({ Component: (await pagina(() => import('@/pages/OrderPage'))).OrderPage }) },
+      { path: '/mis-pedidos', lazy: async () => ({ Component: (await pagina(() => import('@/pages/MyOrdersPage'))).MyOrdersPage }) },
+      { path: '/panel', lazy: async () => ({ Component: (await pagina(() => import('@/pages/PanelPage'))).PanelPage }) },
       { path: '/privacidad', lazy: async () => ({ Component: (await pagina(() => import('@/pages/PrivacyPage'))).PrivacyPage }) },
       { path: '/arrepentimiento', lazy: async () => ({ Component: (await pagina(() => import('@/pages/RefundPage'))).RefundPage }) },
       { path: '*', lazy: async () => ({ Component: (await pagina(() => import('@/pages/NotFoundPage'))).NotFoundPage }) },

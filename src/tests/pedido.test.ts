@@ -6,7 +6,7 @@ import { armarPedido } from '../../api/_pedido.js'
 import { importarEnvio, sumarEnvio } from '../../api/_micorreo.js'
 import { catalog, isPurchasable } from '@/lib/catalog'
 
-const comprador = { nombre: 'Ana Pérez', email: 'ana@example.com', telefono: '3764 123456' }
+const comprador = { nombre: 'Ana Pérez', email: 'ana@example.com', telefono: '3764 123456', documento: '30123456' }
 const entrega = { tipo: 'envio', calle: 'Calle 1', numero: '234', piso: '', depto: '', ciudad: 'Posadas', provincia: 'N', cp: '3300' }
 
 describe('pedido del lado del servidor', () => {
@@ -34,6 +34,7 @@ describe('pedido del lado del servidor', () => {
     expect(armarPedido({ items: [{ slug: catalog.find(isPurchasable)!.slug, cantidad: 500 }], comprador, entrega }).error).toBeTruthy()
     expect(armarPedido({ items: [{ slug: catalog.find(isPurchasable)!.slug, cantidad: 1 }], comprador: { ...comprador, email: 'x' }, entrega }).error).toBeTruthy()
     expect(armarPedido({ items: [{ slug: catalog.find(isPurchasable)!.slug, cantidad: 1 }], comprador, entrega: { tipo: 'envio' } }).error).toBeTruthy()
+    expect(armarPedido({ items: [{ slug: catalog.find(isPurchasable)!.slug, cantidad: 1 }], comprador: { ...comprador, documento: '123' }, entrega }).error).toBeTruthy()
   })
 
   it('arma la dirección y valida la provincia con el código de MiCorreo', () => {

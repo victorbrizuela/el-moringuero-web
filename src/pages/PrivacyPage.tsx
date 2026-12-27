@@ -3,9 +3,9 @@ import { usePageTitle } from '@/lib/usePageTitle'
 import { site } from '@/config/site'
 
 const bloques: { titulo: string; texto: string }[] = [
-  { titulo: 'Qué datos pedimos', texto: 'Para un pedido te pedimos nombre y apellido, correo, teléfono y, si elegís envío, la dirección de entrega. No pedimos datos de tarjetas, porque el pago con tarjeta se hace en el sitio de Mercado Pago.' },
-  { titulo: 'Para qué los usamos', texto: 'Solo para preparar y enviar tu pedido, y para escribirte por ese pedido. No los vendemos ni los compartimos con nadie más.' },
-  { titulo: 'Dónde quedan', texto: 'Este sitio no guarda tus datos. Viajan cifrados a Mercado Pago, que los guarda con el pago, y a nuestro correo de pedidos. En tu navegador solo queda tu carrito, para que no lo pierdas.' },
+  { titulo: 'Qué datos pedimos', texto: 'Para un pedido te pedimos nombre y apellido, DNI o CUIT, correo, teléfono y, si elegís envío, la dirección de entrega. Nunca te pedimos los datos de tu tarjeta.' },
+  { titulo: 'Para qué los usamos', texto: 'Para preparar y enviar tu pedido, facturarlo y escribirte por ese pedido. Para el envío, tu nombre, teléfono y dirección van a Correo Argentino. No los vendemos ni los usamos para otra cosa.' },
+  { titulo: 'Dónde quedan', texto: 'Guardamos cada pedido en un almacenamiento privado, para que puedas seguirlo en Mis pedidos con tu número de pedido y tu correo. Si pagás con Mercado Pago, también quedan con el pago. En tu navegador solo queda tu carrito.' },
   { titulo: 'Tus derechos', texto: 'Podés pedirnos ver, corregir o borrar tus datos cuando quieras, escribiéndonos por WhatsApp o por correo. La Ley 25.326 de Protección de los Datos Personales te ampara, y la Agencia de Acceso a la Información Pública es el organismo de control.' },
 ]
 

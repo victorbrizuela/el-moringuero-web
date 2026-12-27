@@ -7,6 +7,7 @@
 import { armarPedido, sinCache } from './_pedido.js'
 import { avisar, resumen } from './_aviso.js'
 import { importarEnvio, sumarEnvio } from './_micorreo.js'
+import { guardar } from './_pedidos.js'
 
 export default async function handler(req, res) {
   sinCache(res)
@@ -27,6 +28,7 @@ export default async function handler(req, res) {
     banco: process.env.TRANSFERENCIA_BANCO || '',
   }
   // El envío queda cargado en MiCorreo; la etiqueta se imprime una vez acreditada la transferencia.
+  await guardar(pedido, { estado: 'esperando-transferencia' })
   const enMiCorreo = await importarEnvio(pedido)
   const avisado = await avisar(`Pedido ${pedido.numero} por transferencia`, `${resumen(pedido)}${enMiCorreo ? '\n\nEnvío cargado en MiCorreo. Imprimí la etiqueta cuando se acredite la transferencia.' : ''}`)
   const pesos = (n) => `$ ${Math.round(n).toLocaleString('es-AR')}`
@@ -39,11 +41,11 @@ export default async function handler(req, res) {
       `Total a transferir: ${pesos(pedido.total)}`,
       datosCuenta || 'Te escribimos con los datos de la cuenta.',
       '',
-      'Cuando hagas la transferencia, respondé este correo con el comprobante.',
+      'Cuando hagas la transferencia, subí el comprobante en Mis pedidos o respondé este correo.',
       '',
-      resumen(pedido),
+      resumen(pedido, false),
     ].join('\n'),
     pedido.comprador.email,
   )
-  res.status(200).json({ numero: pedido.numero, total: pedido.total, cuenta: cuenta.alias || cuenta.cbu ? cuenta : null, resumen: resumen(pedido), avisado })
+  res.status(200).json({ numero: pedido.numero, total: pedido.total, cuenta: cuenta.alias || cuenta.cbu ? cuenta : null, resumen: resumen(pedido, false), avisado })
 }

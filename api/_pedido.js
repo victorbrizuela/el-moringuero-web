@@ -34,10 +34,11 @@ export function armarPedido(body) {
   if (!lineas.length) return { error: 'Tu pedido está vacío.' }
 
   const c = body.comprador || {}
-  const comprador = { nombre: texto(c.nombre, 80), email: texto(c.email, 120).toLowerCase(), telefono: texto(c.telefono, 30) }
+  const comprador = { nombre: texto(c.nombre, 80), email: texto(c.email, 120).toLowerCase(), telefono: texto(c.telefono, 30), documento: texto(c.documento, 20).replace(/\D/g, '') }
   if (comprador.nombre.length < 3) return { error: 'Falta tu nombre y apellido.' }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(comprador.email)) return { error: 'Revisá tu correo.' }
   if (comprador.telefono.replace(/\D/g, '').length < 8) return { error: 'Revisá tu teléfono.' }
+  if (!/^\d{7,11}$/.test(comprador.documento)) return { error: 'Revisá tu DNI o CUIT: van de 7 a 11 números.' }
 
   const e = body.entrega || {}
   const entrega = e.tipo === 'retiro'

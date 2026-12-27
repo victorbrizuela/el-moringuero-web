@@ -61,13 +61,17 @@ function Pedido({ estado, numero }: { estado: keyof typeof textos; numero: strin
           )}
           <div className="grid gap-3 border-t border-linea pt-5">
             <p className="rotulo">Paso 2 · Mandanos el comprobante</p>
-            <p className="text-[0.95rem] text-suave">Indicá el número de pedido {numero}. También te lo enviamos por correo.</p>
-            <a href={whatsappLink(`Hola, les mando el comprobante del pedido ${numero}.\n\n${transferencia.resumen}`)} target="_blank" rel="noopener" className="btn btn-primario w-full sm:w-fit"><Icon name="chat" />Enviar comprobante</a>
+            <p className="text-[0.95rem] text-suave">Subilo en Mis pedidos o mandalo por WhatsApp con el número {numero}.</p>
+            <div className="flex flex-wrap gap-3">
+              <Link to={`/mis-pedidos?numero=${numero}`} className="btn btn-primario">Subir comprobante</Link>
+              <a href={whatsappLink(`Hola, les mando el comprobante del pedido ${numero}.\n\n${transferencia.resumen}`)} target="_blank" rel="noopener" className="btn btn-contorno"><Icon name="chat" />Por WhatsApp</a>
+            </div>
           </div>
         </div>
       )}
       <div className="flex flex-wrap gap-3">
         {estado === 'rechazado' ? <Link to="/checkout" className="btn btn-oscuro">Volver al pago</Link> : <Link to="/tienda" className="btn btn-contorno">Seguir comprando</Link>}
+        {numero && estado !== 'rechazado' && <Link to={`/mis-pedidos?numero=${numero}`} className="btn btn-contorno">Ver mi pedido</Link>}
       </div>
     </section>
   )

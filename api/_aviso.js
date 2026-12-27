@@ -5,7 +5,17 @@
  */
 const pesos = (n) => `$ ${Math.round(n).toLocaleString('es-AR')}`
 
-export function resumen(p) {
+/** Enlace de WhatsApp al comprador, con su teléfono en formato internacional (Argentina por defecto). */
+export function whatsappComprador(telefono) {
+  let d = String(telefono || '').replace(/\D/g, '')
+  if (!d) return ''
+  if (d.startsWith('00')) d = d.slice(2)
+  if (d.startsWith('0')) d = d.slice(1)
+  if (!d.startsWith('54')) d = '549' + d
+  return `https://wa.me/${d}`
+}
+
+export function resumen(p, paraVendedor = true) {
   const items = p.lineas.map((l) => `${l.cantidad} x ${l.nombre} (${pesos(l.precio)})`).join('\n')
   const entrega = p.entrega.tipo === 'retiro' ? 'Retira en Posadas' : `Envío a ${p.entrega.direccion}, ${p.entrega.ciudad}, ${p.entrega.provinciaNombre || p.entrega.provincia} (${p.entrega.cp})`
   return [
@@ -20,8 +30,10 @@ export function resumen(p) {
     `Pago: ${p.pago === 'transferencia' ? 'transferencia' : 'Mercado Pago'}`,
     '',
     `${p.comprador.nombre} · ${p.comprador.email} · ${p.comprador.telefono}`,
+    p.comprador.documento && `DNI/CUIT ${p.comprador.documento}`,
+    paraVendedor && whatsappComprador(p.comprador.telefono) && `WhatsApp: ${whatsappComprador(p.comprador.telefono)}`,
     entrega,
-  ].filter((x) => x !== null).join('\n')
+  ].filter((x) => x !== null && x !== '' && x !== false).join('\n')
 }
 
 /** Correo a la casilla de pedidos y, si se pasa `para`, al comprador. */

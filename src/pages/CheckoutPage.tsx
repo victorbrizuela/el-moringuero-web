@@ -58,7 +58,7 @@ export function CheckoutPage() {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     const v = (k: string) => String(f.get(k) ?? '')
-    const comprador = { nombre: v('nombre'), email: v('email'), telefono: v('telefono') }
+    const comprador = { nombre: v('nombre'), email: v('email'), telefono: v('telefono'), documento: v('documento') }
     const entrega: Entrega = tipo === 'retiro' ? { tipo } : { tipo, calle: v('calle'), numero: v('numero'), piso: v('piso'), depto: v('depto'), ciudad: v('ciudad'), provincia: v('provincia'), cp: v('cp') }
     setEnviando(true)
     setError(null)
@@ -91,6 +91,7 @@ export function CheckoutPage() {
               <Campo label="Correo"><input name="email" type="email" required autoComplete="email" maxLength={120} className={campo} /></Campo>
               <Campo label="Teléfono"><input name="telefono" type="tel" required autoComplete="tel" minLength={8} maxLength={30} className={campo} /></Campo>
             </div>
+            <Campo label="DNI o CUIT"><input name="documento" required inputMode="numeric" pattern="[0-9]{7,11}" maxLength={11} title="Entre 7 y 11 números, sin puntos ni guiones" onInput={(e) => { e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '') }} className={campo} /></Campo>
           </fieldset>
 
           <fieldset className="grid gap-4">
