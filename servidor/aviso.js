@@ -45,5 +45,6 @@ export async function avisar(asunto, cuerpo, para) {
     headers: { 'api-key': BREVO_API_KEY, 'content-type': 'application/json' },
     body: JSON.stringify({ sender: { email: PEDIDOS_REMITENTE, name: 'El Moringuero' }, to: [{ email: para || PEDIDOS_EMAIL }], subject: asunto, textContent: cuerpo, ...(para ? { replyTo: { email: PEDIDOS_EMAIL } } : {}) }),
   }).catch(() => null)
+  if (!r || !r.ok) console.error('Brevo no envió el correo', r?.status, r ? (await r.text().catch(() => '')).slice(0, 300) : 'sin respuesta')
   return Boolean(r && r.ok)
 }
