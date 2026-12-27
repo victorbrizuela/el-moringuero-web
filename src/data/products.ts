@@ -1,33 +1,32 @@
 // Generado a partir del catálogo anterior. Desde ahora se edita a mano acá.
 // Un texto vacío ("") o un número en null se muestra en el sitio como "a confirmar".
 import type { Product } from '@/types/catalog'
+import { combosX2 } from './combos'
 
-export const products: Product[] = [
+/** Productos sueltos, de a un envase. Los packs x2 se arman solos a partir de estos (ver combos.ts). */
+const individuales: Product[] = [
   {
     slug: "moringa-400",
     name: "Moringa 400 mg",
     summary: "Hoja de moringa molida y comprimida, sin otros ingredientes.",
-    presentation: "180 comprimidos (2 potes de 90)",
+    presentation: "90 comprimidos de 400 mg",
     format: "comprimidos",
     needs: [
       "energia"
     ],
-    price: 24990,
+    price: null,
     availability: "available",
     featured: true,
     images: [
-      "img/productos/moringa-400-1.webp",
-      "img/productos/moringa-400-0.webp",
-      "img/productos/moringa-400-2.webp",
-      "img/productos/moringa-400-3.webp"
+      "img/productos/moringa-400-1.webp"
     ],
     unit: "comprimido",
-    containers: { count: 2, units: 90, name: "pote" },
+    containers: { count: 1, units: 90, name: "pote" },
     dailyDose: 3,
     dailyDoseMin: 2,
-    daysSupply: 60,
-    daysSupplyMax: 90,
-    supplyText: "180 comprimidos, 2 a 3 por día, 60 a 90 días",
+    daysSupply: 30,
+    daysSupplyMax: 45,
+    supplyText: "90 comprimidos, 2 a 3 por día, 30 a 45 días",
     ingredients: [
       "moringa"
     ],
@@ -66,31 +65,32 @@ export const products: Product[] = [
       "combo-3-meses",
       "moringa-vitc-comprimidos"
     ],
-    pending: []
+    pending: [
+      "Precio del pote solo (Victor dio de ejemplo 13.000 a 14.000)."
+    ]
   },
   {
     slug: "golden-mix-capsulas",
     name: "Golden Mix",
     summary: "Cúrcuma, jengibre, pimienta negra, moringa y vitamina C en una cápsula.",
-    presentation: "180 cápsulas de 220 mg (2 potes de 90)",
+    presentation: "90 cápsulas de 220 mg",
     format: "capsulas",
     needs: [
       "digestion"
     ],
-    price: 25899,
+    price: null,
     availability: "available",
     featured: true,
     images: [
-      "img/productos/golden-mix-capsulas-2.webp",
-      "img/productos/golden-mix-capsulas-1.webp"
+      "img/productos/golden-mix-capsulas-2.webp"
     ],
     unit: "cápsula",
-    containers: { count: 2, units: 90, name: "pote" },
+    containers: { count: 1, units: 90, name: "pote" },
     dailyDose: 3,
     dailyDoseMin: 2,
-    daysSupply: 60,
-    daysSupplyMax: 90,
-    supplyText: "180 cápsulas, 2 a 3 por día, 60 a 90 días",
+    daysSupply: 30,
+    daysSupplyMax: 45,
+    supplyText: "90 cápsulas, 2 a 3 por día, 30 a 45 días",
     ingredients: [
       "curcuma",
       "jengibre",
@@ -150,6 +150,7 @@ export const products: Product[] = [
       "golden-mix-comprimidos"
     ],
     pending: [
+      "Precio del pote solo.",
       "Miligramos de cúrcuma, jengibre, moringa y pimienta por cápsula (la vitamina C por cápsula sale de 48 mg ÷ 3)."
     ]
   },
@@ -157,25 +158,24 @@ export const products: Product[] = [
     slug: "moringa-vitc-comprimidos",
     name: "Moringa + Vitamina C",
     summary: "Hoja de moringa con vitamina C, en comprimidos.",
-    presentation: "180 comprimidos de 400 mg (2 potes de 90)",
+    presentation: "90 comprimidos de 400 mg",
     format: "comprimidos",
     needs: [
       "energia"
     ],
-    price: 24645,
+    price: null,
     availability: "available",
     featured: true,
     images: [
-      "img/productos/moringa-vitc-comprimidos-1.webp",
-      "img/productos/moringa-vitc-comprimidos-2.webp"
+      "img/productos/moringa-vitc-comprimidos-1.webp"
     ],
     unit: "comprimido",
-    containers: { count: 2, units: 90, name: "pote" },
+    containers: { count: 1, units: 90, name: "pote" },
     dailyDose: 3,
     dailyDoseMin: 2,
-    daysSupply: 60,
-    daysSupplyMax: 90,
-    supplyText: "180 comprimidos, 2 a 3 por día, 60 a 90 días",
+    daysSupply: 30,
+    daysSupplyMax: 45,
+    supplyText: "90 comprimidos, 2 a 3 por día, 30 a 45 días",
     ingredients: [
       "moringa",
       "vitamina-c"
@@ -205,7 +205,7 @@ export const products: Product[] = [
     faq: [
       {
         q: "¿En qué se diferencia de las cápsulas?",
-        a: "Es la misma combinación. Los comprimidos vienen en dos potes de 90 y rinden de 60 a 90 días. Las cápsulas vienen en un pote de 90 que rinde de 30 a 45 días."
+        a: "Es la misma combinación. Los comprimidos son de 400 mg y las cápsulas de 220 mg. Los dos vienen en potes de 90."
       }
     ],
     related: [
@@ -214,6 +214,7 @@ export const products: Product[] = [
       "hibiscus-complex"
     ],
     pending: [
+      "Precio del pote solo.",
       "Miligramos de moringa y de vitamina C por comprimido."
     ]
   },
@@ -705,12 +706,12 @@ export const products: Product[] = [
     slug: "golden-mix-comprimidos",
     name: "Golden Mix comprimidos",
     summary: "La fórmula Golden Mix en comprimidos de 450 mg.",
-    presentation: "180 comprimidos de 450 mg (2 frascos de 90)",
+    presentation: "90 comprimidos de 450 mg",
     format: "comprimidos",
     needs: [
       "digestion"
     ],
-    price: 27200,
+    price: null,
     availability: "out-of-stock",
     featured: false,
     images: [
@@ -718,12 +719,12 @@ export const products: Product[] = [
       "img/productos/golden-mix-comprimidos-2.webp"
     ],
     unit: "comprimido",
-    containers: { count: 2, units: 90, name: "frasco" },
+    containers: { count: 1, units: 90, name: "frasco" },
     dailyDose: 3,
     dailyDoseMin: 2,
-    daysSupply: 60,
-    daysSupplyMax: 90,
-    supplyText: "180 comprimidos, 2 a 3 por día, 60 a 90 días",
+    daysSupply: 30,
+    daysSupplyMax: 45,
+    supplyText: "90 comprimidos, 2 a 3 por día, 30 a 45 días",
     ingredients: [
       "curcuma",
       "vitamina-c",
@@ -761,7 +762,7 @@ export const products: Product[] = [
     faq: [
       {
         q: "¿Cápsulas o comprimidos?",
-        a: "Los comprimidos tienen 1.350 mg de activos por porción de 3 y rinden de 60 a 90 días."
+        a: "Los comprimidos tienen 1.350 mg de activos por porción de 3. Las cápsulas son más chicas y fáciles de tragar."
       }
     ],
     related: [
@@ -770,6 +771,7 @@ export const products: Product[] = [
       "combo-3-meses"
     ],
     pending: [
+      "Precio del pote solo.",
       "Miligramos de jengibre, moringa y pimienta negra por porción."
     ]
   },
@@ -1008,3 +1010,5 @@ export const products: Product[] = [
     ]
   }
 ]
+
+export const products: Product[] = [...individuales, ...combosX2(individuales)]

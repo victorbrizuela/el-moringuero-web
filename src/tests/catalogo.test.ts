@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { products } from '@/data/products'
 import { ingredients } from '@/data/ingredients'
 import { needs, lines, formats } from '@/data/taxonomy'
-import { catalog, featuredProducts, lineOf, relatedProducts } from '@/lib/catalog'
+import { catalog, featuredProducts, getProduct, lineOf, relatedProducts } from '@/lib/catalog'
 import { priceWith } from '@/lib/payment'
 import { packageUnits } from '@/lib/shipping'
 import { orderMessage } from '@/lib/whatsapp'
@@ -59,7 +59,8 @@ describe('pedido', () => {
   })
 
   it('cuenta los potes de cada presentación para el envío', () => {
-    expect(packageUnits([{ product: moringa, quantity: 1 }])).toBe(2)
+    expect(packageUnits([{ product: moringa, quantity: 1 }])).toBe(1)
+    expect(packageUnits([{ product: getProduct('moringa-400-x2')!, quantity: 1 }])).toBe(2)
     expect(packageUnits([{ product: pack, quantity: 2 }])).toBe(6)
   })
 

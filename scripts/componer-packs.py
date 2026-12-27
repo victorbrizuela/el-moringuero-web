@@ -34,6 +34,14 @@ def componer(potes: list[Image.Image]) -> Image.Image:
     return lienzo
 
 
+X2 = {
+    "moringa-400": "moringa-400-1.png",
+    "golden-mix-capsulas": "golden-mix-pote.png",
+    "moringa-vitc-comprimidos": "moringa-vitc-comprimidos-1.png",
+    "golden-mix-comprimidos": "golden-mix-comprimidos-1.webp",
+}
+
+
 def main() -> None:
     moringa = Image.open(CARPETA / "moringa-400-1.png").convert("RGBA")
     moringa = moringa.crop(moringa.getbbox())
@@ -41,6 +49,11 @@ def main() -> None:
     golden = golden.crop(golden.getbbox())
     componer([moringa, golden, moringa]).save(CARPETA / "combo-3-meses-1.png")
     componer([moringa, moringa, moringa]).save(CARPETA / "pack-3-meses-1.png")
+    # Packs x2: dos potes iguales, lado a lado.
+    for nombre, archivo in X2.items():
+        pote = Image.open(CARPETA / archivo).convert("RGBA")
+        pote = pote.crop(pote.getbbox())
+        componer([pote, pote]).save(CARPETA / f"{nombre}-x2-1.png")
 
 
 if __name__ == "__main__":

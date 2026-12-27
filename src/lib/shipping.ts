@@ -25,8 +25,9 @@ export async function shippingAvailable(): Promise<boolean> {
 /** Cuántos potes van en el paquete: los packs dicen en su presentación cuántos traen ("2 potes de 90"). */
 export function packageUnits(lines: CartLine[]) {
   return lines.reduce((n, l) => {
-    const potes = /(\d+)\s*potes?/i.exec(l.product.presentation)
-    return n + l.quantity * (potes ? parseInt(potes[1], 10) : 1)
+    const potes = /(\d+)\s*(potes?|frascos?)/i.exec(l.product.presentation)
+    const envases = l.product.containers?.count ?? (potes ? parseInt(potes[1], 10) : 1)
+    return n + l.quantity * envases
   }, 0)
 }
 

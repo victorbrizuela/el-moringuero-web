@@ -115,8 +115,12 @@ export function formatName(id: FormatId) {
   return formats.find((f) => f.id === id)?.name ?? id
 }
 
-/** Orden de la tienda: primero lo que se puede comprar, después sin stock, al final lo que viene. */
+/**
+ * Orden de la tienda: primero los productos sueltos y abajo los packs y combos.
+ * Dentro de cada grupo, primero lo que se puede comprar, después sin stock, al final lo que viene.
+ */
 const ORDER = { available: 0, 'out-of-stock': 1, 'coming-soon': 2 } as const
 export function sortForShop(list: Product[]) {
-  return [...list].sort((a, b) => ORDER[a.availability] - ORDER[b.availability])
+  const pack = (p: Product) => (p.format === 'pack' ? 1 : 0)
+  return [...list].sort((a, b) => pack(a) - pack(b) || ORDER[a.availability] - ORDER[b.availability])
 }

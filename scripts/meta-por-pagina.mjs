@@ -19,13 +19,9 @@ const paginas = [
   { ruta: 'contacto', titulo: 'Contacto', desc: 'Comprá por WhatsApp o en Mercado Libre. Envíos a todo el país, retiro en Posadas y 5 % de descuento pagando por transferencia.' },
 ]
 
-const src = readFileSync(new URL('../src/data/products.ts', import.meta.url), 'utf8')
-const campo = (b, k) => (b.match(new RegExp(`${k}: "([^"]*)"`)) || [])[1]
-for (const b of src.split(/\n  \{\n/).slice(1)) {
-  const slug = campo(b, 'slug')
-  if (!slug) continue
-  const og = existsSync(new URL(`../public/og/${slug}.jpg`, import.meta.url)) ? `og/${slug}.jpg` : undefined
-  paginas.push({ ruta: `producto/${slug}`, titulo: campo(b, 'name'), desc: `${campo(b, 'summary')} ${campo(b, 'presentation')}.`, og })
+for (const p of JSON.parse(readFileSync(new URL('./.catalogo.json', import.meta.url), 'utf8'))) {
+  const og = existsSync(new URL(`../public/og/${p.slug}.jpg`, import.meta.url)) ? `og/${p.slug}.jpg` : undefined
+  paginas.push({ ruta: `producto/${p.slug}`, titulo: p.name, desc: `${p.summary} ${p.presentation}.`, og })
 }
 
 for (const p of paginas) {

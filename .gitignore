@@ -5,3 +5,4 @@ dist
 dist-pages
 __pycache__/
 .hoja-prev.mjs
+scripts/.catalogo.json
