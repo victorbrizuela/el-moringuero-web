@@ -29,7 +29,7 @@ export function Hero() {
         <p className="rotulo !text-lima">Cultivo propio en Misiones</p>
         <h1 className="max-w-[13ch] font-serif text-[clamp(3rem,min(6.2vw,10svh),6.2rem)] leading-[0.98]">Nace en la tierra colorada</h1>
         <p className="max-w-[36ch] text-[1.15rem] leading-relaxed text-papel/85 md:text-[1.25rem]">Cada hoja pasa por nuestras manos, desde el campo hasta el frasco.</p>
-        <Link to="/tienda" className="btn btn-lima mt-2 min-w-[15rem]">Descubrí la tienda</Link>
+        <Link to="/tienda" className="btn btn-lima mt-2 min-w-[15rem]">Ver la tienda</Link>
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[.92rem] text-papel/85" aria-label="Por qué El Moringuero">
           {garantias.map((g) => (
             <li key={g.text} className="flex items-center gap-2"><Icon name={g.icon} className="size-5 text-lima" />{g.text}</li>

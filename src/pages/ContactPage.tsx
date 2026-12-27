@@ -28,7 +28,7 @@ export function ContactPage() {
     {
       icon: 'chat',
       title: 'Por WhatsApp',
-      body: 'Si tenés dudas sobre qué producto elegir, te asesoramos con gusto.',
+      body: 'Si no sabés qué producto elegir, te ayudamos por WhatsApp.',
       action: (
         <>
           <a href={whatsappLink('Hola, les escribo desde el sitio de El Moringuero.')} target="_blank" rel="noopener" className="btn btn-primario btn-chico max-w-full whitespace-normal text-center">Escribir por WhatsApp</a>

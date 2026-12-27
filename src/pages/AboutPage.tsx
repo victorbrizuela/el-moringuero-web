@@ -79,7 +79,7 @@ export function AboutPage() {
             <span>Hoja de moringa admitida en el Código Alimentario Argentino</span>
             <span>Industria Argentina</span>
           </p>
-          <Link to="/tienda" className="btn btn-primario">Descubrí la tienda</Link>
+          <Link to="/tienda" className="btn btn-primario">Ver la tienda</Link>
         </div>
       </section>
     </>
