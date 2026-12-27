@@ -8,7 +8,6 @@ import { Process } from '@/components/home/Process'
 import { usePageTitle } from '@/lib/usePageTitle'
 import { story } from '@/data/about'
 import { PressCarousel } from '@/components/home/PressCarousel'
-import { HarvestCalendar } from '@/components/ui/HarvestCalendar'
 
 /** Tres fotos del mismo alto y la misma proporción, alineadas. */
 const photos = [
@@ -18,7 +17,7 @@ const photos = [
 ]
 
 export function AboutPage() {
-  usePageTitle('Nosotros', 'Somos una empresa familiar de Olegario Víctor Andrade, Misiones. Cultivamos moringa en el entorno de la selva misionera, la secamos a la sombra y elaboramos nuestros productos.')
+  usePageTitle('Nosotros', 'Desde Olegario Víctor Andrade, Misiones, cultivamos moringa en el entorno de la selva misionera, la secamos a la sombra y elaboramos nuestros productos.')
   return (
     <>
       <header className="primera-pantalla relative isolate flex items-end overflow-hidden text-papel">
@@ -42,13 +41,6 @@ export function AboutPage() {
         </Reveal>
       </section>
 
-      <section className="bg-arena">
-        <Reveal className="contenedor grid gap-5 py-14 md:py-20">
-          <p className="rotulo">El año en el campo</p>
-          <HarvestCalendar />
-        </Reveal>
-      </section>
-
       <section className="seccion contenedor grid auto-cols-[80%] grid-flow-col gap-4 overflow-x-auto [scrollbar-width:none] snap-x snap-mandatory scroll-px-[clamp(1.25rem,4.4vw,4rem)] sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-3 sm:overflow-visible">
         {photos.map((p, i) => (
           <Reveal as="figure" key={p.src} delay={i * 90} className="grid snap-start content-start gap-3">
@@ -67,12 +59,12 @@ export function AboutPage() {
         <Reveal className="grid content-start gap-5">
           <p className="rotulo">Sin agroquímicos</p>
           <h2 className="titulo-lg max-w-[14ch]">Un cultivo limpio, de la tierra al frasco</h2>
-          <p className="text-[1.08rem] leading-relaxed text-suave">Abonamos con lombricompuesto y no aplicamos herbicidas ni insecticidas sobre las plantas. Lo único que usamos es cebo para hormigas, colocado en el suelo. Alrededor de los lotes dejamos crecer otras especies, que ayudan a mantener alejadas las plagas.</p>
+          <p className="text-[1.08rem] leading-relaxed text-suave">Abonamos con lombricompuesto y no aplicamos herbicidas ni insecticidas sobre las plantas. Lo único que usamos es cebo para hormigas, colocado en el suelo. Alrededor de las plantas dejamos crecer otras especies, que ayudan a mantener alejadas las plagas.</p>
         </Reveal>
         <Reveal className="grid content-start gap-5">
           <p className="rotulo">Con la universidad</p>
           <h2 className="titulo-lg max-w-[14ch]">La rama también tiene futuro</h2>
-          <p className="text-[1.08rem] leading-relaxed text-suave">Después del secado, la rama vuelve al lote como materia orgánica. Junto con la Facultad de Ingeniería de la UBA estudiamos otros usos para ella, como convertirla en carbón activado para filtrar agua.</p>
+          <p className="text-[1.08rem] leading-relaxed text-suave">Después del secado, la rama vuelve al campo como materia orgánica. Junto con la Facultad de Ingeniería de la UBA estudiamos otros usos para ella, como convertirla en carbón activado para filtrar agua.</p>
         </Reveal>
       </section>
 

@@ -20,7 +20,7 @@ export function FarmStory() {
       <Reveal className="grid content-center gap-8 px-[clamp(1.25rem,6vw,7rem)] py-16 md:py-24">
         <div className="grid gap-4">
           <p className="rotulo !text-lima">Origen</p>
-          <h2 className="max-w-[14ch] titulo-editorial">Del lote al frasco, en nuestras manos</h2>
+          <h2 className="max-w-[14ch] titulo-editorial">Del campo al frasco, en nuestras manos</h2>
         </div>
         <ul className="grid gap-6">
           {steps.map((s) => (
