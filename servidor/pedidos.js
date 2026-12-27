@@ -120,7 +120,7 @@ export async function guardar(pedido, cambios = {}, nota) {
         envio: pedido.envio,
         total: pedido.total,
       })
-      if (error) return null
+      if (error) { console.error('No se pudo guardar el pedido', pedido.numero, error.message); return null }
       await db().from('pedido_eventos').insert({ numero: pedido.numero, estado: cambios.estado || 'esperando-pago', nota: nota || null })
       return leer(pedido.numero)
     }

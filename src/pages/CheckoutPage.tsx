@@ -70,8 +70,9 @@ export function CheckoutPage() {
       }
       const pedido = await crearPedido(lines, comprador, entrega)
       localStorage.setItem(PEDIDO_KEY, JSON.stringify(pedido))
-      // Primero se pasa a la página del pedido y después se vacía el carrito, así no se ve "Tu pedido está vacío".
-      navigate(`/pedido?estado=transferencia&numero=${pedido.numero}&llave=${pedido.llave}`)
+      // Primero se pasa a la página del pedido (que se carga aparte) y recién después se vacía el carrito,
+      // así no se ve "Tu pedido está vacío" mientras carga.
+      await navigate(`/pedido?estado=transferencia&numero=${pedido.numero}&llave=${pedido.llave}`)
       clear()
     } catch (err) {
       setError((err as Error).message)
