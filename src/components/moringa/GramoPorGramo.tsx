@@ -12,11 +12,11 @@ export function GramoPorGramo() {
       <div className="grid gap-8">
         <figcaption className="grid content-start gap-4">
           <p className="rotulo text-lima">Gramo por gramo</p>
-          <p className="max-w-[16ch] font-serif text-[2.1rem] leading-[1.1] md:text-[2.6rem]">Gramo por gramo</p>
-          <p className="leading-relaxed text-papel/80">La hoja seca concentra minerales y proteína. Comparada con alimentos de todos los días, aporta varias veces más.</p>
-          <p className="text-[.85rem] text-papel/70">Comparación cada 100 g.</p>
+          <p className="max-w-[18ch] font-serif text-[2.1rem] leading-[1.1] md:text-[2.6rem]">Una hoja que concentra nutrientes</p>
+          <p className="leading-relaxed text-papel/80">Seca, la hoja de moringa reúne minerales, proteína y vitaminas en poco peso.</p>
         </figcaption>
-        <ul className="grid content-start">
+        {/* Las comparaciones con otros alimentos se muestran recién cuando estén verificadas con una tabla oficial. */}
+        {leafComparisons.verified && <ul className="grid content-start">
           {leafComparisons.items.map((c) => (
             <li key={c.nutrient} className="grid grid-cols-[3.5rem_1fr] items-center gap-x-4 border-b border-papel/10 py-4 first:pt-0 md:grid-cols-[4.5rem_6rem_1fr]">
               <img src={asset(c.image)} alt={c.food} loading="lazy" className="size-14 rounded-full object-cover ring-2 ring-lima/25 md:size-[4.5rem]" />
@@ -28,7 +28,7 @@ export function GramoPorGramo() {
               </div>
             </li>
           ))}
-        </ul>
+        </ul>}
       </div>
       <div className="grid gap-5 border-t border-papel/15 pt-8">
         <p className="font-serif text-[1.5rem]">Lo que tiene cada 100 g de hoja seca</p>
@@ -41,7 +41,6 @@ export function GramoPorGramo() {
           ))}
         </ul>
         <p className="flex flex-wrap items-center gap-3 text-[.8rem] text-papel/65">
-          {!leafComparisons.verified && <span className="rounded-full bg-pendiente px-2.5 py-1 text-[.7rem] font-bold uppercase tracking-wider text-[#6b5a00]">Comparaciones a verificar</span>}
           <span>Valores por 100 g: <a href={leafNutrients.source.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-papel">{leafNutrients.source.label}</a>.</span>
         </p>
       </div>

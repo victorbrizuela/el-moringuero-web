@@ -59,7 +59,7 @@ const individuales: Product[] = [
       },
       {
         q: "¿Se puede tomar con otros suplementos?",
-        a: "Sí."
+        a: "Sí, se puede combinar con el resto de nuestros productos."
       }
     ],
     related: [
@@ -791,7 +791,7 @@ const individuales: Product[] = [
   {
     slug: "pack-3-meses",
     name: "Pack 3 meses",
-    summary: "Tres potes de Moringa 400 mg. Tres meses.",
+    summary: "Tres potes de Moringa 400 mg, para tres meses.",
     presentation: "270 comprimidos (3 potes de 90)",
     format: "pack",
     needs: [
@@ -899,7 +899,7 @@ const individuales: Product[] = [
       },
       {
         q: "¿Se pueden tomar juntos?",
-        a: "Sí."
+        a: "Sí, en el mismo día: la moringa con las comidas y el Golden Mix un rato antes o después."
       }
     ],
     related: [

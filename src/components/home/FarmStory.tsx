@@ -6,7 +6,7 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 
 const steps: { icon: IconName; title: string; text: string }[] = [
   { icon: 'sprout', title: 'Cultivo propio', text: `Dos predios de producción en ${site.origin}, sin agroquímicos.` },
-  { icon: 'sun', title: 'Secado natural', text: 'En invernadero, de manera natural.' },
+  { icon: 'sun', title: 'Secado natural', text: 'Secamos la hoja de manera natural, en invernadero.' },
   { icon: 'jar', title: 'Elaboración propia', text: `Molienda, comprimido y envasado en planta propia. RNE ${site.rne}.` },
 ]
 

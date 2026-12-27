@@ -45,7 +45,7 @@ export function ShopPage() {
         title={heading ? heading.name : 'Todos los productos'}
         image={activeNeed ? undefined : activeLine ? { src: activeLine.image, alt: activeLine.name } : { src: 'img/editorial/potes-linea.webp', alt: 'Potes de El Moringuero en fila' }}
       >
-        {heading ? heading.description : 'Suplementos naturales de moringa de cultivo propio.'}
+        {heading ? heading.description : 'Suplementos naturales, con moringa de cultivo propio.'}
         {activeLine?.id === 'hongos' && !activeNeed && (
           <span className="mt-4 block"><Link to="/ingredientes?ingrediente=reishi" className="enlace enlace-flecha">Qué son el reishi y la melena de león</Link></span>
         )}

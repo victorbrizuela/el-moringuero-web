@@ -4,7 +4,7 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 export const processSteps: { title: string; text: string; icon: IconName }[] = [
   { title: 'Cultivo en tierra colorada', text: 'Sin riego, con las lluvias de la región.', icon: 'sprout' },
   { title: 'Cosecha a mano', text: 'Se corta la rama entera y la planta vuelve a brotar.', icon: 'leaf' },
-  { title: 'Secado natural', text: 'En invernadero, de manera natural.', icon: 'sun' },
+  { title: 'Secado natural', text: 'Secamos la hoja de manera natural, en invernadero.', icon: 'sun' },
   { title: 'Molienda y envasado', text: 'En planta propia, con RNE.', icon: 'jar' },
 ]
 

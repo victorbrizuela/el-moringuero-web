@@ -170,7 +170,7 @@ export function compradorTransferencia(p, sitio) {
   const contenido = `
     ${rotulo(`Pedido ${p.numero}`)}${espacio(10)}
     ${titulo(`Gracias por tu compra, ${esc(nombreDePila(p))}`)}${espacio(14)}
-    ${parrafo('Tu pedido quedó reservado. Lo preparamos y despachamos apenas se acredite la transferencia.')}
+    ${parrafo(p.entrega?.tipo === 'retiro' ? 'Tu pedido quedó reservado. Lo preparamos apenas se acredite la transferencia y te escribimos para coordinar el retiro en Posadas.' : 'Tu pedido quedó reservado. Lo preparamos y despachamos apenas se acredite la transferencia.')}
     ${espacio(24)}${bloqueCuenta}${espacio(24)}
     ${parrafo('Cuando la hagas, subí el comprobante desde Mis pedidos. También podés responder este correo con la captura.', `color:${C.suave};font-size:14px;`)}
     ${espacio(18)}${boton('Subir comprobante', misPedidos)}
@@ -181,7 +181,7 @@ export function compradorTransferencia(p, sitio) {
     ${bloqueEntrega(p)}`
 
   const texto = [
-    `Hola ${nombreDePila(p)}, gracias por tu compra. Tu pedido ${p.numero} quedó reservado y lo despachamos apenas se acredite la transferencia.`,
+    `Hola ${nombreDePila(p)}, gracias por tu compra. Tu pedido ${p.numero} quedó reservado. ${p.entrega?.tipo === 'retiro' ? 'Lo preparamos apenas se acredite la transferencia y te escribimos para coordinar el retiro en Posadas.' : 'Lo preparamos y despachamos apenas se acredite la transferencia.'}`,
     '',
     `Total a transferir: ${pesos(p.total)}`,
     ...(tieneCuenta ? [cuenta.alias && `Alias: ${cuenta.alias}`, cuenta.cbu && `CBU: ${cuenta.cbu}`, cuenta.titular && `Titular: ${cuenta.titular}`, cuenta.banco && `Banco: ${cuenta.banco}`].filter(Boolean) : ['Te escribimos con los datos de la cuenta.']),

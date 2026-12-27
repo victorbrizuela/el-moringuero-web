@@ -468,8 +468,8 @@ export const generalFaq: Faq[] = [
     a: "Si estás embarazada o amamantando, tomás alguna medicación o tenés una condición de salud, te recomendamos consultarlo con tu médico antes de empezar."
   },
   {
-    q: "¿Tienen registro?",
-    a: "Sí. Nuestra moringa está habilitada por ANMAT. La elaboramos en un establecimiento con Registro Nacional de Establecimiento (RNE 14001431), y la hoja de moringa está admitida en el Código Alimentario Argentino."
+    q: "¿Dónde se elaboran?",
+    a: "Elaboramos en un establecimiento con Registro Nacional de Establecimiento (RNE 14001431). La hoja de moringa está admitida en el Código Alimentario Argentino."
   },
   {
     q: "¿Comprimidos, cápsulas o polvo?",

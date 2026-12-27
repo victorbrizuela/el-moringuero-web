@@ -108,7 +108,7 @@ export function MyOrdersPage() {
 
       {activo && !sesion && !abierto && codigoEnviado && (
         <form onSubmit={ingresar} className="grid gap-4">
-          <p className="text-[0.95rem]">Si <span className="font-bold">{email}</span> tiene pedidos, te llegó un correo con un código de 6 números. Puede tardar un minuto; revisá también Spam o Promociones.</p>
+          <p className="text-[0.95rem]">Si <span className="font-bold">{email}</span> tiene pedidos, te mandamos un código de 6 números. Si no lo ves en un minuto, revisá Spam o Promociones.</p>
           <div className="grid gap-4 sm:grid-cols-[14rem_auto] sm:items-end">
             <label className="grid gap-1.5 text-[0.9rem] font-bold">Código
               <input name="codigo" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" maxLength={7} className={`${campo} text-center text-[1.3rem] tracking-[.3em]`} />
