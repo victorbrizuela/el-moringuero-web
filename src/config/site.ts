@@ -25,6 +25,11 @@ export const site = {
    * de Vercel y se piden recién al elegir ese pago (ver api/datos-transferencia.js).
    */
   payment: {
+    /**
+     * Precio de prueba: con un número, todo lo que tiene precio se vende a ese valor (para probar compras reales).
+     * null = precios reales. Los precios reales no se tocan: siguen en src/data.
+     */
+    testPrice: 1 as number | null,
     transferDiscount: 0.05,
     mercadoPagoLinks: {} as Record<string, string>,
   },

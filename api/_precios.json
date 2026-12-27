@@ -3,62 +3,62 @@
   "productos": {
     "moringa-vitc-capsulas": {
       "nombre": "Moringa + Vitamina C en cápsulas",
-      "precio": 14535,
+      "precio": 1,
       "envases": 1
     },
     "curcuma-plus": {
       "nombre": "Cúrcuma Plus",
-      "precio": 16055,
+      "precio": 1,
       "envases": 1
     },
     "citrato-magnesio": {
       "nombre": "Citrato de Magnesio",
-      "precio": 13585,
+      "precio": 1,
       "envases": 1
     },
     "moringa-magnesio": {
       "nombre": "Magnesio natural con moringa",
-      "precio": 13585,
+      "precio": 1,
       "envases": 1
     },
     "hibiscus-complex": {
       "nombre": "Hibiscus Complex",
-      "precio": 14448,
+      "precio": 1,
       "envases": 1
     },
     "polvo-1kg": {
       "nombre": "Polvo de moringa 1 kg",
-      "precio": 40499,
+      "precio": 1,
       "envases": 1
     },
     "moringa-triturada": {
       "nombre": "Moringa triturada",
-      "precio": 7206,
+      "precio": 1,
       "envases": 1
     },
     "pack-3-meses": {
       "nombre": "Pack 3 meses",
-      "precio": 42000,
+      "precio": 1,
       "envases": 3
     },
     "combo-3-meses": {
       "nombre": "Combo 3 meses",
-      "precio": 44000,
+      "precio": 1,
       "envases": 2
     },
     "moringa-400-x2": {
       "nombre": "Moringa 400 mg x2",
-      "precio": 24990,
+      "precio": 1,
       "envases": 2
     },
     "golden-mix-capsulas-x2": {
       "nombre": "Golden Mix x2",
-      "precio": 25899,
+      "precio": 1,
       "envases": 2
     },
     "moringa-vitc-comprimidos-x2": {
       "nombre": "Moringa + Vitamina C x2",
-      "precio": 24645,
+      "precio": 1,
       "envases": 2
     }
   }

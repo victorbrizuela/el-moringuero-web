@@ -2,9 +2,13 @@ import { products } from '@/data/products'
 import { needs, formats, lines } from '@/data/taxonomy'
 import { ingredients } from '@/data/ingredients'
 import type { Faq, FormatId, LineId, NeedId, Product } from '@/types/catalog'
+import { site } from '@/config/site'
 
 /** Lo que se muestra en el sitio: todo menos lo cargado como oculto (cosmética y mascotas, por ahora). */
-export const catalog = products.filter((p) => !p.hidden)
+const precioDePrueba = site.payment.testPrice
+export const catalog = products
+  .filter((p) => !p.hidden)
+  .map((p) => (precioDePrueba !== null && p.price !== null ? { ...p, price: precioDePrueba } : p))
 
 export function getProduct(slug: string) {
   return catalog.find((p) => p.slug === slug)
