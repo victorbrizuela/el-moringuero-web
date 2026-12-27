@@ -41,16 +41,23 @@ def igualar(t: np.ndarray, modelo: np.ndarray) -> np.ndarray:
     sx = np.clip(np.round(mb[0] + u * (mb[2] - mb[0])), 0, mw - 1).astype(int)
     sy = np.clip(np.round(mb[1] + v * (mb[3] - mb[1])), 0, mh - 1).astype(int)
     S = modelo[sy, sx]
+    # El vidrio del modelo, sin motas: un desenfoque medio que respeta los bordes de luz.
+    import cv2
+    Sl = cv2.medianBlur(S[..., :3].astype(np.uint8), 9).astype(np.float32)
     lum = t[..., :3].mean(2)
     sat = t[..., :3].max(2) - t[..., :3].min(2)
     opaco = t[..., 3] > 200
     oscuro = opaco & (lum < 75) & (sat < 70)
-    m = (oscuro & vidrio_modelo(modelo)[sy, sx]).astype(np.float32)
+    # El vidrio del modelo tiene motas oscuras sueltas (reflejos, polvo de la foto): se cierran para
+    # que esos puntos también tomen el vidrio y no queden negros, como gotas.
+    import cv2
+    vm = cv2.morphologyEx(vidrio_modelo(modelo).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8)) > 0
+    m = (oscuro & vm[sy, sx]).astype(np.float32)
     m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32) / 255 * oscuro
     o = t.copy()
     resto = opaco & ~oscuro  # etiqueta y tapa: un poco más de brillo y contraste
     o[resto, :3] = np.clip((t[resto, :3] - 128) * 1.06 + 136, 0, 255)
-    o[..., :3] = o[..., :3] * (1 - m[..., None]) + (S[..., :3] * 0.9 + t[..., :3] * 0.1) * m[..., None]
+    o[..., :3] = o[..., :3] * (1 - m[..., None]) + (Sl * 0.9 + t[..., :3] * 0.1) * m[..., None]
     return o
 
 

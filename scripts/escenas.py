@@ -27,44 +27,74 @@ SALIDA = Path("public/img/productos")
 ESCENAS = [
     ("moringa-400-x2-1", "moringa-400-2.webp", "moringa-400-1.png", 2, None, {}),
     ("moringa-400-1", "moringa-400-2.webp", "moringa-400-1.png", 2, 1, {}),
-    ("golden-mix-capsulas-x2-1", "golden-mix-capsulas-1.webp", "golden-mix-pote.png", 2, None, {"margen": 19, "umbral": 0.10}),
-    ("golden-mix-capsulas-2", "golden-mix-capsulas-1.webp", "golden-mix-pote.png", 2, 1, {"margen": 19, "umbral": 0.10}),
     ("moringa-vitc-comprimidos-x2-1", "moringa-vitc-comprimidos-2.webp", "moringa-vitc-comprimidos-1.png", 2, None, {}),
     ("moringa-vitc-comprimidos-1", "moringa-vitc-capsulas-2.webp", "moringa-vitc-capsulas-1.png", 1, 0, {}),
     ("moringa-vitc-capsulas-1", "moringa-vitc-capsulas-2.webp", "moringa-vitc-capsulas-1.png", 1, 0, {}),
     # Cúrcuma Plus: se usa el collage ya arreglado (rama limpia y raíz metida detrás del frasco).
     ("curcuma-plus-1", "../productos/curcuma-plus-2.png", "curcuma-plus-1.png", 1, 0, {}),
-    # Golden Mix comprimidos: mismo frasco y mismos ingredientes que las cápsulas.
-    ("golden-mix-comprimidos-x2-1", "golden-mix-capsulas-1.webp", "golden-mix-pote.png", 2, None, {"margen": 19, "umbral": 0.10}),
-    ("golden-mix-comprimidos-1", "golden-mix-capsulas-1.webp", "golden-mix-pote.png", 2, 1, {"margen": 19, "umbral": 0.10}),
+    # Golden Mix (cápsulas y comprimidos): lleva lo mismo que Cúrcuma Plus, así que se usa ese
+    # collage limpio, dado vuelta para que no queden iguales. El de Mercado Libre traía un
+    # resplandor blanco alrededor del frasco que no salía sin dejar manchas.
+    ("golden-mix-capsulas-x2-1", "../productos/curcuma-plus-2.png", "curcuma-plus-1.png", 1, None, {"espejo": True}),
+    ("golden-mix-capsulas-2", "../productos/curcuma-plus-2.png", "curcuma-plus-1.png", 1, 0, {"espejo": True}),
+    ("golden-mix-comprimidos-x2-1", "../productos/curcuma-plus-2.png", "curcuma-plus-1.png", 1, None, {"espejo": True}),
+    ("golden-mix-comprimidos-1", "../productos/curcuma-plus-2.png", "curcuma-plus-1.png", 1, 0, {"espejo": True}),
 ]
 
 # Productos sin collage: ingredientes de fotos-originales/elementos puestos a mano.
-# Cada uno: (elemento, x del centro, y del centro, alto), medidos en altos de frasco:
-# x desde el centro del frasco (negativo a la izquierda), y desde la tapa hacia abajo.
+# Las ramas y hojas salen desde detrás del frasco hacia afuera: cada una se apoya por la base del
+# tallo en un punto escondido detrás del frasco y se gira para que apunte hacia donde se indica.
+# Cada entrada: (elemento, y del punto de apoyo, ángulo, largo, x del punto de apoyo)
+#   y y x en altos de frasco (y desde la tapa, x desde el eje del frasco);
+#   ángulo en grados hacia donde apunta (0 derecha, -90 arriba, 180 izquierda);
+#   largo: alto del elemento en altos de frasco.
+# Los hexágonos (Mg, Zn) no tienen tallo: van derechos, centrados en el punto (x, y) que se indica.
 ELEMENTOS = Path("fotos-originales/elementos")
+# Base del tallo (fracción del ancho y alto del PNG) y hacia dónde apunta el elemento tal cual está.
+TALLOS = {
+    "rama-moringa": ((0.09, 0.80), -42),
+    "hojas-te": ((0.36, 0.95), -68),
+    "rosella": ((0.50, 0.97), -90),
+}
 MANUALES = {
-    "hibiscus-1": [("hibisco", -0.34, 0.40, 0.70), ("hojas-te", 0.30, 0.22, 0.40), ("hojas-te:espejo", -0.30, 0.86, 0.26), ("hexagono-zn", 0.34, 0.74, 0.24)],
-    "moringa-magnesio-1": [("rama-moringa", 0.34, 0.26, 0.62), ("hexagono-mg", -0.38, 0.52, 0.34), ("hexagono-mg", -0.30, 0.82, 0.18)],
-    "citrato-magnesio-1": [("hexagono-mg-celeste", -0.38, 0.45, 0.34), ("hexagono-mg-celeste", 0.37, 0.70, 0.22), ("hexagono-mg-celeste", 0.33, 0.30, 0.14)],
-    "polvo-40g-1": [("rama-moringa", 0.32, 0.26, 0.62), ("rama-moringa:espejo", -0.34, 0.62, 0.48)],
-    "polvo-1kg-1": [("rama-moringa", 0.30, 0.05, 0.80)],
+    "hibiscus-1": [("rosella", 0.36, -150, 0.62, -0.05), ("rosella:espejo", 0.62, 200, 0.46, -0.05),
+                   ("hojas-te", 0.30, -38, 0.42, 0.06), ("hojas-te:espejo", 0.78, 205, 0.30, -0.06),
+                   ("hexagono-zn", 0.74, 0, 0.24, 0.36)],
+    "moringa-magnesio-1": [("rama-moringa", 0.40, -42, 0.68, 0.06), ("hexagono-mg", 0.48, 0, 0.34, -0.40), ("hexagono-mg", 0.80, 0, 0.18, -0.31)],
+    "citrato-magnesio-1": [("hexagono-mg-celeste", 0.45, 0, 0.34, -0.38), ("hexagono-mg-celeste", 0.70, 0, 0.22, 0.37), ("hexagono-mg-celeste", 0.30, 0, 0.14, 0.33)],
+    "polvo-40g-1": [("rama-moringa", 0.34, -40, 0.66, 0.06), ("rama-moringa:espejo", 0.58, -150, 0.52, -0.06)],
+    "polvo-1kg-1": [("rama-moringa", 0.22, -52, 0.88, 0.16), ("rama-moringa:espejo", 0.26, -128, 0.76, -0.16)],
 }
 
 
 def escena_manual(portada: str, lista) -> Image.Image:
     base = Image.open(SALIDA / f"{portada}.webp").convert("RGBA")
     x0, y0, w, h = cajas_grupo(base)
+    eje = x0 + w / 2
     lienzo = Image.new("RGBA", base.size, (0, 0, 0, 0))
-    for nombre, cx, cy, alto in lista:
+    for nombre, ay, angulo, largo, ax in lista:
         nombre, _, mod = nombre.partition(":")
+        if not (ELEMENTOS / f"{nombre}.png").exists():
+            continue
         el = Image.open(ELEMENTOS / f"{nombre}.png").convert("RGBA")
+        eh = round(largo * h); ew = round(el.width * eh / el.height)
+        el = el.resize((ew, eh), Image.LANCZOS)
+        px, py = eje + ax * h, y0 + ay * h
+        if nombre not in TALLOS:  # hexágonos: derechos y centrados en el punto
+            lienzo.paste(el, (round(px - ew / 2), round(py - eh / 2)), el)
+            continue
+        (bx, by), natural = TALLOS[nombre]
         if mod == "espejo":
             el = el.transpose(Image.FLIP_LEFT_RIGHT)
-        eh = round(alto * h); ew = round(el.width * eh / el.height)
-        el = el.resize((ew, eh), Image.LANCZOS)
-        px = round(x0 + w / 2 + cx * h - ew / 2); py = round(y0 + cy * h - eh / 2)
-        lienzo.paste(el, (px, py), el)
+            bx, natural = 1 - bx, 180 - natural
+        giro = natural - angulo  # PIL gira en sentido antihorario
+        cx, cy = ew / 2, eh / 2
+        vx, vy = bx * ew - cx, by * eh - cy
+        r = np.radians(giro)
+        rot = el.rotate(giro, resample=Image.BICUBIC, expand=True)
+        nx = vx * np.cos(r) + vy * np.sin(r) + rot.width / 2
+        ny = -vx * np.sin(r) + vy * np.cos(r) + rot.height / 2
+        lienzo.paste(rot, (round(px - nx), round(py - ny)), rot)
     lienzo = suavizar_bordes(lienzo)
     lienzo.alpha_composite(base)
     return lienzo
@@ -142,17 +172,35 @@ def escena(portada: str, collage: str, frasco_png: str, n: int, ref, ajustes: di
             x0 = min(b[0] for b in c); y0 = min(b[1] for b in c)
             return x0, y0, max(b[0] + b[2] for b in c) - x0, max(b[1] + b[3] for b in c) - y0
         cc, cp = grupo(cajas_c), grupo(cajas_p)
+        if n == 1:  # un frasco en el collage: la escala sale del alto de un frasco de la portada
+            cp = (cp[0], cajas_p[0][1], cp[2], cajas_p[0][3])
     else:
         cc, cp = cajas_c[ref], cajas_p[0]
     escala = cp[3] / cc[3]
+    ajustes = dict(ajustes)
+    subir = ajustes.pop("subir", 0)  # fracción del alto del frasco, para subir los ingredientes
+    espejo = ajustes.pop("espejo", False)
     capa = ingredientes(col, frasco, cajas_c, **ajustes)
+    if espejo:
+        capa = capa.transpose(Image.FLIP_LEFT_RIGHT)
+        cc = (capa.width - cc[0] - cc[2], cc[1], cc[2], cc[3])
     if ref is not None and n > 1:
         capa = cerrar_hueco(capa, cajas_c, ref)
     capa = capa.resize((round(capa.width * escala), round(capa.height * escala)), Image.LANCZOS)
-    dx = round(cp[0] + cp[2] / 2 - (cc[0] + cc[2] / 2) * escala)
-    dy = round(cp[1] - cc[1] * escala)
+    dy = round(cp[1] - cc[1] * escala - subir * cp[3])
     lienzo = Image.new("RGBA", base.size, (0, 0, 0, 0))
-    lienzo.paste(capa, (dx, dy), capa)
+    centro_c = round((cc[0] + cc[2] / 2) * escala)
+    if ref is None and n == 1 and len(cajas_p) > 1:
+        # Collage de un frasco para una foto de varios: la mitad izquierda de los ingredientes va
+        # detrás del primer frasco y la derecha detrás del último, así se ven a los costados.
+        izq, der = cajas_p[0], cajas_p[-1]
+        mitad_i = capa.crop((0, 0, centro_c, capa.height))
+        mitad_d = capa.crop((centro_c, 0, capa.width, capa.height))
+        lienzo.paste(mitad_i, (round(izq[0] + izq[2] / 2) - centro_c, dy), mitad_i)
+        lienzo.paste(mitad_d, (round(der[0] + der[2] / 2), dy), mitad_d)
+    else:
+        dx = round(cp[0] + cp[2] / 2 - centro_c)
+        lienzo.paste(capa, (dx, dy), capa)
     lienzo = suavizar_bordes(lienzo)
     lienzo.alpha_composite(base)
     return lienzo

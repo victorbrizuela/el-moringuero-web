@@ -44,23 +44,38 @@ def ubicar_frascos(collage: Image.Image, frasco: Image.Image, n: int = 1) -> lis
     return sorted(cajas)
 
 
-def ingredientes(collage: Image.Image, frasco: Image.Image, cajas, umbral: float = 0.05, margen: int = 9) -> Image.Image:
+def ingredientes(collage: Image.Image, frasco: Image.Image, cajas, umbral: float = 0.05, margen: int = 9, halo: int = 71) -> Image.Image:
     """Capa RGBA con los ingredientes del collage, sin fondo, sin reflejo del piso y sin los frascos."""
     if collage.mode in ("RGBA", "LA", "P"):  # algunos collages ya vienen recortados: se apoyan sobre blanco
         blanco = Image.new("RGBA", collage.size, (255, 255, 255, 255))
         blanco.alpha_composite(collage.convert("RGBA"))
         collage = blanco
     rgb = np.asarray(collage.convert("RGB")).astype(np.float32) / 255
-    alpha = np.clip(((1 - rgb).max(2) - umbral) / 0.12, 0, 1)
     piso = max(y + h for _, y, _, h in cajas)
-    sat = rgb.max(2) - rgb.min(2)
-    Y = np.arange(rgb.shape[0])[:, None]
-    alpha[(Y > piso - 40) & (sat < 0.12) & (rgb.mean(2) > 0.45)] = 0
-    hueco = np.zeros(alpha.shape, np.uint8)
+    hueco = np.zeros(rgb.shape[:2], np.uint8)
     for x, y, w, h in cajas:
         m = np.asarray(frasco.resize((w, h), Image.LANCZOS))[..., 3] > 20
         hueco[y:y + h, x:x + w] |= m.astype(np.uint8)
-    alpha[cv2.dilate(hueco, np.ones((margen, margen), np.uint8)) > 0] = 0  # margen: el brillo que algunos traen alrededor
+    # Donde estaba el frasco, y el resplandor blanco que deja el retoque a su alrededor, se rellena
+    # con lo que hay al lado: los ingredientes siguen por detrás del frasco y no queda un contorno
+    # claro entre ellos y el pote nuevo.
+    sat = rgb.max(2) - rgb.min(2)
+    cerca = cv2.dilate(hueco, np.ones((margen, margen), np.uint8)) > 0
+    franja = (cv2.dilate(hueco, np.ones((halo, halo), np.uint8)) > 0) & ~cerca
+    rellenar = cerca | (franja & (sat < 0.16) & (rgb.mean(2) > 0.72))
+    rgb8 = cv2.inpaint((rgb * 255).astype(np.uint8), rellenar.astype(np.uint8), 7, cv2.INPAINT_TELEA)
+    rgb = rgb8.astype(np.float32) / 255
+    sat = rgb.max(2) - rgb.min(2)
+    alpha = np.clip(((1 - rgb).max(2) - umbral) / 0.12, 0, 1)
+    Y = np.arange(rgb.shape[0])[:, None]
+    alpha[(Y > piso - 40) & (sat < 0.12) & (rgb.mean(2) > 0.45)] = 0
+    # Lo de bien adentro del frasco no se ve nunca y el relleno ahí es inventado: se vacía.
+    adentro = cv2.erode(hueco, np.ones((61, 61), np.uint8)) > 0
+    alpha[adentro] = 0
+    # Del relleno se queda solo lo que tiene color de ingrediente: lo gris y claro es resplandor que
+    # se corrió, y lo que toca el piso es la sombra del frasco.
+    lum = rgb.mean(2)
+    alpha[rellenar & (((sat < 0.14) & (lum > 0.4)) | (Y > piso - 60))] = 0
     a3 = np.maximum(alpha[..., None], 1e-3)
     color = np.clip((rgb - (1 - a3)) / a3, 0, 1)
     color[alpha == 0] = 0
