@@ -2,7 +2,7 @@ import type { IngredientId } from './ingredients'
 export type NeedId = 'energia' | 'digestion' | 'descanso' | 'cocinar'
 /** Línea de la tienda. No se carga a mano: sale de los ingredientes (ver lineOf en src/lib/catalog.ts). */
 export type LineId = 'moringa' | 'otras' | 'hongos'
-export type FormatId = 'comprimidos' | 'capsulas' | 'polvo' | 'hoja' | 'tintura' | 'pack'
+export type FormatId = 'comprimidos' | 'capsulas' | 'polvo' | 'hoja' | 'tintura' | 'pack' | 'cosmetica' | 'mascotas'
 export type Availability = 'available' | 'out-of-stock' | 'coming-soon'
 
 export interface Need {
@@ -69,6 +69,8 @@ export interface Product {
   forWhom: string[]
   faq: Faq[]
   related: string[]
+  /** Cargado pero sin mostrar en el sitio (líneas que todavía no salen: cosmética y mascotas). */
+  hidden?: boolean
   /** Datos que faltan confirmar. Se listan en PENDIENTES.md y no se muestran como texto. */
   pending: string[]
 }

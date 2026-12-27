@@ -11,6 +11,12 @@ export type IngredientId =
   | 'centella'
   | 'reishi'
   | 'melena'
+  | 'vitamina-b6'
+  | 'graviola'
+  | 'carqueja'
+  | 'frambuesa'
+  | 'pasionaria'
+  | 'yacon'
 
 /** De dónde sale cada afirmación. La cita va en el idioma original, tal como está en la fuente. */
 export interface IngredientSource {

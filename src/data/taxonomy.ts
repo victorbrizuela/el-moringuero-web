@@ -4,7 +4,7 @@ import type { Need, Format, Line } from '@/types/catalog'
 export const lines: Line[] = [
   { id: 'moringa', name: 'Moringa', description: 'La hoja de nuestro campo, sola o combinada con otras plantas, vitaminas y minerales.', image: 'img/ingredientes/moringa.webp' },
   { id: 'otras', name: 'Otras fórmulas', description: 'Fórmulas con otras plantas, vitaminas y minerales.', image: 'img/ingredientes/centella.webp' },
-  { id: 'hongos', name: 'Hongos', description: 'Reishi y melena de león en comprimidos.', image: 'img/ingredientes/melena.webp' },
+  { id: 'hongos', name: 'Hongos adaptógenos', description: 'Reishi y melena de león en comprimidos, con vitamina B6.', image: 'img/ingredientes/melena.webp' },
 ]
 
 export const needs: Need[] = [
@@ -50,6 +50,14 @@ export const formats: Format[] = [
   {
     id: "tintura",
     name: "Tintura"
+  },
+  {
+    id: "cosmetica",
+    name: "Cosmética"
+  },
+  {
+    id: "mascotas",
+    name: "Mascotas"
   },
   {
     id: "pack",

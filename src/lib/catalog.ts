@@ -3,10 +3,11 @@ import { needs, formats, lines } from '@/data/taxonomy'
 import { ingredients } from '@/data/ingredients'
 import type { Faq, FormatId, LineId, NeedId, Product } from '@/types/catalog'
 
-export const catalog = products
+/** Lo que se muestra en el sitio: todo menos lo cargado como oculto (cosmética y mascotas, por ahora). */
+export const catalog = products.filter((p) => !p.hidden)
 
 export function getProduct(slug: string) {
-  return products.find((p) => p.slug === slug)
+  return catalog.find((p) => p.slug === slug)
 }
 
 export function isPurchasable(p: Product) {
@@ -14,11 +15,11 @@ export function isPurchasable(p: Product) {
 }
 
 export function featuredProducts(limit = 4) {
-  return products.filter((p) => p.featured && isPurchasable(p)).slice(0, limit)
+  return catalog.filter((p) => p.featured && isPurchasable(p)).slice(0, limit)
 }
 
 export function productsByNeed(need: NeedId) {
-  return products.filter((p) => p.needs.includes(need))
+  return catalog.filter((p) => p.needs.includes(need))
 }
 
 /** Línea de un producto, según sus ingredientes: hongos, con moringa, o el resto. */
@@ -29,7 +30,7 @@ export function lineOf(p: Product): LineId {
 }
 
 export function productsByLine(line: LineId) {
-  return products.filter((p) => lineOf(p) === line)
+  return catalog.filter((p) => lineOf(p) === line)
 }
 
 export function lineName(id: LineId) {

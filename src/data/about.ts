@@ -6,7 +6,7 @@
 export const story: string[] = [
   'El Moringuero es una empresa familiar de Olegario Víctor Andrade, en el sur de Misiones. La moringa llegó a la zona desde Paraguay, donde se la conocía por su uso popular. Empezamos con unas pocas plantas y, con el apoyo del municipio, fuimos sumando superficie. Hoy las plantas crecen en tierra colorada, en el entorno de la selva misionera.',
   'Al principio vendíamos la hoja seca. Con los años agregamos el polvo, los comprimidos, las cápsulas, las tinturas y productos de cosmética, siempre a partir de la hoja que cultivamos. También vendemos el polvo por kilo a otras industrias y a emprendedores que trabajan con moringa.',
-  'La moringa sigue siendo el centro de nuestro trabajo. Con el tiempo sumamos fórmulas con otras plantas y con hongos, como la centella asiática, el reishi y la melena de león.',
+  'La moringa sigue siendo el centro de nuestro trabajo. Con el tiempo sumamos fórmulas con otras plantas, tinturas madre y hongos adaptógenos, como el reishi y la melena de león.',
   'Hoy enviamos nuestros productos a todo el país.',
 ]
 

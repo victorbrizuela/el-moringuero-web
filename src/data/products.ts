@@ -2,6 +2,7 @@
 // Un texto vacío ("") o un número en null se muestra en el sitio como "a confirmar".
 import type { Product } from '@/types/catalog'
 import { combosX2 } from './combos'
+import { nuevos } from './nuevos'
 
 /** Productos sueltos, de a un envase. Los packs x2 se arman solos a partir de estos (ver combos.ts). */
 const individuales: Product[] = [
@@ -932,19 +933,19 @@ const individuales: Product[] = [
   {
     slug: "reishi",
     name: "Reishi",
-    summary: "Comprimidos de reishi.",
+    summary: "Hongo adaptógeno reishi con vitamina B6, en comprimidos.",
     presentation: "Comprimidos",
     format: "comprimidos",
     needs: [],
     price: null,
     availability: "coming-soon",
     featured: false,
-    images: [],
+    images: ["img/productos/reishi-1.webp"],
     unit: "comprimido",
     dailyDose: null,
     daysSupply: null,
     supplyText: "",
-    ingredients: ["reishi"],
+    ingredients: ["reishi", "vitamina-b6"],
     composition: [],
     servingText: "",
     compositionNotes: "",
@@ -959,19 +960,19 @@ const individuales: Product[] = [
   {
     slug: "melena-de-leon",
     name: "Melena de león",
-    summary: "Comprimidos de melena de león.",
+    summary: "Hongo adaptógeno melena de león con vitamina B6, en comprimidos.",
     presentation: "Comprimidos",
     format: "comprimidos",
     needs: [],
     price: null,
     availability: "coming-soon",
     featured: false,
-    images: [],
+    images: ["img/productos/melena-de-leon-1.webp"],
     unit: "comprimido",
     dailyDose: null,
     daysSupply: null,
     supplyText: "",
-    ingredients: ["melena"],
+    ingredients: ["melena", "vitamina-b6"],
     composition: [],
     servingText: "",
     compositionNotes: "",
@@ -982,40 +983,7 @@ const individuales: Product[] = [
     pending: [
       "Presentación, cantidad por envase, miligramos por comprimido, dosis diaria, precio y foto."
     ]
-  },
-  {
-    slug: "tintura-madre",
-    name: "Tintura madre de moringa",
-    summary: "Tintura madre de hoja de moringa, en gotero.",
-    presentation: "Gotero",
-    format: "tintura",
-    needs: [],
-    price: null,
-    availability: "coming-soon",
-    featured: false,
-    images: [],
-    unit: "gota",
-    dailyDose: null,
-    daysSupply: null,
-    supplyText: "",
-    ingredients: [
-      "moringa"
-    ],
-    composition: [],
-    servingText: "",
-    compositionNotes: "",
-    howToTake: "",
-    forWhom: [],
-    faq: [],
-    related: [
-      "moringa-400",
-      "polvo-1kg",
-      "moringa-triturada"
-    ],
-    pending: [
-      "Habilitación en trámite. Completar todos los datos y la foto cuando salga."
-    ]
   }
 ]
 
-export const products: Product[] = [...individuales, ...combosX2(individuales)]
+export const products: Product[] = [...individuales, ...nuevos, ...combosX2(individuales)]

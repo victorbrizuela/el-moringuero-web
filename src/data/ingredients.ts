@@ -279,6 +279,57 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     intro: 'Un hongo comestible, blanco y de aspecto peludo, nativo de América del Norte, Europa y Asia. Tiene una larga tradición en la medicina china.',
     points: [],
   },
+  'vitamina-b6': {
+    id: 'vitamina-b6',
+    name: 'Vitamina B6',
+    detail: 'Piridoxina',
+    symbol: 'B6',
+    question: '¿Para qué sirve la vitamina B6?',
+    intro: 'Una vitamina del grupo B que el cuerpo usa todos los días y no puede guardar, así que hay que sumarla con la alimentación.',
+    points: [
+      { title: 'Menos cansancio', text: 'La vitamina B6 contribuye a disminuir el cansancio y la fatiga.', source: con(fuentes.ue432, 'Vitamin B6 contributes to the reduction of tiredness and fatigue') },
+    ],
+  },
+  graviola: {
+    id: 'graviola',
+    name: 'Graviola',
+    detail: 'Annona muricata',
+    question: '¿Qué es la graviola?',
+    intro: 'Un árbol tropical de América, de fruto grande y verde con espinas blandas. También se la conoce como guanábana.',
+    points: [],
+  },
+  carqueja: {
+    id: 'carqueja',
+    name: 'Carqueja',
+    detail: 'Baccharis trimera',
+    question: '¿Qué es la carqueja?',
+    intro: 'Una planta de tallos alados que crece en el sur de Sudamérica. En Argentina es de las hierbas más usadas en infusiones y en el mate.',
+    points: [],
+  },
+  frambuesa: {
+    id: 'frambuesa',
+    name: 'Frambuesa',
+    detail: 'Rubus idaeus',
+    question: '¿Qué es la frambuesa?',
+    intro: 'Un arbusto de hojas dentadas y frutos rojos, de la misma familia que la rosa.',
+    points: [],
+  },
+  pasionaria: {
+    id: 'pasionaria',
+    name: 'Pasionaria',
+    detail: 'Passiflora',
+    question: '¿Qué es la pasionaria?',
+    intro: 'Una enredadera de flores grandes y vistosas, la planta del mburucuyá. Crece en el norte argentino y en el Litoral.',
+    points: [],
+  },
+  yacon: {
+    id: 'yacon',
+    name: 'Yacón',
+    detail: 'Smallanthus sonchifolius',
+    question: '¿Qué es el yacón?',
+    intro: 'Una raíz de origen andino, jugosa y de sabor dulce. También se cultiva en Misiones.',
+    points: [],
+  },
 }
 
 export const getIngredient = (id: IngredientId) => ingredients[id]
