@@ -12,7 +12,7 @@ export function PaymentChoice({ price, compact = false }: { price: number | null
   // Nombre propio por instancia: la ficha y el panel del pedido muestran la elección a la vez y no pueden compartir grupo.
   const name = useId()
   const options: { id: PaymentMethod; title: string; note: string }[] = [
-    { id: 'transferencia', title: 'Transferencia', note: `${transferDiscountText} de descuento sobre el total.` },
+    { id: 'transferencia', title: 'Transferencia', note: `${transferDiscountText} de descuento en los productos.` },
     { id: 'mercadopago', title: 'Mercado Pago', note: 'Tarjeta de crédito, débito o dinero en cuenta.' },
   ]
   return (

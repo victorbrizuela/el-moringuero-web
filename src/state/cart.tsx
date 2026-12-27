@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { getProduct } from '@/lib/catalog'
+import { getProduct, isPurchasable } from '@/lib/catalog'
 import { priceWith } from '@/lib/payment'
 import type { Product } from '@/types/catalog'
 
@@ -32,9 +32,22 @@ const STORAGE_KEY = 'el-moringuero:pedido'
 const PAYMENT_KEY = 'el-moringuero:pago'
 const CartContext = createContext<CartState | null>(null)
 
+// Solo productos que hoy se pueden comprar: un pedido guardado de otra visita puede traer
+// algo que ya no tiene precio o que dejó de venderse.
+const vendible = (slug: string) => {
+  const p = getProduct(slug)
+  return Boolean(p && isPurchasable(p))
+}
+
 function readStorage(): Record<string, number> {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    const guardado = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    if (!guardado || typeof guardado !== 'object') return {}
+    return Object.fromEntries(
+      Object.entries(guardado)
+        .map(([slug, n]) => [slug, Math.min(20, Math.floor(Number(n)))] as const)
+        .filter(([slug, n]) => n >= 1 && vendible(slug)),
+    )
   } catch {
     return {}
   }
@@ -54,6 +67,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items])
 
   const add = useCallback((slug: string) => {
+    if (!vendible(slug)) return
     setItems((s) => ({ ...s, [slug]: (s[slug] ?? 0) + 1 }))
     setOpen(true)
   }, [])
@@ -72,7 +86,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const value = useMemo<CartState>(() => {
     const lines = Object.entries(items)
       .map(([slug, quantity]) => ({ product: getProduct(slug), quantity }))
-      .filter((l): l is CartLine => Boolean(l.product))
+      .filter((l): l is CartLine => Boolean(l.product && isPurchasable(l.product)))
     const total = lines.reduce((n, l) => n + l.quantity * (l.product.price ?? 0), 0)
     return {
       lines,

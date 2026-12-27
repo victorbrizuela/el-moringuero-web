@@ -16,8 +16,7 @@ export function PaymentInfo() {
             <h3 className="titulo-sm">Transferencia</h3>
             <span className="pastilla bg-sol">{transferDiscountText} off</span>
           </div>
-          <p>Pagando por transferencia tenés un {transferDiscountText} de descuento sobre el total del pedido.</p>
-          <p>5 % de descuento en los productos. Al confirmar el pedido ves los datos de la cuenta.</p>
+          <p>{transferDiscountText} de descuento en los productos. Al confirmar el pedido ves los datos de la cuenta.</p>
           <a href={whatsappLink('Hola, les mando el comprobante de la transferencia de mi pedido.')} target="_blank" rel="noopener" className="btn btn-primario w-fit"><Icon name="chat" className="size-5" />Enviar comprobante</a>
         </div>
         <div className="grid content-start gap-5 rounded-[var(--radius-tile)] border border-tinta/40 bg-arena p-7 md:p-9">
