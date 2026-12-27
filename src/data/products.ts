@@ -485,7 +485,7 @@ const individuales: Product[] = [
   {
     slug: "hibiscus-complex",
     name: "Hibiscus Complex",
-    summary: "Flor de hibisco, té verde y zinc en un comprimido.",
+    summary: "Flor de hibiscus, té verde y zinc en un comprimido.",
     presentation: "90 comprimidos de 450 mg",
     format: "comprimidos",
     needs: [
@@ -512,7 +512,7 @@ const individuales: Product[] = [
     ],
     composition: [
       {
-        ingredient: "Flor de hibisco",
+        ingredient: "Flor de hibiscus",
         perUnit: "",
         perServing: "",
         perDay: ""

@@ -12,7 +12,7 @@ const marca = 'El Moringuero'
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const paginas = [
-  { ruta: 'tienda', titulo: 'Tienda', desc: 'Moringa en comprimidos, cápsulas, polvo y triturada, y fórmulas con cúrcuma, magnesio, hibisco y hongos.' },
+  { ruta: 'tienda', titulo: 'Tienda', desc: 'Moringa en comprimidos, cápsulas, polvo y triturada, y fórmulas con cúrcuma, magnesio, hibiscus y hongos.' },
   { ruta: 'nosotros', titulo: 'Nosotros', desc: 'Somos una empresa familiar de Olegario Víctor Andrade, Misiones. Cultivamos moringa en el entorno de la selva misionera, la secamos a la sombra y elaboramos nuestros productos.' },
   { ruta: 'moringa', titulo: 'La moringa', desc: 'De dónde viene la moringa, qué aporta la hoja seca, a qué sabe y cómo se toma. Con fuentes.' },
   { ruta: 'ingredientes', titulo: 'Ingredientes', desc: 'Qué es cada ingrediente de nuestros productos y para qué se usa.' },

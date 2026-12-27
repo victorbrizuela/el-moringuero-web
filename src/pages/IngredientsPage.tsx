@@ -21,9 +21,9 @@ export function IngredientsPage() {
   // Las tinturas van juntas en un solo enlace, para que la lista no se haga larga.
   const inProducts = conEste.filter((p) => p.format !== 'tintura')
   const tinturas = conEste.filter((p) => p.format === 'tintura')
-  // La foto sale de la ficha de ingredientes (el hibisco ahí se llama 'ibiscus').
+  // La foto sale de la ficha de ingredientes (el hibiscus ahí se llama 'ibiscus').
   const foto = ingredientPhotos[active.id === 'hibiscus' ? 'ibiscus' : active.id]
-  usePageTitle('Ingredientes', 'Qué es cada ingrediente de nuestros productos y para qué se usa: moringa, cúrcuma, jengibre, magnesio, hibisco, hongos adaptógenos y más.')
+  usePageTitle('Ingredientes', 'Qué es cada ingrediente de nuestros productos y para qué se usa: moringa, cúrcuma, jengibre, magnesio, hibiscus, hongos adaptógenos y más.')
   return (
     <>
     <PageHeader kicker="Ingredientes" title="Qué hay en cada frasco">

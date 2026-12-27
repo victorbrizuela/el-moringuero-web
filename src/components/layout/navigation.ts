@@ -1,5 +1,4 @@
-/** Enlaces del encabezado, a los costados del logo. */
-/** Secciones del sitio. El menú de tres rayas las muestra todas, con los mismos nombres que el encabezado. */
+/** Secciones del sitio: en compu van en la barra de arriba; en celular, en el menú de tres rayas, en el mismo orden. */
 export const navigation = [
   { to: '/tienda', label: 'Tienda' },
   { to: '/moringa', label: 'La moringa' },
@@ -8,9 +7,6 @@ export const navigation = [
   { to: '/nosotros', label: 'Nosotros' },
   { to: '/contacto', label: 'Contacto' },
 ]
-
-/** Enlaces del encabezado, a los costados del logo: las dos primeras secciones. */
-export const headerLinks = { left: navigation[0], right: navigation[1] }
 
 /** Avisos que rotan en la barra de arriba. La parte "highlight" va en lima. */
 export const announcements = [

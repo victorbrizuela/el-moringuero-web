@@ -113,6 +113,49 @@ def escena_manual(portada: str, lista) -> Image.Image:
     return lienzo
 
 
+# Hibiscus Complex: la composición sale de la ilustración de Victor
+# (fotos-originales/collages-ml/hibiscus-ilustracion.jpg): hojas de té verde a la izquierda,
+# flor y cáliz a la derecha, saliendo desde atrás del frasco. El frasco de esa imagen se ubicó a mano
+# (es más grande que el rango que busca ubicar_frascos). Se suma el hexágono de zinc.
+ILUSTRACIONES = {
+    "hibiscus-1": ("hibiscus-ilustracion.jpg", "hibiscus-1.png", (704, 256, 615, 1370), 850,
+                   [("hexagono-zn", 0.36, 0, 0.30, -0.44)]),
+}
+
+
+def escena_ilustracion(portada: str, archivo: str, frasco_png: str, caja, desde_y: int, extras) -> Image.Image:
+    base = cargar_portada(portada)
+    x0, y0, w, h = cajas_grupo(base)
+    # Fondo blanco liso: lo que no es blanco es ingrediente, entero y opaco (la flor es rosa muy
+    # pálido y con la transparencia por cercanía al blanco quedaba lavada).
+    import cv2
+    rgb = np.asarray(Image.open(ML / archivo).convert("RGB"))
+    m = ((255 - rgb.astype(int)).max(2) > 10).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    m = np.isin(lab, [i for i in range(1, n) if st[i, 4] > 400]).astype(np.uint8)
+    m = cv2.erode(m, np.ones((3, 3), np.uint8))
+    alfa = cv2.GaussianBlur((m * 255).astype(np.float32), (0, 0), 1.0)
+    a = np.dstack([rgb, alfa.astype(np.uint8)])
+    a[:desde_y, :, 3] = 0  # arriba solo estaba la tapa del frasco
+    a[:, caja[0] - 4:caja[0] + caja[2] + 4, 3] = 0  # la columna del frasco: queda tapada por el nuevo
+    capa = Image.fromarray(a)
+    escala = h / caja[3]
+    capa = capa.resize((round(capa.width * escala), round(capa.height * escala)), Image.LANCZOS)
+    lienzo = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    dx = round(x0 + w / 2 - (caja[0] + caja[2] / 2) * escala)
+    dy = round(y0 - caja[1] * escala)
+    lienzo.paste(capa, (dx, dy), capa)
+    for nombre, cy, _ang, alto, cx in extras:
+        el = Image.open(ELEMENTOS / f"{nombre}.png").convert("RGBA")
+        eh = round(alto * h); ew = round(el.width * eh / el.height)
+        el = el.resize((ew, eh), Image.LANCZOS)
+        lienzo.paste(el, (round(x0 + w / 2 + cx * h - ew / 2), round(y0 + cy * h - eh / 2)), el)
+    lienzo = suavizar_bordes(lienzo)
+    lienzo.alpha_composite(base)
+    return lienzo
+
+
 def cargar_portada(nombre: str) -> Image.Image:
     """La portada sin pérdida (fotos-originales/maestros, la deja fotos-producto.py)."""
     maestro = Path("fotos-originales/maestros") / f"{nombre}.png"
@@ -241,7 +284,15 @@ def main() -> None:
         nombre = portada.removesuffix("-1").removesuffix("-2") + "-escena"
         guardar(img, SALIDA / f"{nombre}.webp")
         print(nombre)
+    for portada, args in ILUSTRACIONES.items():
+        if solo and not any(portada.startswith(x) for x in solo):
+            continue
+        img = escena_ilustracion(portada, *args)
+        guardar(img, SALIDA / f"{portada.removesuffix('-1')}-escena.webp")
+        print(portada)
     for portada, lista in MANUALES.items():
+        if portada in ILUSTRACIONES:
+            continue
         if solo and not any(portada.startswith(x) for x in solo):
             continue
         img = escena_manual(portada, lista)
