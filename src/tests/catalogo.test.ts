@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest'
 import { products } from '@/data/products'
 import { ingredients } from '@/data/ingredients'
 import { needs, lines, formats } from '@/data/taxonomy'
-import { catalog, featuredProducts, getProduct, lineOf, relatedProducts } from '@/lib/catalog'
+import { catalog, featuredProducts, lineOf, relatedProducts } from '@/lib/catalog'
 import { priceWith } from '@/lib/payment'
-import { packageUnits } from '@/lib/shipping'
+import { shippingKey } from '@/lib/shipping'
 import { orderMessage } from '@/lib/whatsapp'
 
 const publico = (ruta: string) => join(__dirname, '../../public', ruta)
@@ -58,10 +58,9 @@ describe('pedido', () => {
     expect(priceWith(24990, 'mercadopago')).toBe(24990)
   })
 
-  it('cuenta los potes de cada presentación para el envío', () => {
-    expect(packageUnits([{ product: moringa, quantity: 1 }])).toBe(1)
-    expect(packageUnits([{ product: getProduct('moringa-400-x2')!, quantity: 1 }])).toBe(2)
-    expect(packageUnits([{ product: pack, quantity: 2 }])).toBe(6)
+  it('la cotización del envío cambia cuando cambia el pedido', () => {
+    expect(shippingKey([{ product: moringa, quantity: 1 }])).not.toBe(shippingKey([{ product: moringa, quantity: 2 }]))
+    expect(shippingKey([{ product: pack, quantity: 2 }])).toBe(`${pack.slug}:2`)
   })
 
   it('el mensaje de WhatsApp lleva los productos y el total, sin huecos', () => {

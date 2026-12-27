@@ -4,7 +4,7 @@ import precios from '../../servidor/precios.js'
 // @ts-expect-error: servidor en JavaScript
 import { armarPedido } from '../../servidor/pedido.js'
 // @ts-expect-error: servidor en JavaScript
-import { importarEnvio, sumarEnvio } from '../../servidor/micorreo.js'
+import { importarEnvio, paquete, sumarEnvio } from '../../servidor/micorreo.js'
 import { catalog, isPurchasable } from '@/lib/catalog'
 
 const comprador = { nombre: 'Ana Pérez', email: 'ana@example.com', telefono: '3764 123456', documento: '30123456' }
@@ -13,7 +13,7 @@ const entrega = { tipo: 'envio', calle: 'Calle 1', numero: '234', piso: '', dept
 describe('pedido del lado del servidor', () => {
   it('los precios de servidor/precios.js están al día con el catálogo', () => {
     const productos = precios.productos
-    const aLaVenta = Object.fromEntries(catalog.filter(isPurchasable).map((p) => [p.slug, { nombre: p.name, precio: p.price, envases: productos[p.slug]?.envases }]))
+    const aLaVenta = Object.fromEntries(catalog.filter(isPurchasable).map((p) => [p.slug, { nombre: p.name, precio: p.price, envases: productos[p.slug]?.envases, gramos: productos[p.slug]?.gramos }]))
     expect(productos).toEqual(aLaVenta)
   })
 
@@ -62,13 +62,18 @@ describe('carga del envío en MiCorreo', () => {
     expect(fetch).not.toHaveBeenCalled()
   })
 
-  it('con credenciales manda destinatario, dirección y peso por pote', async () => {
+  it('el paquete pesa los productos más el embalaje y elige la caja por peso', () => {
+    // 1 pote de comprimidos: 75 g + 200 g de embalaje + 10 % de 75 g
+    expect(paquete([{ slug: 'moringa-400', cantidad: 1 }])).toMatchObject({ gramos: 283, caja: 'chica' })
+    // 10 kg de polvo: 11 000 g + 200 g + 1 100 g
+    expect(paquete([{ slug: 'polvo-1kg', cantidad: 10 }])).toMatchObject({ gramos: 12300, caja: 'extra' })
+  })
+
+  it('con credenciales manda destinatario, dirección y peso del paquete', async () => {
     vi.stubEnv('CORREO_USUARIO', 'u')
     vi.stubEnv('CORREO_CLAVE', 'c')
     vi.stubEnv('CORREO_CUSTOMER_ID', '123')
     vi.stubEnv('CORREO_CP_ORIGEN', '3300')
-    vi.stubEnv('CORREO_PESO_POR_UNIDAD', '200')
-    vi.stubEnv('CORREO_CAJA', '10,15,20')
     const fetch = vi.fn(async (url: string) => ({ ok: true, json: async () => (url.endsWith('/token') ? { token: 't', expires: new Date(Date.now() + 3600e3).toISOString() } : { createdAt: 'x' }) }))
     vi.stubGlobal('fetch', fetch)
     const slug = catalog.find(isPurchasable)!.slug
@@ -79,7 +84,8 @@ describe('carga del envío en MiCorreo', () => {
     const body = JSON.parse(opciones.body)
     expect(body.extOrderId).toBe(pedido.numero)
     expect(body.shipping.address).toMatchObject({ streetName: 'Calle 1', streetNumber: '234', provinceCode: 'N', postalCode: '3300' })
-    expect(body.shipping.weight).toBe(3 * (pedido.lineas[0].envases) * 200)
+    expect(body.shipping.weight).toBe(paquete(pedido.lineas).gramos)
+    expect(body.shipping.height).toBe(paquete(pedido.lineas).alto)
   })
 
   it('no carga nada cuando el pedido se retira en Posadas', async () => {
@@ -89,7 +95,7 @@ describe('carga del envío en MiCorreo', () => {
   })
 
   it('suma al total el envío a domicilio que cotiza MiCorreo', async () => {
-    for (const [k, v] of Object.entries({ CORREO_USUARIO: 'u', CORREO_CLAVE: 'c', CORREO_CUSTOMER_ID: '1', CORREO_CP_ORIGEN: '3300', CORREO_PESO_POR_UNIDAD: '200', CORREO_CAJA: '10,15,20' })) vi.stubEnv(k, v)
+    for (const [k, v] of Object.entries({ CORREO_USUARIO: 'u', CORREO_CLAVE: 'c', CORREO_CUSTOMER_ID: '1', CORREO_CP_ORIGEN: '3300'})) vi.stubEnv(k, v)
     vi.stubGlobal('fetch', vi.fn(async (url: string) => ({ ok: true, json: async () => (url.endsWith('/token') ? { token: 't' } : { rates: [{ deliveredType: 'D', price: '5999.5' }, { deliveredType: 'S', price: '4000' }] }) })))
     const slug = catalog.find(isPurchasable)!.slug
     const { pedido } = armarPedido({ items: [{ slug, cantidad: 1 }], comprador, entrega })

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { formatPrice } from '@/lib/format'
-import { packageUnits, quoteShipping, shippingAvailable, type ShippingQuote } from '@/lib/shipping'
+import { shippingKey, quoteShipping, shippingAvailable, type ShippingQuote } from '@/lib/shipping'
 import type { CartLine } from '@/state/cart'
 
 /**
@@ -14,7 +14,7 @@ export function ShippingEstimator({ lines, onQuote }: { lines: CartLine[]; onQuo
   const [estado, setEstado] = useState<'idle' | 'loading'>('idle')
   const [quote, setQuote] = useState<ShippingQuote | null>(null)
   const [error, setError] = useState('')
-  const unidades = packageUnits(lines)
+  const clave = shippingKey(lines)
 
   useEffect(() => {
     let vivo = true
@@ -29,7 +29,7 @@ export function ShippingEstimator({ lines, onQuote }: { lines: CartLine[]; onQuo
     setQuote(null)
     onQuote(null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [unidades])
+  }, [clave])
 
   if (!available) return null
 
@@ -37,7 +37,7 @@ export function ShippingEstimator({ lines, onQuote }: { lines: CartLine[]; onQuo
     e.preventDefault()
     setError('')
     setEstado('loading')
-    const r = await quoteShipping(cp, unidades)
+    const r = await quoteShipping(cp, lines)
     setEstado('idle')
     if (typeof r === 'string') {
       setQuote(null)

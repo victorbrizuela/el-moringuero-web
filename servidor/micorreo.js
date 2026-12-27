@@ -5,13 +5,13 @@
  *   CORREO_USUARIO, CORREO_CLAVE    usuario y contraseña de la API
  *   CORREO_CUSTOMER_ID              customerId de la cuenta MiCorreo de la empresa
  *   CORREO_CP_ORIGEN                código postal desde donde se despacha
- *   CORREO_PESO_POR_UNIDAD          gramos de un pote ya embalado
- *   CORREO_CAJA                     medidas de la caja en cm, "alto,ancho,largo", por ejemplo "10,15,20"
  *   CORREO_AMBIENTE                 "test" para el ambiente de prueba; vacío para producción
  *
+ * El peso del paquete y la caja salen de src/config/envios.ts (pesos por producto, embalaje y cajas).
  * Con todo cargado, cada pedido con envío se carga solo en MiCorreo (POST /shipping/import).
  * El remitente sale del perfil de la cuenta. La etiqueta se imprime y se paga desde el panel de MiCorreo.
  */
+import catalogo from './precios.js'
 
 // Se lee en cada llamada: en Cloudflare las variables no están disponibles al cargar el módulo.
 export const base = () => (process.env.CORREO_AMBIENTE === 'test'
@@ -19,17 +19,26 @@ export const base = () => (process.env.CORREO_AMBIENTE === 'test'
   : 'https://api.correoargentino.com.ar/micorreo/v1')
 
 export function config() {
-  const caja = (process.env.CORREO_CAJA || '').split(',').map((n) => parseInt(n, 10))
   const c = {
     usuario: process.env.CORREO_USUARIO || '',
     clave: process.env.CORREO_CLAVE || '',
     customerId: process.env.CORREO_CUSTOMER_ID || '',
     cpOrigen: process.env.CORREO_CP_ORIGEN || '',
-    pesoUnidad: parseInt(process.env.CORREO_PESO_POR_UNIDAD || '', 10),
-    caja,
   }
-  c.completa = Boolean(c.usuario && c.clave && c.customerId && /^\d{4}$/.test(c.cpOrigen) && c.pesoUnidad > 0 && caja.length === 3 && caja.every((n) => n > 0 && n <= 150))
+  c.completa = Boolean(c.usuario && c.clave && c.customerId && /^\d{4}$/.test(c.cpOrigen))
   return c
+}
+
+/**
+ * Paquete de unas líneas de pedido ({ slug, cantidad } o líneas armadas con gramos):
+ * peso de los productos más el embalaje, y la caja que corresponde a ese peso.
+ */
+export function paquete(lineas) {
+  const { embalaje, cajas } = catalogo.envio
+  const productos = lineas.reduce((n, l) => n + (l.gramos ?? catalogo.productos[l.slug]?.gramos ?? 0) * (Number(l.cantidad) || 0), 0)
+  const gramos = Math.min(25000, Math.max(1, Math.round(productos + embalaje.base + productos * embalaje.porcentaje)))
+  const caja = cajas.find((k) => gramos <= k.hastaGramos) ?? cajas[cajas.length - 1]
+  return { gramos, alto: caja.alto, ancho: caja.ancho, largo: caja.largo, caja: caja.nombre }
 }
 
 // El token dura un tiempo: se guarda mientras la función siga caliente.
@@ -50,17 +59,11 @@ export async function pedirToken(c) {
   return token
 }
 
-/** Peso del paquete en gramos: potes del pedido por el peso de un pote embalado. */
-export function gramosDelPedido(pedido, c) {
-  const potes = pedido.lineas.reduce((n, l) => n + l.cantidad * (l.envases || 1), 0)
-  return Math.min(25000, Math.max(1, potes * c.pesoUnidad))
-}
 
-/** Cotiza con MiCorreo. Devuelve { domicilio, sucursal } en pesos (null si no hay tarifa) o null si no se pudo. */
-export async function cotizar(cp, gramos) {
+/** Cotiza con MiCorreo un paquete (ver paquete()). Devuelve { domicilio, sucursal } en pesos (null si no hay tarifa) o null si no se pudo. */
+export async function cotizar(cp, p) {
   const c = config()
   if (!c.completa) return null
-  const [alto, ancho, largo] = c.caja
   try {
     const t = await pedirToken(c)
     const r = await fetch(`${base()}/rates`, {
@@ -70,7 +73,7 @@ export async function cotizar(cp, gramos) {
         customerId: c.customerId,
         postalCodeOrigin: c.cpOrigen,
         postalCodeDestination: cp,
-        dimensions: { weight: Math.min(25000, Math.max(1, gramos)), height: alto, width: ancho, length: largo },
+        dimensions: { weight: p.gramos, height: p.alto, width: p.ancho, length: p.largo },
       }),
     })
     if (!r.ok) return null
@@ -91,7 +94,7 @@ export async function sumarEnvio(pedido) {
   if (pedido.entrega.tipo !== 'envio') return pedido
   const c = config()
   const cp = pedido.entrega.cp.replace(/\D/g, '').slice(0, 4)
-  const tarifa = c.completa ? (await cotizar(cp, gramosDelPedido(pedido, c)))?.domicilio : null
+  const tarifa = c.completa ? (await cotizar(cp, paquete(pedido.lineas)))?.domicilio : null
   if (tarifa) {
     pedido.envio = tarifa
     pedido.total = pedido.subtotal - pedido.descuento + tarifa
@@ -107,7 +110,7 @@ export async function importarEnvio(pedido) {
   const c = config()
   const e = pedido?.entrega
   if (!c.completa || !e || e.tipo !== 'envio' || !e.calle || !e.provincia) return false
-  const [alto, ancho, largo] = c.caja
+  const p = paquete(pedido.lineas)
   try {
     const t = await pedirToken(c)
     const r = await fetch(`${base()}/shipping/import`, {
@@ -129,11 +132,11 @@ export async function importarEnvio(pedido) {
             provinceCode: e.provincia,
             postalCode: e.cp,
           },
-          weight: gramosDelPedido(pedido, c),
+          weight: p.gramos,
           declaredValue: pedido.subtotal - pedido.descuento,
-          height: alto,
-          width: ancho,
-          length: largo,
+          height: p.alto,
+          width: p.ancho,
+          length: p.largo,
         },
       }),
     })

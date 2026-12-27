@@ -616,6 +616,7 @@ const individuales: Product[] = [
     name: "Polvo de moringa 40 g",
     summary: "Polvo de moringa en frasco de 40 g.",
     presentation: "Frasco de 40 g",
+    shippingGrams: 80,
     format: "polvo",
     needs: [
       "cocinar"

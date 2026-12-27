@@ -53,6 +53,8 @@ export interface Product {
   unit: string
   /** Cuántos envases trae y cuántas unidades tiene cada uno. Con esto la ficha arma la pregunta de cuánto dura el pote. */
   containers?: { count: number; units: number; name: 'pote' | 'frasco' }
+  /** Peso con envase, en gramos, para el envío. Si falta, se usa el del formato (src/config/envios.ts) por la cantidad de envases. */
+  shippingGrams?: number
   /** Dosis diaria. Si la dosis es un rango (por ejemplo 2 a 3), acá va la mayor y en dailyDoseMin la menor. */
   dailyDose: number | null
   dailyDoseMin?: number

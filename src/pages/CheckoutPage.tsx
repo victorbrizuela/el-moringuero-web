@@ -8,7 +8,7 @@ import { ProductImage } from '@/components/ui/ProductImage'
 import { mercadoLibreLink } from '@/config/site'
 import { usePageTitle } from '@/lib/usePageTitle'
 import provincias from '@/data/provincias.json'
-import { packageUnits, quoteShipping, shippingAvailable } from '@/lib/shipping'
+import { shippingKey, quoteShipping, shippingAvailable } from '@/lib/shipping'
 
 const campo = 'min-h-12 w-full rounded-[var(--radius-tile)] border border-linea bg-fondo px-4 text-[1rem] outline-none focus:border-tinta/60'
 
@@ -26,7 +26,7 @@ export function CheckoutPage() {
   // Costo del envío a domicilio cotizado con Correo Argentino. El servidor lo vuelve a calcular al cobrar.
   const [cotizador, setCotizador] = useState(false)
   const [envio, setEnvio] = useState<{ cp: string; precio: number | null; error?: string } | null>(null)
-  const unidades = packageUnits(lines)
+  const clave = shippingKey(lines)
   useEffect(() => {
     let vivo = true
     shippingAvailable().then((ok) => vivo && setCotizador(ok))
@@ -34,13 +34,13 @@ export function CheckoutPage() {
       vivo = false
     }
   }, [])
-  useEffect(() => setEnvio(null), [unidades])
+  useEffect(() => setEnvio(null), [clave])
 
   async function cotizarCp(valor: string) {
     const cp = valor.replace(/\D/g, '').slice(0, 4)
     if (!cotizador || cp.length !== 4 || envio?.cp === cp) return
     setEnvio({ cp, precio: null })
-    const r = await quoteShipping(cp, unidades)
+    const r = await quoteShipping(cp, lines)
     setEnvio(typeof r === 'string' ? { cp, precio: null, error: r } : { cp, precio: r.domicilio, error: r.domicilio === null ? 'Sin tarifa a domicilio para ese código postal.' : undefined })
   }
   const costoEnvio = tipo === 'envio' && envio?.precio ? envio.precio : 0

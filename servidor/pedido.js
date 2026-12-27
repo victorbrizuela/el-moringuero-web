@@ -28,7 +28,7 @@ export function armarPedido(body) {
     const prod = catalogo.productos[it?.slug]
     const cantidad = Number.parseInt(it?.cantidad, 10)
     if (!prod || !(cantidad >= 1 && cantidad <= 20)) return { error: 'Hay un producto que ya no está a la venta. Revisá tu pedido.' }
-    lineas.push({ slug: it.slug, nombre: prod.nombre, precio: prod.precio, cantidad, envases: prod.envases || 1 })
+    lineas.push({ slug: it.slug, nombre: prod.nombre, precio: prod.precio, cantidad, envases: prod.envases || 1, gramos: prod.gramos || 0 })
   }
   if (!lineas.length) return { error: 'Tu pedido está vacío.' }
 
