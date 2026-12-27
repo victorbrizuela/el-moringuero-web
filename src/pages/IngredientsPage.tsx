@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ingredients } from '@/data/learn'
 import { ingredients as fichaIngredientes } from '@/data/ingredients'
-import { getProduct } from '@/lib/catalog'
+import { catalog } from '@/lib/catalog'
 import { asset, srcSet } from '@/lib/asset'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { usePageTitle } from '@/lib/usePageTitle'
@@ -15,7 +15,9 @@ export function IngredientsPage() {
   const pedido = params.get('ingrediente')
   const [activeId, setActiveId] = useState(ingredients.some((i) => i.id === pedido) ? pedido! : ingredients[0].id)
   const active = ingredients.find((i) => i.id === activeId) ?? ingredients[0]
-  const inProducts = active.products.map(getProduct).filter(Boolean)
+  // Los productos salen del catálogo: los que llevan este ingrediente, sin los packs.
+  const idFicha = active.id === 'hibiscus' ? 'ibiscus' : active.id
+  const inProducts = catalog.filter((p) => p.format !== 'pack' && !/-x2$/.test(p.slug) && (p.ingredients as string[]).includes(idFicha))
   // La foto sale de la ficha de ingredientes (el hibisco ahí se llama 'ibiscus').
   const foto = ingredientPhotos[active.id === 'hibiscus' ? 'ibiscus' : active.id]
   usePageTitle('Ingredientes', 'Qué es cada ingrediente de nuestros productos y para qué se usa: moringa, cúrcuma, jengibre, magnesio, hibisco, hongos adaptógenos y más.')

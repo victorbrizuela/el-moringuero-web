@@ -198,6 +198,69 @@ export const ingredients: Ingredient[] = [
     products: [
       "melena-de-leon"
     ]
+  },
+  {
+    id: "te-verde",
+    name: "Té verde",
+    scientificName: "Camellia sinensis",
+    color: "#4E804A",
+    whatItIs: "La misma hoja del té, sin fermentar.",
+    use: "Se usa tradicionalmente para aliviar el cansancio y la sensación de debilidad.",
+    products: []
+  },
+  {
+    id: "zinc",
+    name: "Zinc",
+    scientificName: "Mineral",
+    color: "#8A9AA6",
+    whatItIs: "Un mineral que el cuerpo usa todos los días, en poca cantidad.",
+    use: "Contribuye al funcionamiento normal del sistema inmunitario y a mantener la piel, el pelo y las uñas.",
+    products: []
+  },
+  {
+    id: "graviola",
+    name: "Graviola",
+    scientificName: "Annona muricata",
+    color: "#6E8C54",
+    whatItIs: "Un árbol tropical de América, de fruto grande y verde con espinas blandas. También se la conoce como guanábana.",
+    use: "La usamos en tintura madre, sola o con moringa.",
+    products: []
+  },
+  {
+    id: "carqueja",
+    name: "Carqueja",
+    scientificName: "Baccharis trimera",
+    color: "#7A8C3E",
+    whatItIs: "Una planta de tallos alados que crece en el sur de Sudamérica. En Argentina es de las hierbas más usadas en infusiones y en el mate.",
+    use: "La usamos en tintura madre.",
+    products: []
+  },
+  {
+    id: "frambuesa",
+    name: "Frambuesa",
+    scientificName: "Rubus idaeus",
+    color: "#A8304A",
+    whatItIs: "Un arbusto de hojas dentadas y frutos rojos, de la misma familia que la rosa.",
+    use: "La usamos en tintura madre.",
+    products: []
+  },
+  {
+    id: "pasionaria",
+    name: "Pasionaria",
+    scientificName: "Passiflora",
+    color: "#704E8E",
+    whatItIs: "Una enredadera de flores grandes y vistosas, la planta del mburucuyá. Crece en el norte argentino y en el Litoral.",
+    use: "La usamos en tintura madre, con moringa.",
+    products: []
+  },
+  {
+    id: "yacon",
+    name: "Yacón",
+    scientificName: "Smallanthus sonchifolius",
+    color: "#B0682C",
+    whatItIs: "Una raíz de origen andino, jugosa y de sabor dulce. También se cultiva en Misiones.",
+    use: "La ofrecemos en comprimidos.",
+    products: []
   }
 ]
 
