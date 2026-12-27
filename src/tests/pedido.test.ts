@@ -13,7 +13,7 @@ const entrega = { tipo: 'envio', calle: 'Calle 1', numero: '234', piso: '', dept
 describe('pedido del lado del servidor', () => {
   it('los precios de servidor/precios.js están al día con el catálogo', () => {
     const productos = precios.productos
-    const aLaVenta = Object.fromEntries(catalog.filter(isPurchasable).map((p) => [p.slug, { nombre: p.name, precio: p.price, envases: productos[p.slug]?.envases, gramos: productos[p.slug]?.gramos }]))
+    const aLaVenta = Object.fromEntries(catalog.filter(isPurchasable).map((p) => [p.slug, { nombre: p.name, precio: p.price, envases: productos[p.slug]?.envases, gramos: productos[p.slug]?.gramos, presentacion: p.presentation, foto: productos[p.slug]?.foto }]))
     expect(productos).toEqual(aLaVenta)
   })
 

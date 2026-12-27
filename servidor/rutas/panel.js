@@ -7,8 +7,9 @@
  */
 import { timingSafeEqual } from 'node:crypto'
 import { ESTADOS, disponible, guardar, guardarArchivo, leer, leerArchivo, listar } from '../pedidos.js'
-import { avisar } from '../aviso.js'
-import { archivo, cuerpoBytes, cuerpoJson, json, noPermitido } from '../respuesta.js'
+import { enviar } from '../aviso.js'
+import { compradorFactura } from '../correos.js'
+import { archivo, cuerpoBytes, cuerpoJson, json, noPermitido, sitio } from '../respuesta.js'
 
 const codificar = new TextEncoder()
 function claveOk(clave) {
@@ -33,11 +34,7 @@ async function adjuntarFactura(request) {
     try { nombre = decodeURIComponent(nombre) } catch { /* queda como vino */ }
     const ruta = await guardarArchivo(p.numero, 'factura', String(request.headers.get('content-type') || '').split(';')[0], datos, nombre)
     if (!ruta) return json({ error: 'Subí la factura en PDF o imagen, de hasta 4 MB.' }, 400)
-    await avisar(
-      `Tu factura del pedido ${p.numero}`,
-      `Hola ${String(p.comprador?.nombre || '').split(' ')[0]}, ya está la factura de tu pedido ${p.numero}. La podés descargar en Mis pedidos, con tu número de pedido y este correo.`,
-      p.comprador?.email,
-    )
+    await enviar(compradorFactura(p, sitio(request)), p.comprador?.email)
     return json(await leer(p.numero))
   } catch (e) {
     return json({ error: e?.message === 'grande' ? 'La factura supera los 4 MB.' : 'No se pudo subir la factura.' }, e?.message === 'grande' ? 413 : 500)

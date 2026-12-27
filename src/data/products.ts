@@ -848,6 +848,7 @@ const individuales: Product[] = [
     name: "Combo 3 meses",
     summary: "Dos potes de Moringa 400 mg y uno de Golden Mix.",
     presentation: "180 comprimidos de moringa (2 potes de 90) + 90 cápsulas de Golden Mix",
+    shippingGrams: 225,
     format: "pack",
     needs: [
       "energia",

@@ -3,10 +3,11 @@
  * Se consulta el pago a Mercado Pago con el token, así no se cree en lo que llega sin verificar,
  * y si está aprobado se guarda, se carga el envío y se avisa por correo al vendedor y al comprador.
  */
-import { avisar, resumen } from '../aviso.js'
+import { enviar } from '../aviso.js'
+import { compradorPagado, vendedorPedido } from '../correos.js'
 import { importarEnvio } from '../micorreo.js'
 import { guardar, leer } from '../pedidos.js'
-import { cuerpoJson, vacio } from '../respuesta.js'
+import { cuerpoJson, sitio, vacio } from '../respuesta.js'
 
 export default async function mpAviso(request) {
   const token = process.env.MP_ACCESS_TOKEN
@@ -27,7 +28,8 @@ export default async function mpAviso(request) {
   const base = guardado || pedido
   await guardar(base, { estado: 'pagado', pagoId: String(pago.id) })
   const enMiCorreo = await importarEnvio(base)
-  await avisar(`Pedido ${base.numero} pagado con Mercado Pago`, `${resumen(base)}\n\nPago ${pago.id} aprobado.${enMiCorreo ? '\nEnvío cargado en MiCorreo, listo para imprimir la etiqueta.' : ''}`)
-  await avisar(`Recibimos tu pago: pedido ${base.numero}`, `Hola ${String(base.comprador?.nombre || '').split(' ')[0]}, recibimos el pago de tu pedido ${base.numero}. Te escribimos para coordinar la entrega.\n\n${resumen(base, false)}`, base.comprador?.email)
+  const raiz = sitio(request)
+  await enviar(vendedorPedido(base, raiz, { pagado: true, enMiCorreo, pagoId: String(pago.id) }))
+  await enviar(compradorPagado(base, raiz), base.comprador?.email)
   return vacio()
 }

@@ -1,7 +1,8 @@
 /**
- * Avisa por correo que entró un pedido. Usa Brevo, solo si están cargadas las variables
+ * Envío de mails con Brevo, solo si están cargadas las variables
  * BREVO_API_KEY, PEDIDOS_EMAIL (adonde llega el aviso) y PEDIDOS_REMITENTE (correo verificado en Brevo).
- * Si no están, no hace nada: el pedido igual queda en Mercado Pago o llega por WhatsApp.
+ * Si no están, no hace nada: el pedido igual queda guardado y en Mercado Pago.
+ * Los mails se arman en correos.js.
  */
 const pesos = (n) => `$ ${Math.round(n).toLocaleString('es-AR')}`
 
@@ -36,14 +37,24 @@ export function resumen(p, paraVendedor = true) {
   ].filter((x) => x !== null && x !== '' && x !== false).join('\n')
 }
 
-/** Correo a la casilla de pedidos y, si se pasa `para`, al comprador. */
-export async function avisar(asunto, cuerpo, para) {
+/**
+ * Manda un mail armado en correos.js ({ asunto, html, texto }) a la casilla de pedidos o, si se pasa `para`, al comprador.
+ * Las respuestas del comprador llegan a la casilla de pedidos.
+ */
+export async function enviar(mail, para) {
   const { BREVO_API_KEY, PEDIDOS_EMAIL, PEDIDOS_REMITENTE } = process.env
   if (!BREVO_API_KEY || !PEDIDOS_EMAIL || !PEDIDOS_REMITENTE) return false
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': BREVO_API_KEY, 'content-type': 'application/json' },
-    body: JSON.stringify({ sender: { email: PEDIDOS_REMITENTE, name: 'El Moringuero' }, to: [{ email: para || PEDIDOS_EMAIL }], subject: asunto, textContent: cuerpo, ...(para ? { replyTo: { email: PEDIDOS_EMAIL } } : {}) }),
+    body: JSON.stringify({
+      sender: { email: PEDIDOS_REMITENTE, name: 'El Moringuero' },
+      to: [{ email: para || PEDIDOS_EMAIL }],
+      subject: mail.asunto,
+      htmlContent: mail.html,
+      textContent: mail.texto,
+      ...(para ? { replyTo: { email: PEDIDOS_EMAIL } } : {}),
+    }),
   }).catch(() => null)
   if (!r || !r.ok) console.error('Brevo no envió el correo', r?.status, r ? (await r.text().catch(() => '')).slice(0, 300) : 'sin respuesta')
   return Boolean(r && r.ok)

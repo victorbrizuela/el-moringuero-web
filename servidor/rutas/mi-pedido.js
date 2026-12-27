@@ -6,8 +6,9 @@
  * PUT con el archivo en el cuerpo y los encabezados x-numero, x-email y content-type → guarda el comprobante.
  */
 import { disponible, guardar, guardarArchivo, leer, leerArchivo, vistaComprador } from '../pedidos.js'
-import { avisar } from '../aviso.js'
-import { archivo, cuerpoBytes, cuerpoJson, json, noPermitido } from '../respuesta.js'
+import { enviar } from '../aviso.js'
+import { vendedorComprobante } from '../correos.js'
+import { archivo, cuerpoBytes, cuerpoJson, json, noPermitido, sitio } from '../respuesta.js'
 
 async function buscar(numero, email) {
   const p = await leer(String(numero || '').trim().toUpperCase())
@@ -37,7 +38,7 @@ export default async function miPedido(request) {
       const ruta = await guardarArchivo(p.numero, 'comprobante', String(request.headers.get('content-type') || '').split(';')[0], datos)
       if (!ruta) return json({ error: 'Subí una foto o un PDF de hasta 4 MB.' }, 400)
       const nuevo = await guardar(p, p.estado === 'esperando-transferencia' ? { estado: 'comprobante-recibido' } : {})
-      await avisar(`Comprobante del pedido ${p.numero}`, `El comprador subió el comprobante del pedido ${p.numero}. Lo ves en el panel de pedidos.`)
+      await enviar(vendedorComprobante(p, sitio(request)))
       return json(vistaComprador(nuevo || p))
     }
     return noPermitido()
