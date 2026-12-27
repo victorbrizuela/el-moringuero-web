@@ -7,7 +7,7 @@ const pesos = (n) => `$ ${Math.round(n).toLocaleString('es-AR')}`
 
 export function resumen(p) {
   const items = p.lineas.map((l) => `${l.cantidad} x ${l.nombre} (${pesos(l.precio)})`).join('\n')
-  const entrega = p.entrega.tipo === 'retiro' ? 'Retira en Posadas' : `Envío a ${p.entrega.direccion}, ${p.entrega.ciudad}, ${p.entrega.provincia} (${p.entrega.cp})`
+  const entrega = p.entrega.tipo === 'retiro' ? 'Retira en Posadas' : `Envío a ${p.entrega.direccion}, ${p.entrega.ciudad}, ${p.entrega.provinciaNombre || p.entrega.provincia} (${p.entrega.cp})`
   return [
     `Pedido ${p.numero}`,
     '',

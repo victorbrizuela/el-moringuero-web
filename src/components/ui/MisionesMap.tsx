@@ -22,7 +22,7 @@ export function MisionesMap({ className = '' }: { className?: string }) {
         </g>
         <text x="262" y="150" className="mapa-rotulo">MISIONES</text>
       </svg>
-      <figcaption className="text-[.9rem] text-suave">Nuestro campo, en el sur de la provincia.</figcaption>
+      <figcaption className="text-[.9rem] text-suave">Nuestros predios, en el sur de la provincia.</figcaption>
     </figure>
   )
 }

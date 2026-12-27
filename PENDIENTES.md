@@ -98,7 +98,7 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 
 ## Próximas etapas (pedidas por Victor, después de la portada)
 
-- **Envíos con Correo Argentino:** el cotizador ya está hecho (`api/cotizar-envio.js`) y aparece en el pedido apenas se cargan en Vercel las variables `CORREO_USUARIO`, `CORREO_CLAVE`, `CORREO_CUSTOMER_ID`, `CORREO_CP_ORIGEN`, `CORREO_PESO_POR_UNIDAD` y `CORREO_CAJA` (ver README). Falta de Victor: pedir las credenciales de la API a Correo Argentino (formulario en correoargentino.com.ar/MiCorreo/public/contact), el código postal de despacho, cuánto pesa un pote embalado y las medidas de la caja. La generación de etiquetas queda para después.
+- **Envíos con Correo Argentino:** el cotizador (`api/cotizar-envio.js`) y la carga automática de cada pedido con envío en MiCorreo (`api/_micorreo.js`, al aprobarse el pago de Mercado Pago o al confirmar una transferencia) ya están hechos. Se activan cuando estén en Vercel `CORREO_USUARIO`, `CORREO_CLAVE`, `CORREO_CUSTOMER_ID`, `CORREO_CP_ORIGEN`, `CORREO_PESO_POR_UNIDAD` y `CORREO_CAJA`. La etiqueta se imprime y se paga desde el panel de MiCorreo (la API no la entrega). Falta de Victor: las credenciales de la API, el código postal de despacho, el peso de un pote embalado y las medidas de la caja.
 - **Editor visual:** una sección donde se puedan cambiar textos, fotos y el orden de los bloques sin tocar código. No es prioridad.
 
 ## Ingredientes (sección "Qué tiene adentro" de cada ficha)

@@ -7,6 +7,7 @@ import { PaymentChoice } from '@/components/product/PaymentChoice'
 import { ProductImage } from '@/components/ui/ProductImage'
 import { mercadoLibreLink } from '@/config/site'
 import { usePageTitle } from '@/lib/usePageTitle'
+import provincias from '@/data/provincias.json'
 
 const campo = 'min-h-12 w-full rounded-[var(--radius-tile)] border border-linea bg-fondo px-4 text-[1rem] outline-none focus:border-tinta/60'
 
@@ -36,7 +37,7 @@ export function CheckoutPage() {
     const f = new FormData(e.currentTarget)
     const v = (k: string) => String(f.get(k) ?? '')
     const comprador = { nombre: v('nombre'), email: v('email'), telefono: v('telefono') }
-    const entrega: Entrega = tipo === 'retiro' ? { tipo } : { tipo, direccion: v('direccion'), ciudad: v('ciudad'), provincia: v('provincia'), cp: v('cp') }
+    const entrega: Entrega = tipo === 'retiro' ? { tipo } : { tipo, calle: v('calle'), numero: v('numero'), piso: v('piso'), depto: v('depto'), ciudad: v('ciudad'), provincia: v('provincia'), cp: v('cp') }
     setEnviando(true)
     setError(null)
     try {
@@ -82,10 +83,22 @@ export function CheckoutPage() {
             </div>
             {tipo === 'envio' && (
               <div className="grid gap-4">
-                <Campo label="Calle y número"><input name="direccion" required autoComplete="street-address" maxLength={120} className={campo} /></Campo>
+                <div className="grid gap-4 sm:grid-cols-[1fr_7rem]">
+                  <Campo label="Calle"><input name="calle" required autoComplete="address-line1" maxLength={80} className={campo} /></Campo>
+                  <Campo label="Número"><input name="numero" required inputMode="numeric" maxLength={10} className={campo} /></Campo>
+                </div>
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-[7rem_7rem]">
+                  <Campo label="Piso (opcional)"><input name="piso" maxLength={6} className={campo} /></Campo>
+                  <Campo label="Depto (opcional)"><input name="depto" maxLength={6} className={campo} /></Campo>
+                </div>
                 <div className="grid gap-4 sm:grid-cols-[1fr_1fr_8rem]">
                   <Campo label="Ciudad"><input name="ciudad" required autoComplete="address-level2" maxLength={60} className={campo} /></Campo>
-                  <Campo label="Provincia"><input name="provincia" required autoComplete="address-level1" maxLength={40} className={campo} /></Campo>
+                  <Campo label="Provincia">
+                    <select name="provincia" required autoComplete="address-level1" defaultValue="" className={campo}>
+                      <option value="" disabled>Elegí</option>
+                      {Object.entries(provincias).sort((a, b) => a[1].localeCompare(b[1], 'es')).map(([codigo, nombre]) => <option key={codigo} value={codigo}>{nombre}</option>)}
+                    </select>
+                  </Campo>
                   <Campo label="Código postal"><input name="cp" required autoComplete="postal-code" inputMode="numeric" pattern="[A-Za-z]?[0-9]{4}[A-Za-z]{0,3}" maxLength={8} className={campo} /></Campo>
                 </div>
               </div>

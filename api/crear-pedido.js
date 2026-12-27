@@ -6,6 +6,7 @@
  */
 import { armarPedido, sinCache } from './_pedido.js'
 import { avisar, resumen } from './_aviso.js'
+import { importarEnvio } from './_micorreo.js'
 
 export default async function handler(req, res) {
   sinCache(res)
@@ -24,6 +25,8 @@ export default async function handler(req, res) {
     titular: process.env.TRANSFERENCIA_TITULAR || '',
     banco: process.env.TRANSFERENCIA_BANCO || '',
   }
-  const avisado = await avisar(`Pedido ${pedido.numero} por transferencia`, resumen(pedido))
+  // El envío queda cargado en MiCorreo; la etiqueta se imprime una vez acreditada la transferencia.
+  const enMiCorreo = await importarEnvio(pedido)
+  const avisado = await avisar(`Pedido ${pedido.numero} por transferencia`, `${resumen(pedido)}${enMiCorreo ? '\n\nEnvío cargado en MiCorreo. Imprimí la etiqueta cuando se acredite la transferencia.' : ''}`)
   res.status(200).json({ numero: pedido.numero, total: pedido.total, cuenta: cuenta.alias || cuenta.cbu ? cuenta : null, resumen: resumen(pedido), avisado })
 }

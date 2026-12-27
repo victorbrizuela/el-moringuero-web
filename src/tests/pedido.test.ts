@@ -1,16 +1,18 @@
 import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 // @ts-expect-error: función de Vercel en JavaScript
 import { armarPedido } from '../../api/_pedido.js'
+// @ts-expect-error: función de Vercel en JavaScript
+import { importarEnvio } from '../../api/_micorreo.js'
 import { catalog, isPurchasable } from '@/lib/catalog'
 
 const comprador = { nombre: 'Ana Pérez', email: 'ana@example.com', telefono: '3764 123456' }
-const entrega = { tipo: 'envio', direccion: 'Calle 1 234', ciudad: 'Posadas', provincia: 'Misiones', cp: '3300' }
+const entrega = { tipo: 'envio', calle: 'Calle 1', numero: '234', piso: '', depto: '', ciudad: 'Posadas', provincia: 'N', cp: '3300' }
 
 describe('pedido del lado del servidor', () => {
   it('los precios de api/_precios.json están al día con el catálogo', () => {
     const precios = JSON.parse(readFileSync('api/_precios.json', 'utf8')).productos
-    const aLaVenta = Object.fromEntries(catalog.filter(isPurchasable).map((p) => [p.slug, { nombre: p.name, precio: p.price }]))
+    const aLaVenta = Object.fromEntries(catalog.filter(isPurchasable).map((p) => [p.slug, { nombre: p.name, precio: p.price, envases: precios[p.slug]?.envases }]))
     expect(precios).toEqual(aLaVenta)
   })
 
@@ -32,5 +34,55 @@ describe('pedido del lado del servidor', () => {
     expect(armarPedido({ items: [{ slug: catalog.find(isPurchasable)!.slug, cantidad: 500 }], comprador, entrega }).error).toBeTruthy()
     expect(armarPedido({ items: [{ slug: catalog.find(isPurchasable)!.slug, cantidad: 1 }], comprador: { ...comprador, email: 'x' }, entrega }).error).toBeTruthy()
     expect(armarPedido({ items: [{ slug: catalog.find(isPurchasable)!.slug, cantidad: 1 }], comprador, entrega: { tipo: 'envio' } }).error).toBeTruthy()
+  })
+
+  it('arma la dirección y valida la provincia con el código de MiCorreo', () => {
+    const slug = catalog.find(isPurchasable)!.slug
+    const { pedido } = armarPedido({ items: [{ slug, cantidad: 1 }], comprador, entrega: { ...entrega, piso: '2', depto: 'B' } })
+    expect(pedido.entrega.direccion).toBe('Calle 1 234, piso 2 depto B')
+    expect(pedido.entrega.provinciaNombre).toBe('Misiones')
+    expect(armarPedido({ items: [{ slug, cantidad: 1 }], comprador, entrega: { ...entrega, provincia: 'Ñ' } }).error).toBeTruthy()
+  })
+})
+
+describe('carga del envío en MiCorreo', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
+  })
+
+  it('sin credenciales no llama a Correo Argentino', async () => {
+    const fetch = vi.fn()
+    vi.stubGlobal('fetch', fetch)
+    const slug = catalog.find(isPurchasable)!.slug
+    const { pedido } = armarPedido({ items: [{ slug, cantidad: 1 }], comprador, entrega })
+    expect(await importarEnvio(pedido)).toBe(false)
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('con credenciales manda destinatario, dirección y peso por pote', async () => {
+    vi.stubEnv('CORREO_USUARIO', 'u')
+    vi.stubEnv('CORREO_CLAVE', 'c')
+    vi.stubEnv('CORREO_CUSTOMER_ID', '123')
+    vi.stubEnv('CORREO_CP_ORIGEN', '3300')
+    vi.stubEnv('CORREO_PESO_POR_UNIDAD', '200')
+    vi.stubEnv('CORREO_CAJA', '10,15,20')
+    const fetch = vi.fn(async (url: string) => ({ ok: true, json: async () => (url.endsWith('/token') ? { token: 't', expires: new Date(Date.now() + 3600e3).toISOString() } : { createdAt: 'x' }) }))
+    vi.stubGlobal('fetch', fetch)
+    const slug = catalog.find(isPurchasable)!.slug
+    const { pedido } = armarPedido({ items: [{ slug, cantidad: 3 }], comprador, entrega })
+    expect(await importarEnvio(pedido)).toBe(true)
+    const [url, opciones] = fetch.mock.calls.at(-1) as unknown as [string, { body: string }]
+    expect(url).toMatch(/\/shipping\/import$/)
+    const body = JSON.parse(opciones.body)
+    expect(body.extOrderId).toBe(pedido.numero)
+    expect(body.shipping.address).toMatchObject({ streetName: 'Calle 1', streetNumber: '234', provinceCode: 'N', postalCode: '3300' })
+    expect(body.shipping.weight).toBe(3 * (pedido.lineas[0].envases) * 200)
+  })
+
+  it('no carga nada cuando el pedido se retira en Posadas', async () => {
+    const slug = catalog.find(isPurchasable)!.slug
+    const { pedido } = armarPedido({ items: [{ slug, cantidad: 1 }], comprador, entrega: { tipo: 'retiro' } })
+    expect(await importarEnvio(pedido)).toBe(false)
   })
 })

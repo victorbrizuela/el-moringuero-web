@@ -15,41 +15,7 @@
  * POST { cp: "3300", unidades: 3, gramos?: 450 } → { domicilio, sucursal } en pesos, o un error.
  */
 
-const BASE = process.env.CORREO_AMBIENTE === 'test'
-  ? 'https://apitest.correoargentino.com.ar/micorreo/v1'
-  : 'https://api.correoargentino.com.ar/micorreo/v1'
-
-function config() {
-  const caja = (process.env.CORREO_CAJA || '').split(',').map((n) => parseInt(n, 10))
-  const c = {
-    usuario: process.env.CORREO_USUARIO || '',
-    clave: process.env.CORREO_CLAVE || '',
-    customerId: process.env.CORREO_CUSTOMER_ID || '',
-    cpOrigen: process.env.CORREO_CP_ORIGEN || '',
-    pesoUnidad: parseInt(process.env.CORREO_PESO_POR_UNIDAD || '', 10),
-    caja,
-  }
-  c.completa = Boolean(c.usuario && c.clave && c.customerId && /^\d{4}$/.test(c.cpOrigen) && c.pesoUnidad > 0 && caja.length === 3 && caja.every((n) => n > 0 && n <= 150))
-  return c
-}
-
-// El token dura un tiempo: se guarda mientras la función siga caliente.
-let token = null
-let vence = 0
-
-async function pedirToken(c) {
-  if (token && Date.now() < vence - 60_000) return token
-  const r = await fetch(`${BASE}/token`, {
-    method: 'POST',
-    headers: { Authorization: 'Basic ' + Buffer.from(`${c.usuario}:${c.clave}`).toString('base64') },
-  })
-  if (!r.ok) throw new Error('token')
-  const data = await r.json()
-  token = data.token
-  const fecha = Date.parse(data.expires)
-  vence = Number.isFinite(fecha) ? fecha : Date.now() + 10 * 60_000
-  return token
-}
+import { BASE, config, pedirToken } from './_micorreo.js'
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')

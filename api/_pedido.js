@@ -11,6 +11,8 @@ const catalogo = JSON.parse(readFileSync(new URL('./_precios.json', import.meta.
 
 const texto = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 const PROVINCIAS_CP = /^[A-Za-z]?\d{4}[A-Za-z]{0,3}$/
+// Códigos de provincia que usa MiCorreo (los mismos de la norma ISO 3166-2:AR).
+export const PROVINCIAS = JSON.parse(readFileSync(new URL('./_provincias.json', import.meta.url), 'utf8'))
 
 export function numeroDePedido() {
   const fecha = new Date().toISOString().slice(2, 10).replace(/-/g, '')
@@ -27,7 +29,7 @@ export function armarPedido(body) {
     const prod = catalogo.productos[it?.slug]
     const cantidad = Number.parseInt(it?.cantidad, 10)
     if (!prod || !(cantidad >= 1 && cantidad <= 20)) return { error: 'Hay un producto que ya no está a la venta. Revisá tu pedido.' }
-    lineas.push({ slug: it.slug, nombre: prod.nombre, precio: prod.precio, cantidad })
+    lineas.push({ slug: it.slug, nombre: prod.nombre, precio: prod.precio, cantidad, envases: prod.envases || 1 })
   }
   if (!lineas.length) return { error: 'Tu pedido está vacío.' }
 
@@ -40,9 +42,23 @@ export function armarPedido(body) {
   const e = body.entrega || {}
   const entrega = e.tipo === 'retiro'
     ? { tipo: 'retiro' }
-    : { tipo: 'envio', direccion: texto(e.direccion, 120), ciudad: texto(e.ciudad, 60), provincia: texto(e.provincia, 40), cp: texto(e.cp, 8) }
-  if (entrega.tipo === 'envio' && (!entrega.direccion || !entrega.ciudad || !entrega.provincia || !PROVINCIAS_CP.test(entrega.cp))) {
-    return { error: 'Completá la dirección de envío.' }
+    : {
+        tipo: 'envio',
+        calle: texto(e.calle, 80),
+        numero: texto(e.numero, 10),
+        piso: texto(e.piso, 6),
+        depto: texto(e.depto, 6),
+        ciudad: texto(e.ciudad, 60),
+        provincia: texto(e.provincia, 1).toUpperCase(),
+        cp: texto(e.cp, 8).toUpperCase(),
+      }
+  if (entrega.tipo === 'envio') {
+    if (!entrega.calle || !entrega.numero || !entrega.ciudad || !PROVINCIAS[entrega.provincia] || !PROVINCIAS_CP.test(entrega.cp)) {
+      return { error: 'Completá la dirección de envío.' }
+    }
+    const extra = [entrega.piso && `piso ${entrega.piso}`, entrega.depto && `depto ${entrega.depto}`].filter(Boolean).join(' ')
+    entrega.direccion = `${entrega.calle} ${entrega.numero}${extra ? `, ${extra}` : ''}`
+    entrega.provinciaNombre = PROVINCIAS[entrega.provincia]
   }
 
   const pago = body.pago === 'transferencia' ? 'transferencia' : 'mercadopago'

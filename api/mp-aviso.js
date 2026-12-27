@@ -5,6 +5,7 @@
  * Variables: MP_ACCESS_TOKEN y, para el correo, las de _aviso.js.
  */
 import { avisar, resumen } from './_aviso.js'
+import { importarEnvio } from './_micorreo.js'
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
@@ -20,7 +21,8 @@ export default async function handler(req, res) {
     const pago = await r.json()
     const pedido = pago.metadata?.pedido
     if (pago.status === 'approved' && pedido) {
-      await avisar(`Pedido ${pedido.numero} pagado con Mercado Pago`, `${resumen(pedido)}\n\nPago ${pago.id} aprobado.`)
+      const enMiCorreo = await importarEnvio(pedido)
+      await avisar(`Pedido ${pedido.numero} pagado con Mercado Pago`, `${resumen(pedido)}\n\nPago ${pago.id} aprobado.${enMiCorreo ? '\nEnvío cargado en MiCorreo, listo para imprimir la etiqueta.' : ''}`)
     }
   }
   res.status(200).end()
