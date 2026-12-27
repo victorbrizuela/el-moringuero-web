@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { formatPrice } from '@/lib/format'
-import { buscarPedido, descargarFactura, fecha, seguimientoDisponible, subirComprobante, type PedidoComprador } from '@/lib/pedidos'
+import { abrirArchivo, buscarPedido, descargarArchivo, fecha, nombreArchivo, seguimientoDisponible, subirComprobante, type PedidoComprador } from '@/lib/pedidos'
 import { whatsappLink } from '@/lib/whatsapp'
 import { Icon } from '@/components/ui/Icon'
 import { usePageTitle } from '@/lib/usePageTitle'
@@ -36,11 +36,9 @@ export function MyOrdersPage() {
     setCargando(false)
   }
 
-  async function bajarFactura(archivo: string) {
+  async function ver(ruta: string) {
     if (!pedido) return
-    const r = await descargarFactura(pedido.numero, email, archivo)
-    if (!r.ok) { setError('No pudimos abrir la factura.'); return }
-    window.open(URL.createObjectURL(await r.blob()), '_blank', 'noopener')
+    if (!(await abrirArchivo(() => descargarArchivo(pedido.numero, email, ruta)))) setError('No pudimos abrir el archivo.')
   }
 
   async function subir(archivo: File | undefined) {
@@ -103,17 +101,28 @@ export function MyOrdersPage() {
           )}
 
           {pedido.facturas.length > 0 && (
-            <div className="flex flex-wrap gap-2 border-t border-linea pt-5">
-              {pedido.facturas.map((f, i) => <button key={f} type="button" onClick={() => bajarFactura(f)} className="btn btn-oscuro">{pedido.facturas.length > 1 ? `Descargar factura ${i + 1}` : 'Descargar factura'}</button>)}
+            <div className="grid gap-3 border-t border-linea pt-5">
+              <p className="font-bold">Factura</p>
+              {pedido.facturas.map((f) => (
+                <div key={f.ruta} className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-[0.95rem]">{nombreArchivo(f, 'Factura')} <span className="text-suave">· {fecha(f.creado)}</span></span>
+                  <button type="button" onClick={() => ver(f.ruta)} className="btn btn-oscuro">Ver factura</button>
+                </div>
+              ))}
             </div>
           )}
 
           {pedido.pago === 'transferencia' && (
             <div className="grid gap-3 border-t border-linea pt-5">
               <p className="font-bold">Comprobante de transferencia</p>
-              {pedido.comprobantes > 0 && <p className="text-[0.95rem] text-suave">{pedido.comprobantes === 1 ? 'Ya recibimos tu comprobante.' : `Recibimos ${pedido.comprobantes} comprobantes.`}</p>}
+              {pedido.comprobantes.map((c) => (
+                <div key={c.ruta} className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-[0.95rem]"><span className="font-bold">✓ Recibido</span> <span className="text-suave">· {nombreArchivo(c, 'Comprobante')} · {fecha(c.creado)}</span></span>
+                  <button type="button" onClick={() => ver(c.ruta)} className="chip">Ver comprobante</button>
+                </div>
+              ))}
               <label className="btn btn-oscuro w-fit cursor-pointer">
-                {subiendo ? 'Subiendo' : pedido.comprobantes ? 'Subir otro comprobante' : 'Subir comprobante'}
+                {subiendo ? 'Subiendo' : pedido.comprobantes.length ? 'Subir otro comprobante' : 'Subir comprobante'}
                 <input type="file" accept="image/*,application/pdf" className="sr-only" disabled={subiendo} onChange={(e) => subir(e.currentTarget.files?.[0])} />
               </label>
               <p className="text-[0.85rem] text-suave">Foto o PDF de hasta 4 MB.</p>

@@ -54,6 +54,7 @@ function aPedido(f, eventos = [], archivos = []) {
     historial: eventos.map((e) => ({ estado: e.estado, fecha: e.fecha, ...(e.nota ? { nota: e.nota } : {}) })),
     comprobantes: archivos.filter((a) => a.tipo === 'comprobante').map((a) => a.ruta),
     facturas: archivos.filter((a) => a.tipo === 'factura').map((a) => a.ruta),
+    archivos: archivos.map((a) => ({ ruta: a.ruta, tipo: a.tipo, nombre: a.nombre || '', creado: a.creado })),
   }
 }
 
@@ -62,7 +63,7 @@ async function completar(filas) {
   const numeros = filas.map((f) => f.numero)
   const [{ data: ev }, { data: ar }] = await Promise.all([
     db().from('pedido_eventos').select('numero, estado, nota, fecha').in('numero', numeros).order('fecha'),
-    db().from('pedido_archivos').select('numero, tipo, ruta').in('numero', numeros).order('creado'),
+    db().from('pedido_archivos').select('numero, tipo, ruta, nombre, creado').in('numero', numeros).order('creado'),
   ])
   return filas.map((f) => aPedido(f, (ev || []).filter((e) => e.numero === f.numero), (ar || []).filter((a) => a.numero === f.numero)))
 }
@@ -131,6 +132,15 @@ export async function guardarArchivo(numero, tipo, contentType, datos, nombre) {
   return ruta
 }
 
+/** Quita un archivo del pedido (del bucket y de la lista). Devuelve true si lo quitó. */
+export async function quitarArchivo(numero, ruta) {
+  if (!disponible() || !numeroValido(numero) || !String(ruta).startsWith(`${numero}/`)) return false
+  const { error } = await db().storage.from(BUCKET).remove([ruta])
+  if (error) return false
+  await db().from('pedido_archivos').delete().eq('numero', numero).eq('ruta', ruta)
+  return true
+}
+
 /** Descarga un archivo. Con `numero`, solo si pertenece a ese pedido. */
 export async function leerArchivo(ruta, numero) {
   if (!disponible() || !/^EM-\d{6}-[A-Z0-9]{4}\/(comprobante|factura)-\d+\.(jpg|png|webp|heic|pdf)$/.test(String(ruta))) return null
@@ -155,8 +165,8 @@ export function vistaComprador(p) {
     pago: p.pago,
     entrega: p.entrega?.tipo === 'retiro' ? { tipo: 'retiro' } : { tipo: 'envio', direccion: p.entrega?.direccion, ciudad: p.entrega?.ciudad },
     seguimiento: p.seguimiento || '',
-    comprobantes: (p.comprobantes || []).length,
-    facturas: p.facturas || [],
+    comprobantes: (p.archivos || []).filter((a) => a.tipo === 'comprobante').map(({ ruta, nombre, creado }) => ({ ruta, nombre, creado })),
+    facturas: (p.archivos || []).filter((a) => a.tipo === 'factura').map(({ ruta, nombre, creado }) => ({ ruta, nombre, creado })),
     historial: (p.historial || []).map((h) => ({ estado: ESTADOS[h.estado] || h.estado, fecha: h.fecha })),
   }
 }

@@ -3,10 +3,11 @@
  * POST { clave } → lista de pedidos
  * POST { clave, numero, estado?, seguimiento?, nota? } → actualiza un pedido
  * POST { clave, archivo } → descarga un comprobante o una factura
+ * POST { clave, numero, quitar } → quita una factura del pedido
  * PUT  con el archivo en el cuerpo y los encabezados x-clave, x-numero y content-type → adjunta la factura
  */
 import { timingSafeEqual } from 'node:crypto'
-import { ESTADOS, disponible, guardar, guardarArchivo, leer, leerArchivo, listar } from '../pedidos.js'
+import { ESTADOS, disponible, guardar, guardarArchivo, leer, leerArchivo, listar, quitarArchivo } from '../pedidos.js'
 import { enviar } from '../aviso.js'
 import { compradorFactura } from '../correos.js'
 import { archivo, cuerpoBytes, cuerpoJson, json, noPermitido, sitio } from '../respuesta.js'
@@ -58,6 +59,11 @@ export default async function panel(request) {
   if (body.numero) {
     const p = await leer(body.numero)
     if (!p) return json({ error: 'No encontramos ese pedido.' }, 404)
+    if (body.quitar) {
+      const esFactura = (p.archivos || []).some((a) => a.ruta === body.quitar && a.tipo === 'factura')
+      if (!esFactura || !(await quitarArchivo(p.numero, body.quitar))) return json({ error: 'No se pudo quitar la factura.' }, 400)
+      return json(await leer(p.numero))
+    }
     const cambios = {}
     if (body.estado && ESTADOS[body.estado]) cambios.estado = body.estado
     if (typeof body.seguimiento === 'string') cambios.seguimiento = body.seguimiento.trim().slice(0, 60)

@@ -2,7 +2,7 @@
  * Mis pedidos, para el comprador, sin cuenta: entra con el número de pedido y el correo con que compró.
  * GET → { disponible }
  * POST { numero, email } → el pedido (vista del comprador) o 404.
- * POST { numero, email, archivo } → descarga una factura de ese pedido.
+ * POST { numero, email, archivo } → descarga una factura o un comprobante de ese pedido.
  * PUT con el archivo en el cuerpo y los encabezados x-numero, x-email y content-type → guarda el comprobante.
  */
 import { disponible, guardar, guardarArchivo, leer, leerArchivo, vistaComprador } from '../pedidos.js'
@@ -26,8 +26,9 @@ export default async function miPedido(request) {
       const p = await buscar(cuerpo.numero, cuerpo.email)
       if (!p) return json({ error: NO_ESTA }, 404)
       if (cuerpo.archivo) {
-        const a = (p.facturas || []).includes(cuerpo.archivo) ? await leerArchivo(cuerpo.archivo, p.numero) : null
-        return a ? archivo(a.tipo, a.datos) : json({ error: 'No encontramos la factura.' }, 404)
+        const propio = (p.archivos || []).some((x) => x.ruta === cuerpo.archivo)
+        const a = propio ? await leerArchivo(cuerpo.archivo, p.numero) : null
+        return a ? archivo(a.tipo, a.datos) : json({ error: 'No encontramos el archivo.' }, 404)
       }
       return json(vistaComprador(p))
     }
@@ -35,7 +36,9 @@ export default async function miPedido(request) {
       const p = await buscar(request.headers.get('x-numero'), request.headers.get('x-email'))
       if (!p) return json({ error: NO_ESTA }, 404)
       const datos = await cuerpoBytes(request, 4 * 1024 * 1024)
-      const ruta = await guardarArchivo(p.numero, 'comprobante', String(request.headers.get('content-type') || '').split(';')[0], datos)
+      let nombre = request.headers.get('x-nombre') || ''
+      try { nombre = decodeURIComponent(nombre) } catch { /* queda como vino */ }
+      const ruta = await guardarArchivo(p.numero, 'comprobante', String(request.headers.get('content-type') || '').split(';')[0], datos, nombre)
       if (!ruta) return json({ error: 'Subí una foto o un PDF de hasta 4 MB.' }, 400)
       const nuevo = await guardar(p, p.estado === 'esperando-transferencia' ? { estado: 'comprobante-recibido' } : {})
       await enviar(vendedorComprobante(p, sitio(request)))
