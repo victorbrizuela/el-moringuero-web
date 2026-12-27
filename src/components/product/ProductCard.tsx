@@ -28,13 +28,15 @@ export function ProductCard({ product }: { product: Product }) {
           <Link to={href} className="transition-colors hover:text-verde">{product.name}</Link>
         </h3>
         <p className="line-clamp-2 text-[0.95rem] leading-[1.45] text-suave">{product.summary}</p>
-        {product.price !== null && product.availability !== 'coming-soon' && (
-          <p className="cifra pt-1 font-bold">{formatPrice(product.price)}</p>
+        {product.availability !== 'coming-soon' && (
+          product.price !== null
+            ? <p className="cifra pt-1 font-bold">{formatPrice(product.price)}</p>
+            : <p className="pt-1 text-[.95rem] text-suave">Precio a confirmar</p>
         )}
         {product.availability === 'available' ? (
           <AddToCartButton product={product} className="mt-auto w-full" />
         ) : (
-          <Link to={href} className="btn btn-contorno mt-auto w-full" aria-label={`Avisame cuando esté ${product.name}`}>Avisame</Link>
+          <Link to={href} className="btn btn-primario mt-auto w-full" aria-label={`Avisame cuando esté ${product.name}`}>Avisame</Link>
         )}
       </div>
     </article>

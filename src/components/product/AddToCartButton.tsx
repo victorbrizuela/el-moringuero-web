@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useCart } from '@/state/cart'
-import { getProduct, isPurchasable } from '@/lib/catalog'
-import { formatPrice } from '@/lib/format'
+import { isPurchasable } from '@/lib/catalog'
 import type { Product } from '@/types/catalog'
 import { Link } from 'react-router-dom'
 import { whatsappLink } from '@/lib/whatsapp'
@@ -17,17 +16,14 @@ export function AddToCartButton({ product, className = '', label = 'Agregar' }: 
     return () => clearTimeout(t)
   }, [added])
 
-  // A la venta pero todavía sin precio cargado (por ejemplo, el pote suelto): se consulta.
+  // A la venta pero todavía sin precio cargado (por ejemplo, el pote suelto): se consulta, con el
+  // mismo botón que el resto para que la grilla se vea pareja.
   if (product.availability === 'available' && product.price === null) {
-    // Si existe el pack de 2 con precio, se ofrece ese en lugar de mandar a consultar.
-    const par = getProduct(`${product.slug}-x2`)
-    if (par && isPurchasable(par)) {
-      return <Link to={`/producto/${par.slug}`} className={`btn btn-contorno ${className}`}>Pack x2 · {formatPrice(par.price!)}</Link>
-    }
-    if (!site.whatsapp) return <Link to="/contacto" className={`btn btn-contorno ${className}`}>Consultar precio</Link>
+    const clase = `btn btn-primario ${className}`
+    if (!site.whatsapp) return <Link to="/contacto" className={clase}>Consultar</Link>
     return (
-      <a href={whatsappLink(`Hola, quería consultar el precio de ${product.name}.`)} target="_blank" rel="noopener" className={`btn btn-contorno ${className}`}>
-        Consultar precio
+      <a href={whatsappLink(`Hola, quería consultar el precio de ${product.name}.`)} target="_blank" rel="noopener" className={clase}>
+        Consultar
       </a>
     )
   }

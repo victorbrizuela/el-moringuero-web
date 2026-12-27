@@ -31,6 +31,7 @@ export function ProductPage() {
   const { slug = '' } = useParams()
   const product = getProduct(slug)
   const { payment } = useCart()
+  const par = product ? getProduct(`${product.slug}-x2`) : undefined
   usePageTitle(product?.name ?? 'Página no encontrada', product ? [product.summary, product.presentation && `${product.presentation}.`].filter(Boolean).join(' ') : undefined)
   if (!product) return <NotFoundPage />
 
@@ -114,7 +115,15 @@ export function ProductPage() {
 
           <div className="hidden md:block">{summary}</div>
 
-          {product.availability === 'available' && <PaymentChoice price={product.price} />}
+          {product.availability === 'available' && product.price !== null && <PaymentChoice price={product.price} />}
+          {product.availability === 'available' && product.price === null && (
+            <div className="grid gap-1 rounded-[var(--radius-tile)] bg-arena px-5 py-4">
+              <p className="font-bold">Precio a confirmar</p>
+              {par && isPurchasable(par) && (
+                <p className="text-[.95rem] text-suave">Mientras tanto, lo tenés en <Link to={`/producto/${par.slug}`} className="enlace">{par.name}, a {formatPrice(par.price!)}</Link>.</p>
+              )}
+            </div>
+          )}
 
           <div id="comprar" className="grid gap-3">
             {product.availability === 'available' ? (

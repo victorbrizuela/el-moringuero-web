@@ -43,7 +43,7 @@ export function RecipesPage() {
 function RecipeCard({ r, delay }: { r: Recipe; delay: number }) {
   const product = getProduct(r.product)
   return (
-    <Reveal as="article" delay={delay} className="grid content-start gap-5">
+    <Reveal as="article" delay={delay} className="flex h-full flex-col gap-5">
       <div id={`receta-${r.slug}`} className="relative aspect-[3/2] scroll-mt-28 overflow-hidden rounded-[var(--radius-tile)] bg-arena">
         {r.image ? (
           <img src={asset(r.image)} srcSet={srcSet(r.image)} sizes={sizes.half} alt={r.name} loading="lazy" className="absolute inset-0 size-full object-cover" style={{ objectPosition: r.imageFocus ?? '50% 70%' }} />
@@ -71,8 +71,11 @@ function RecipeCard({ r, delay }: { r: Recipe; delay: number }) {
           </ol>
         </div>
       </div>
-      {r.tip && <p className="rounded-[var(--radius-tile)] bg-lima-suave px-5 py-3 text-[0.95rem]"><strong>Consejo.</strong> {r.tip}</p>}
-      {product && <Link to={`/producto/${product.slug}`} className="enlace enlace-flecha w-fit text-sm">{product.name}</Link>}
+      {/* El consejo y el producto van al pie: así las dos tarjetas de cada fila terminan a la misma altura. */}
+      <div className="mt-auto grid gap-5">
+        {r.tip && <p className="rounded-[var(--radius-tile)] bg-lima-suave px-5 py-3 text-[0.95rem]"><strong>Consejo.</strong> {r.tip}</p>}
+        {product && <Link to={`/producto/${product.slug}`} className="enlace enlace-flecha w-fit text-sm">{product.name}</Link>}
+      </div>
     </Reveal>
   )
 }
