@@ -22,6 +22,7 @@ export function IngredientsPage() {
   const inProducts = conEste.filter((p) => p.format !== 'tintura')
   const tinturas = conEste.filter((p) => p.format === 'tintura')
   // La foto sale de la ficha de ingredientes (el hibiscus ahí se llama 'ibiscus').
+  const propiedades = fichaIngredientes[(active.id === 'hibiscus' ? 'ibiscus' : active.id) as keyof typeof fichaIngredientes]?.points ?? []
   const foto = ingredientPhotos[active.id === 'hibiscus' ? 'ibiscus' : active.id]
   usePageTitle('Ingredientes', 'Qué es cada ingrediente de nuestros productos y para qué se usa: moringa, cúrcuma, jengibre, magnesio, hibiscus, hongos adaptógenos y más.')
   return (
@@ -40,29 +41,46 @@ export function IngredientsPage() {
               </button>
             ))}
           </div>
-          <div aria-live="polite" className="grid content-start gap-8 rounded-[var(--radius-tile)] bg-arena p-7 md:p-10">
-            <div className="flex items-center justify-between gap-6">
-              <div>
-                <h2 className="titulo-md">{active.name}</h2>
-                <p className="font-serif text-lg text-suave italic">{active.scientificName}</p>
-              </div>
-              {foto && (
-                <span className="foto-ambiente block size-24 shrink-0 overflow-hidden rounded-full md:size-32">
-                  <img key={foto} src={asset(foto)} srcSet={srcSet(foto)} sizes="8rem" alt="" className="size-full object-cover [animation:aparecer_.5s_ease]" />
-                </span>
+          <div aria-live="polite" className="grid content-start gap-8 overflow-hidden rounded-[var(--radius-tile)] bg-arena">
+            {/* Foto grande arriba, con el nombre encima; abajo qué es, para qué se usa y sus propiedades con fuente. */}
+            <div className="relative isolate grid min-h-[16rem] items-end overflow-hidden md:min-h-[22rem]">
+              {foto ? (
+                <img key={foto} src={asset(foto)} srcSet={srcSet(foto)} sizes="(min-width: 768px) 50rem, 92vw" alt="" className="absolute inset-0 -z-10 size-full object-cover [animation:aparecer_.5s_ease]" />
+              ) : (
+                <div className="absolute inset-0 -z-10" style={{ background: active.color }} />
               )}
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(14,22,12,.8)_0%,rgba(14,22,12,.25)_55%,transparent_80%)]" />
+              <div className="grid gap-1 p-7 text-papel md:p-10">
+                <h2 className="titulo-lg">{active.name}</h2>
+                <p className="font-serif text-lg text-papel/85 italic">{active.scientificName}</p>
+              </div>
             </div>
-            <div className="grid gap-8 md:grid-cols-2">
+            <div className="grid gap-8 px-7 md:grid-cols-2 md:px-10">
               <div className="grid content-start gap-2">
                 <h3 className="rotulo">Qué es</h3>
-                <p>{active.whatItIs}</p>
+                <p className="leading-relaxed">{active.whatItIs}</p>
               </div>
               <div className="grid content-start gap-2">
                 <h3 className="rotulo">Para qué se usa</h3>
-                <p>{active.use}</p>
+                <p className="leading-relaxed">{active.use}</p>
                 {active.source && <p className="text-[0.8rem] text-suave">Fuente: <a href={active.source.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-tinta">{active.source.label}</a></p>}
               </div>
             </div>
+            {propiedades.length > 0 && (
+              <div className="grid gap-4 px-7 md:px-10">
+                <h3 className="rotulo">Propiedades</h3>
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {propiedades.map((pt) => (
+                    <li key={pt.title} className="grid content-start gap-1.5 rounded-2xl bg-fondo p-5">
+                      <p className="font-bold">{pt.title}</p>
+                      <p className="text-[.95rem] leading-relaxed text-suave">{pt.text}</p>
+                      <p className="text-[.78rem] text-suave">Fuente: <a href={pt.source.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-tinta">{pt.source.label}</a></p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className="px-7 pb-8 md:px-10 md:pb-10">
             {(inProducts.length > 0 || tinturas.length > 0) && (
               <div className="grid gap-3 border-t border-linea pt-6">
                 <h3 className="rotulo">Está en</h3>
@@ -75,6 +93,7 @@ export function IngredientsPage() {
                 </div>
               </div>
             )}
+            </div>
           </div>
         </div>
       </div>
