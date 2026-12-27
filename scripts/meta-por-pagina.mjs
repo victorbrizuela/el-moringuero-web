@@ -24,7 +24,7 @@ const paginas = [
 
 for (const p of JSON.parse(readFileSync(new URL('./.catalogo.json', import.meta.url), 'utf8'))) {
   const og = existsSync(new URL(`../public/og/${p.slug}.jpg`, import.meta.url)) ? `og/${p.slug}.jpg` : undefined
-  paginas.push({ ruta: `producto/${p.slug}`, titulo: p.name, desc: `${p.summary} ${p.presentation}.`, og })
+  paginas.push({ ruta: `producto/${p.slug}`, titulo: p.name, desc: p.presentation ? `${p.summary} ${p.presentation}.` : p.summary, og })
 }
 
 for (const p of paginas) {
