@@ -42,8 +42,6 @@ export const article: Article = {
 /**
  * Lo que aporta la hoja seca, cada 100 g. Valores medidos en hoja seca de Moringa oleifera
  * (Moyo y otros, African Journal of Biotechnology 10(60):12925-12933, 2011).
- * Para comparar con otros alimentos ("X veces más que...") hace falta una tabla oficial
- * de composición de esos alimentos: queda pendiente hasta tenerla.
  */
 export const leafNutrients = {
   source: { label: "Moyo y otros, African Journal of Biotechnology, 2011", url: "https://www.ajol.info/index.php/ajb/article/view/96497" },
@@ -59,18 +57,18 @@ export const leafNutrients = {
 }
 
 /**
- * Comparaciones "gramo por gramo" de la hoja seca. SIN VERIFICAR: son las que circulan desde
- * Fuglie (2001) y se repiten sin una fuente primaria a mano. Se muestran marcadas como a verificar
- * hasta reemplazarlas por cuentas propias con tablas de composición (USDA, ARGENFOODS).
+ * Comparaciones "gramo por gramo": hoja seca de moringa (Moyo 2011) contra el alimento fresco
+ * (USDA FoodData Central, SR Legacy), cada 100 g. Cuentas y enlaces en FUENTES-INGREDIENTES.md.
  */
 export const leafComparisons = {
-  verified: false,
+  verified: true,
+  source: { label: "USDA FoodData Central", url: "https://fdc.nal.usda.gov/" },
   items: [
-    { times: 17, nutrient: "Calcio", food: "Leche", against: "que la leche", image: "img/comparacion/leche.webp" },
-    { times: 25, nutrient: "Hierro", food: "Espinaca", against: "que la espinaca", image: "img/comparacion/espinaca.webp" },
-    { times: 15, nutrient: "Potasio", food: "Banana", against: "que la banana", image: "img/comparacion/banana.webp" },
-    { times: 10, nutrient: "Vitamina A", food: "Zanahoria", against: "que la zanahoria", image: "img/comparacion/zanahoria.webp" },
-    { times: 9, nutrient: "Proteína", food: "Yogur", against: "que el yogur", image: "img/comparacion/yogur.webp" },
+    { times: 32, nutrient: "Calcio", food: "Leche", against: "que la leche entera", image: "img/comparacion/leche.webp" },
+    { times: 18, nutrient: "Hierro", food: "Espinaca", against: "que la espinaca cruda", image: "img/comparacion/espinaca.webp" },
+    { times: 9, nutrient: "Proteína", food: "Yogur", against: "que el yogur natural", image: "img/comparacion/yogur.webp" },
+    { times: 4, nutrient: "Potasio", food: "Banana", against: "que la banana", image: "img/comparacion/banana.webp" },
+    { times: 2, nutrient: "Betacaroteno", food: "Zanahoria", against: "que la zanahoria cruda", image: "img/comparacion/zanahoria.webp" },
   ],
 }
 

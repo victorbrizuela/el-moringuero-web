@@ -122,3 +122,27 @@ La página de ANMAT sobre suplementos dietarios (https://www.argentina.gob.ar/an
 ## Fotos
 
 Las fotos de ingredientes son de stock con licencia libre (Pexels y Unsplash), con el mismo tratamiento de color. Origen de cada una en CREDITOS-FOTOS.md. Vitamina C, magnesio y zinc no llevan foto: muestran un recuadro con su símbolo.
+
+---
+
+## Gramo por gramo (página La moringa)
+
+Se compara la hoja seca de moringa con el alimento fresco, siempre cada 100 g. La cuenta es valor de la hoja dividido valor del alimento, redondeado al entero.
+
+**Hoja seca de moringa.** Moyo y otros, "Nutritional characterization of Moringa (Moringa oleifera Lam.) leaves", *African Journal of Biotechnology* 10(60), 2011. https://www.ajol.info/index.php/ajb/article/view/96497
+- Proteína bruta 30,3 % (30,3 g cada 100 g); calcio 3,65 % (3650 mg); potasio 1,5 % (1500 mg); hierro 490 mg/kg (49 mg cada 100 g); betacaroteno 18,5 mg cada 100 g.
+
+**Otros alimentos.** USDA FoodData Central, base SR Legacy, porción 100 g.
+
+| Comparación | Hoja seca | Alimento (FDC ID) | Valor del alimento | Cuenta | En la página |
+|---|---|---|---|---|---|
+| Calcio vs leche | 3650 mg | Milk, whole, 3.25% milkfat, with added vitamin D (171265) https://fdc.nal.usda.gov/food-details/171265/nutrients | 113 mg | 32,3 | 32 veces |
+| Hierro vs espinaca | 49 mg | Spinach, raw (168462) https://fdc.nal.usda.gov/food-details/168462/nutrients | 2,71 mg | 18,1 | 18 veces |
+| Proteína vs yogur | 30,3 g | Yogurt, plain, whole milk (171284) https://fdc.nal.usda.gov/food-details/171284/nutrients | 3,47 g | 8,7 | 9 veces |
+| Potasio vs banana | 1500 mg | Bananas, raw (173944) https://fdc.nal.usda.gov/food-details/173944/nutrients | 358 mg | 4,2 | 4 veces |
+| Betacaroteno vs zanahoria | 18,5 mg | Carrots, raw (170393) https://fdc.nal.usda.gov/food-details/170393/nutrients | 8,28 mg | 2,2 | 2 veces |
+
+Notas:
+- Las cifras que circulan (17 veces el calcio de la leche, 25 el hierro de la espinaca, 15 el potasio de la banana, 10 la vitamina A de la zanahoria) vienen de Fuglie (2001) y no tienen una fuente primaria a mano. No se usan.
+- Con la zanahoria se compara betacaroteno y no "vitamina A", porque Moyo mide betacaroteno.
+- Valores leídos en FoodData Central el 27/12/2026.
