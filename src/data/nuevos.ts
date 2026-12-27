@@ -46,7 +46,7 @@ const tinturas = TINTURAS.map((t, i) =>
   nuevo({
     slug: t.slug,
     name: `Tintura madre de ${t.name.charAt(0).toLowerCase()}${t.name.slice(1)}`,
-    summary: `Tintura madre de ${t.name.toLowerCase()}, en frasco gotero.`,
+    summary: `Tintura madre de ${t.name.charAt(0).toLowerCase()}${t.name.slice(1)}.`,
     format: 'tintura',
     availability: 'coming-soon',
     unit: 'gota',

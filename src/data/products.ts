@@ -913,7 +913,7 @@ const individuales: Product[] = [
     price: null,
     availability: "coming-soon",
     featured: false,
-    images: [],
+    images: ["img/productos/centella-vitc-1.webp"],
     unit: "comprimido",
     dailyDose: null,
     daysSupply: null,

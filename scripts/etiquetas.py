@@ -30,6 +30,7 @@ SELLO = (195, 818, 478, 985)  # el sello de El Moringuero, se reusa tal cual
 POTES = [
     ("reishi-1", (122, 48, 38), "REISHI", "+ VITAMINA B6", "Suplemento dietario a base de hongo reishi y vitamina B6 en comprimidos."),
     ("melena-de-leon-1", (168, 132, 84), "MELENA", "DE LEÓN + B6", "Suplemento dietario a base de hongo melena de león y vitamina B6 en comprimidos."),
+    ("centella-vitc-1", (70, 128, 96), "CENTELLA", "+ VITAMINA C", "Suplemento dietario a base de centella asiática y vitamina C en comprimidos."),
     ("yacon-comprimidos-1", (176, 104, 44), "YACÓN", "COMPRIMIDOS", "Suplemento dietario a base de raíz de yacón en comprimidos."),
 ]
 

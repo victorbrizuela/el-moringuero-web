@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useCart } from '@/state/cart'
 import { isPurchasable } from '@/lib/catalog'
 import type { Product } from '@/types/catalog'
+import { whatsappLink } from '@/lib/whatsapp'
 
 export function AddToCartButton({ product, className = '', label = 'Agregar' }: { product: Product; className?: string; label?: string }) {
   const { add } = useCart()
@@ -12,6 +13,15 @@ export function AddToCartButton({ product, className = '', label = 'Agregar' }: 
     const t = setTimeout(() => setAdded(false), 1600)
     return () => clearTimeout(t)
   }, [added])
+
+  // A la venta pero todavía sin precio cargado (por ejemplo, el pote suelto): se consulta.
+  if (product.availability === 'available' && product.price === null) {
+    return (
+      <a href={whatsappLink(`Hola, quería consultar el precio de ${product.name}.`)} target="_blank" rel="noopener" className={`btn btn-contorno ${className}`}>
+        Consultar precio
+      </a>
+    )
+  }
 
   const text =
     product.availability === 'out-of-stock' ? 'Sin stock'
