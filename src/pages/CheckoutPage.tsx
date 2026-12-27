@@ -1,0 +1,133 @@
+import { useState, type FormEvent, type ReactNode } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useCart } from '@/state/cart'
+import { formatPrice } from '@/lib/format'
+import { crearPago, crearPedido, PEDIDO_KEY, type Entrega } from '@/lib/checkout'
+import { PaymentChoice } from '@/components/product/PaymentChoice'
+import { ProductImage } from '@/components/ui/ProductImage'
+import { mercadoLibreLink } from '@/config/site'
+import { usePageTitle } from '@/lib/usePageTitle'
+
+const campo = 'min-h-12 w-full rounded-[var(--radius-tile)] border border-linea bg-fondo px-4 text-[1rem] outline-none focus:border-tinta/60'
+
+function Campo({ label, children }: { label: string; children: ReactNode }) {
+  return <label className="grid gap-1.5 text-[0.9rem] font-bold">{label}{children}</label>
+}
+
+export function CheckoutPage() {
+  usePageTitle('Finalizar compra')
+  const { lines, total, totalToPay, payment, clear } = useCart()
+  const navigate = useNavigate()
+  const [tipo, setTipo] = useState<Entrega['tipo']>('envio')
+  const [enviando, setEnviando] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  if (!lines.length) {
+    return (
+      <section className="seccion contenedor grid max-w-xl justify-items-start gap-4">
+        <h1 className="titulo-lg">Tu pedido está vacío</h1>
+        <Link to="/tienda" className="btn btn-oscuro">Ir a la tienda</Link>
+      </section>
+    )
+  }
+
+  async function confirmar(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const f = new FormData(e.currentTarget)
+    const v = (k: string) => String(f.get(k) ?? '')
+    const comprador = { nombre: v('nombre'), email: v('email'), telefono: v('telefono') }
+    const entrega: Entrega = tipo === 'retiro' ? { tipo } : { tipo, direccion: v('direccion'), ciudad: v('ciudad'), provincia: v('provincia'), cp: v('cp') }
+    setEnviando(true)
+    setError(null)
+    try {
+      if (payment === 'mercadopago') {
+        const { url } = await crearPago(lines, comprador, entrega)
+        window.location.assign(url)
+        return
+      }
+      const pedido = await crearPedido(lines, comprador, entrega)
+      sessionStorage.setItem(PEDIDO_KEY, JSON.stringify(pedido))
+      clear()
+      navigate(`/pedido?estado=transferencia&numero=${pedido.numero}`)
+    } catch (err) {
+      setError((err as Error).message)
+      setEnviando(false)
+    }
+  }
+
+  return (
+    <section className="seccion pt-10">
+      <div className="contenedor grid gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
+        <form onSubmit={confirmar} className="grid content-start gap-10">
+          <h1 className="titulo-lg">Finalizar compra</h1>
+
+          <fieldset className="grid gap-4">
+            <legend className="titulo-sm mb-4">Tus datos</legend>
+            <Campo label="Nombre y apellido"><input name="nombre" required autoComplete="name" minLength={3} maxLength={80} className={campo} /></Campo>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Campo label="Correo"><input name="email" type="email" required autoComplete="email" maxLength={120} className={campo} /></Campo>
+              <Campo label="Teléfono"><input name="telefono" type="tel" required autoComplete="tel" minLength={8} maxLength={30} className={campo} /></Campo>
+            </div>
+          </fieldset>
+
+          <fieldset className="grid gap-4">
+            <legend className="titulo-sm mb-4">Entrega</legend>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {([['envio', 'Envío a domicilio', 'A todo el país.'], ['retiro', 'Retiro en Posadas', 'Sin costo.']] as const).map(([id, t, n]) => (
+                <label key={id} className={`grid cursor-pointer gap-0.5 rounded-[var(--radius-tile)] border px-5 py-3 ${tipo === id ? 'border-tinta bg-arena' : 'border-tinta/30 bg-arena/50'}`}>
+                  <span className="flex items-center gap-3 font-bold"><input type="radio" name="tipo" checked={tipo === id} onChange={() => setTipo(id)} className="accent-[var(--color-verde)]" />{t}</span>
+                  <span className="pl-7 text-[0.9rem] text-suave">{n}</span>
+                </label>
+              ))}
+            </div>
+            {tipo === 'envio' && (
+              <div className="grid gap-4">
+                <Campo label="Calle y número"><input name="direccion" required autoComplete="street-address" maxLength={120} className={campo} /></Campo>
+                <div className="grid gap-4 sm:grid-cols-[1fr_1fr_8rem]">
+                  <Campo label="Ciudad"><input name="ciudad" required autoComplete="address-level2" maxLength={60} className={campo} /></Campo>
+                  <Campo label="Provincia"><input name="provincia" required autoComplete="address-level1" maxLength={40} className={campo} /></Campo>
+                  <Campo label="Código postal"><input name="cp" required autoComplete="postal-code" inputMode="numeric" pattern="[A-Za-z]?[0-9]{4}[A-Za-z]{0,3}" maxLength={8} className={campo} /></Campo>
+                </div>
+              </div>
+            )}
+          </fieldset>
+
+          <fieldset className="grid gap-4">
+            <legend className="titulo-sm mb-4">Pago</legend>
+            <PaymentChoice price={null} />
+          </fieldset>
+
+          {error && <p role="alert" className="rounded-[var(--radius-tile)] bg-[#f6e3dc] px-5 py-3 text-[0.95rem]">{error}</p>}
+          <div className="grid gap-3">
+            <button type="submit" disabled={enviando} className="btn btn-primario w-full disabled:opacity-60 sm:w-fit">
+              {enviando ? 'Procesando' : payment === 'mercadopago' ? 'Pagar con Mercado Pago' : 'Confirmar pedido'}
+            </button>
+            <p className="text-[0.85rem] text-suave">
+              {payment === 'mercadopago' ? 'Vas a pagar en el sitio de Mercado Pago. Tus datos de pago no pasan por esta página.' : 'Al confirmar te mostramos los datos de la cuenta.'}{' '}
+              Usamos tus datos solo para este pedido. <Link to="/privacidad" className="underline underline-offset-2">Privacidad</Link>
+            </p>
+          </div>
+        </form>
+
+        <aside className="grid content-start gap-5 self-start rounded-[var(--radius-tile)] bg-papel p-6 lg:sticky lg:top-32">
+          <h2 className="titulo-sm">Tu pedido</h2>
+          <ul className="grid gap-4">
+            {lines.map(({ product, quantity }) => (
+              <li key={product.slug} className="grid grid-cols-[4rem_1fr_auto] items-center gap-4">
+                <ProductImage src={product.images[0]} alt="" size="64px" className="rounded-md" />
+                <span className="leading-snug"><span className="font-bold">{product.name}</span><br /><span className="text-sm text-suave">{quantity} x {formatPrice(product.price ?? 0)}</span></span>
+                <span className="cifra">{formatPrice((product.price ?? 0) * quantity)}</span>
+              </li>
+            ))}
+          </ul>
+          <dl className="grid gap-1 border-t border-linea pt-4">
+            {totalToPay !== total && <div className="flex justify-between text-suave"><dt>Subtotal</dt><dd className="cifra"><s>{formatPrice(total)}</s></dd></div>}
+            <div className="flex items-baseline justify-between"><dt className="font-bold">Total</dt><dd className="cifra font-serif text-3xl">{formatPrice(totalToPay)}</dd></div>
+            {tipo === 'envio' && <dd className="text-[0.85rem] text-suave">El envío se suma según el destino.</dd>}
+          </dl>
+          <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace text-[0.9rem]">También podés comprar en Mercado Libre</a>
+        </aside>
+      </div>
+    </section>
+  )
+}

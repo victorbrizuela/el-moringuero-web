@@ -1,0 +1,53 @@
+{
+  "descuentoTransferencia": 0.05,
+  "productos": {
+    "moringa-vitc-capsulas": {
+      "nombre": "Moringa + Vitamina C en cápsulas",
+      "precio": 14535
+    },
+    "curcuma-plus": {
+      "nombre": "Cúrcuma Plus",
+      "precio": 16055
+    },
+    "citrato-magnesio": {
+      "nombre": "Citrato de Magnesio",
+      "precio": 13585
+    },
+    "moringa-magnesio": {
+      "nombre": "Magnesio natural con moringa",
+      "precio": 13585
+    },
+    "hibiscus-complex": {
+      "nombre": "Hibiscus Complex",
+      "precio": 14448
+    },
+    "polvo-1kg": {
+      "nombre": "Polvo de moringa 1 kg",
+      "precio": 40499
+    },
+    "moringa-triturada": {
+      "nombre": "Moringa triturada",
+      "precio": 7206
+    },
+    "pack-3-meses": {
+      "nombre": "Pack 3 meses",
+      "precio": 42000
+    },
+    "combo-3-meses": {
+      "nombre": "Combo 3 meses",
+      "precio": 44000
+    },
+    "moringa-400-x2": {
+      "nombre": "Moringa 400 mg x2",
+      "precio": 24990
+    },
+    "golden-mix-capsulas-x2": {
+      "nombre": "Golden Mix x2",
+      "precio": 25899
+    },
+    "moringa-vitc-comprimidos-x2": {
+      "nombre": "Moringa + Vitamina C x2",
+      "precio": 24645
+    }
+  }
+}

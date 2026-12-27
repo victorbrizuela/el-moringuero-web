@@ -17,6 +17,7 @@ const paginas = [
   { ruta: 'moringa', titulo: 'La moringa', desc: 'De dónde viene la moringa, qué aporta la hoja seca, a qué sabe y cómo se toma. Con fuentes.' },
   { ruta: 'ingredientes', titulo: 'Ingredientes', desc: 'Qué es cada ingrediente de nuestros productos y para qué se usa.' },
   { ruta: 'recetas', titulo: 'Recetas', desc: 'Recetas con moringa en polvo y triturada: mate, batidos, limonada, chipa, hummus y aderezos.' },
+  { ruta: 'privacidad', titulo: 'Privacidad', desc: 'Cómo usamos los datos que nos das al comprar.' },
   { ruta: 'arrepentimiento', titulo: 'Botón de arrepentimiento', desc: 'Si compraste en El Moringuero, podés arrepentirte dentro de los 10 días corridos desde que recibiste el pedido.' },
   { ruta: 'contacto', titulo: 'Contacto', desc: 'Comprá por WhatsApp o en Mercado Libre. Envíos a todo el país, retiro en Posadas y 5 % de descuento pagando por transferencia.' },
 ]

@@ -5,8 +5,8 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 
 const items: { icon: IconName; label: string }[] = [
   { icon: 'sprout', label: 'Cultivo propio' },
-  { icon: 'chat', label: 'Pedidos por WhatsApp' },
-  { icon: 'card', label: '5 % de descuento por transferencia' },
+  { icon: 'card', label: 'Mercado Pago o transferencia' },
+  { icon: 'chat', label: 'Asesoramiento por WhatsApp' },
   { icon: 'truck', label: 'Envíos a todo el país' },
 ]
 
@@ -18,7 +18,7 @@ export function BuyDirect() {
         <RamaDivider className="-mb-8" />
         <h2 className="titulo-md max-w-[30ch]">
           Comprá directo a quienes la cultivan
-          <span className="mt-6 block text-[0.8em] leading-snug">Un 5 % menos pagando por transferencia,<br />y asesoramiento en cada pedido</span>
+          <span className="mt-6 block text-[0.8em] leading-snug">5 % de descuento pagando por transferencia</span>
         </h2>
         <ul className="grid w-full max-w-5xl grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           {items.map((it, i) => (

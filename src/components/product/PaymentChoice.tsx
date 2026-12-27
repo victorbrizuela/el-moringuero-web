@@ -13,7 +13,7 @@ export function PaymentChoice({ price, compact = false }: { price: number | null
   const name = useId()
   const options: { id: PaymentMethod; title: string; note: string }[] = [
     { id: 'transferencia', title: 'Transferencia', note: `${transferDiscountText} de descuento sobre el total.` },
-    { id: 'mercadopago', title: 'Mercado Pago', note: 'Crédito, débito o dinero en cuenta, con un link de pago.' },
+    { id: 'mercadopago', title: 'Mercado Pago', note: 'Tarjetas de crédito y débito o dinero en cuenta.' },
   ]
   return (
     <fieldset className="grid min-w-0 gap-2 md:gap-3">

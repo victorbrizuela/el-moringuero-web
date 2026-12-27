@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { site, mercadoLibreLink } from '@/config/site'
 import { whatsappLink } from '@/lib/whatsapp'
 import { Icon, type IconName } from '@/components/ui/Icon'
@@ -11,17 +12,18 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { generalFaq } from '@/data/learn'
 
 export function ContactPage() {
-  usePageTitle('Contacto', 'Comprá por WhatsApp o en Mercado Libre. Envíos a todo el país, retiro en Posadas y 5 % de descuento pagando por transferencia.')
+  usePageTitle('Contacto', 'Escribinos por WhatsApp o comprá en la tienda y en Mercado Libre. Envíos a todo el país, retiro en Posadas y 5 % de descuento pagando por transferencia.')
   const channels: { icon: IconName; title: string; body: React.ReactNode; action?: React.ReactNode }[] = [
     {
       icon: 'basket',
       title: 'En nuestro sitio',
-      body: 'Elegís los productos en este sitio y confirmamos el pedido por WhatsApp. Hacemos envíos a todo el país y también podés retirar en Posadas.',
+      body: 'Comprá en la tienda y pagá con Mercado Pago o por transferencia. Enviamos a todo el país y también podés retirar en Posadas.',
+      action: <Link to="/tienda" className="enlace enlace-flecha">Ir a la tienda</Link>,
     },
     {
       icon: 'truck',
       title: 'En Mercado Libre',
-      body: 'También podés comprar nuestros productos en nuestra tienda oficial de Mercado Libre.',
+      body: 'Nuestros productos también están en nuestra tienda de Mercado Libre.',
       action: <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace enlace-flecha">Ir a Mercado Libre</a>,
     },
     {

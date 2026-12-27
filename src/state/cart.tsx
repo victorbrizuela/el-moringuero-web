@@ -24,6 +24,8 @@ interface CartState {
   setQuantity: (slug: string, quantity: number) => void
   open: () => void
   close: () => void
+  /** Vacía el pedido, una vez que se pagó o se confirmó. */
+  clear: () => void
 }
 
 const STORAGE_KEY = 'el-moringuero:pedido'
@@ -65,6 +67,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
+  const clear = useCallback(() => setItems({}), [])
+
   const value = useMemo<CartState>(() => {
     const lines = Object.entries(items)
       .map(([slug, quantity]) => ({ product: getProduct(slug), quantity }))
@@ -82,8 +86,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setQuantity,
       open: () => setOpen(true),
       close: () => setOpen(false),
+      clear,
     }
-  }, [items, isOpen, add, setQuantity, payment])
+  }, [items, isOpen, add, setQuantity, payment, clear])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
