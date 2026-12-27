@@ -5,7 +5,6 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Pending } from '@/components/ui/Pending'
 import { usePageTitle } from '@/lib/usePageTitle'
-import { HowToBuy } from '@/components/product/HowToBuy'
 import { PaymentInfo } from '@/components/product/PaymentInfo'
 import { Accordion } from '@/components/ui/Accordion'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -66,9 +65,6 @@ export function ContactPage() {
           <a href={whatsappLink('Hola, quería consultar por moringa en polvo por kilo para mi emprendimiento.')} target="_blank" rel="noopener" className="btn btn-lima w-fit max-w-full gap-2 whitespace-normal text-center"><Icon name="chat" className="size-5" />Pedir precio por cantidad</a>
         </div>
       </section>
-      <div className="pt-16 md:pt-20">
-        <HowToBuy />
-      </div>
       <section id="preguntas" className="seccion scroll-mt-24">
         <div className="contenedor grid gap-10 md:grid-cols-[1fr_1.6fr]">
           <div className="self-start"><SectionHeading kicker="Ayuda" title="Preguntas frecuentes" /></div>
