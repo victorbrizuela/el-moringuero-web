@@ -127,3 +127,17 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 ## Antes de vender de verdad
 - Volver los precios reales (`site.payment.testPrice = null`).
 - Reiniciar la numeración de pedidos para que el primer pedido real sea el 10001 (los de prueba consumen números): en Supabase, `select setval('public.pedido_numero', 10001, false);`.
+
+## Puntos (después de las cuentas)
+Regla de Victor (27 dic): 1 punto por cada $ 1.000 gastados; canjear un producto cuesta 10 puntos por cada $ 1.000 de su precio (un producto de $ 15.000 = 150 puntos). Es un 10 % de devolución.
+- Los números van en un solo lugar de configuración (src/config).
+- Puntos solo sobre productos, no sobre el envío.
+- Se acreditan con el pago confirmado (Mercado Pago aprobado o transferencia marcada pagada en el panel).
+- Se canjean por productos enteros. Sin vencimiento por ahora. Solo con la cuenta (correo con código).
+
+## Campañas por mail (después de puntos)
+Idea de Victor (27 dic): mandar mails a los clientes registrados, por ejemplo Halloween con un % de descuento.
+- Casilla opcional y destildada "Quiero recibir novedades y descuentos" al comprar y en Mis pedidos; guardar la fecha del consentimiento.
+- Sincronizar solo esos contactos a una lista de Brevo. Las campañas se diseñan y programan en Brevo, con baja en un clic.
+- Cupones en el checkout (código, %, vigencia, uso único o no), administrables desde el panel.
+- Antes de prometer un número, revisar en las condiciones oficiales de Brevo el límite del plan gratis para campañas.
