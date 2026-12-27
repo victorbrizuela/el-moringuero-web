@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { useCart } from '@/state/cart'
 import { formatPrice } from '@/lib/format'
 import { PEDIDO_KEY, type PedidoTransferencia } from '@/lib/checkout'
@@ -17,9 +17,14 @@ const textos = {
 /** Página a la que se vuelve después de pagar con Mercado Pago o de confirmar una transferencia. */
 export function OrderPage() {
   const [params] = useSearchParams()
-  const estado = (params.get('estado') ?? 'pendiente') as keyof typeof textos
-  const numero = params.get('numero') ?? ''
-  const t = textos[estado] ?? textos.pendiente
+  const estado = params.get('estado') as keyof typeof textos | null
+  // Sin estado no se llegó desde un pago: no hay nada que mostrar (y no se vacía el carrito).
+  if (!estado || !(estado in textos)) return <Navigate to="/tienda" replace />
+  return <Pedido estado={estado} numero={params.get('numero') ?? ''} />
+}
+
+function Pedido({ estado, numero }: { estado: keyof typeof textos; numero: string }) {
+  const t = textos[estado]
   usePageTitle(t.titulo)
   const { clear } = useCart()
   const [pedido] = useState<PedidoTransferencia | null>(() => {

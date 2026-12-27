@@ -440,9 +440,12 @@ const individuales: Product[] = [
       "img/productos/moringa-magnesio-escena.webp"
     ],
     unit: "comprimido",
-    dailyDose: null,
-    daysSupply: null,
-    supplyText: "",
+    containers: { count: 1, units: 90, name: "pote" },
+    dailyDose: 3,
+    dailyDoseMin: 2,
+    daysSupply: 30,
+    daysSupplyMax: 45,
+    supplyText: "90 comprimidos, 2 a 3 por día, 30 a 45 días",
     ingredients: [
       "magnesio",
       "moringa"
@@ -461,9 +464,9 @@ const individuales: Product[] = [
         perDay: ""
       }
     ],
-    servingText: "",
+    servingText: "Porción de 1 comprimido",
     compositionNotes: "",
-    howToTake: "",
+    howToTake: "2 a 3 comprimidos por día con un vaso de agua, en ayunas o con las comidas. Conviene empezar con 1 e ir subiendo.",
     forWhom: [
       "Reunir moringa y magnesio en una sola toma.",
       "Quienes prefieren comprimidos."
@@ -476,7 +479,6 @@ const individuales: Product[] = [
       "moringa-vitc-comprimidos"
     ],
     pending: [
-      "Dosis diaria y días que rinde.",
       "Miligramos de moringa y de magnesio por comprimido."
     ]
   },
@@ -497,9 +499,12 @@ const individuales: Product[] = [
       "img/productos/hibiscus-escena.webp"
     ],
     unit: "comprimido",
-    dailyDose: null,
-    daysSupply: null,
-    supplyText: "",
+    containers: { count: 1, units: 90, name: "pote" },
+    dailyDose: 3,
+    dailyDoseMin: 2,
+    daysSupply: 30,
+    daysSupplyMax: 45,
+    supplyText: "90 comprimidos, 2 a 3 por día, 30 a 45 días",
     ingredients: [
       "ibiscus",
       "te-verde",
@@ -525,9 +530,9 @@ const individuales: Product[] = [
         perDay: ""
       }
     ],
-    servingText: "",
+    servingText: "Porción de 1 comprimido",
     compositionNotes: "",
-    howToTake: "",
+    howToTake: "2 a 3 comprimidos por día con un vaso de agua, en ayunas o con las comidas. Conviene empezar con 1 e ir subiendo.",
     forWhom: [
       "Una fórmula con antioxidantes de origen vegetal.",
       "Sumar zinc a la rutina diaria."
@@ -540,7 +545,6 @@ const individuales: Product[] = [
       "golden-mix-capsulas"
     ],
     pending: [
-      "Dosis diaria y días que rinde.",
       "Miligramos de cada ingrediente por comprimido."
     ]
   },

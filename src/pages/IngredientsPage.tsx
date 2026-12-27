@@ -17,7 +17,10 @@ export function IngredientsPage() {
   const active = ingredients.find((i) => i.id === activeId) ?? ingredients[0]
   // Los productos salen del catálogo: los que llevan este ingrediente, sin los packs.
   const idFicha = active.id === 'hibiscus' ? 'ibiscus' : active.id
-  const inProducts = catalog.filter((p) => p.format !== 'pack' && !/-x2$/.test(p.slug) && (p.ingredients as string[]).includes(idFicha))
+  const conEste = catalog.filter((p) => p.format !== 'pack' && !/-x2$/.test(p.slug) && (p.ingredients as string[]).includes(idFicha))
+  // Las tinturas van juntas en un solo enlace, para que la lista no se haga larga.
+  const inProducts = conEste.filter((p) => p.format !== 'tintura')
+  const tinturas = conEste.filter((p) => p.format === 'tintura')
   // La foto sale de la ficha de ingredientes (el hibisco ahí se llama 'ibiscus').
   const foto = ingredientPhotos[active.id === 'hibiscus' ? 'ibiscus' : active.id]
   usePageTitle('Ingredientes', 'Qué es cada ingrediente de nuestros productos y para qué se usa: moringa, cúrcuma, jengibre, magnesio, hibisco, hongos adaptógenos y más.')
@@ -60,13 +63,15 @@ export function IngredientsPage() {
                 {active.source && <p className="text-[0.8rem] text-suave">Fuente: <a href={active.source.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-tinta">{active.source.label}</a></p>}
               </div>
             </div>
-            {inProducts.length > 0 && (
+            {(inProducts.length > 0 || tinturas.length > 0) && (
               <div className="grid gap-3 border-t border-linea pt-6">
                 <h3 className="rotulo">Está en</h3>
                 <div className="flex flex-wrap gap-2">
                   {inProducts.map((p) => (
-                    <Link key={p!.slug} to={`/producto/${p!.slug}`} className="chip">{p!.name}</Link>
+                    <Link key={p.slug} to={`/producto/${p.slug}`} className="chip">{p.name}</Link>
                   ))}
+                  {tinturas.length === 1 && <Link to={`/producto/${tinturas[0].slug}`} className="chip">{tinturas[0].name}</Link>}
+                  {tinturas.length > 1 && <Link to="/tienda?formato=tintura" className="chip">Tinturas madre ({tinturas.length})</Link>}
                 </div>
               </div>
             )}
