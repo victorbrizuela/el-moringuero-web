@@ -2,7 +2,7 @@
 
 ## Resumen: lo que falta de Victor
 
-1. Datos para cobrar. Alias, CBU, titular y banco se cargan en Vercel, no en el código: Vercel > el proyecto > Settings > Environment Variables, con estos nombres exactos: `TRANSFERENCIA_ALIAS`, `TRANSFERENCIA_CBU`, `TRANSFERENCIA_TITULAR`, `TRANSFERENCIA_BANCO` (marcar Production y Preview), y después Redeploy. El sitio los pide recién cuando alguien elige transferencia en su pedido (`api/datos-transferencia.js`). En GitHub Pages no se muestran: el pedido avisa que se envían por WhatsApp. Falta también el número de WhatsApp donde llegan pedidos y comprobantes (`src/config/site.ts`).
+1. Datos para cobrar. Alias, CBU, titular y banco se cargan en Cloudflare, no en el código: Workers & Pages > el-moringuero > Settings > Variables and Secrets, con estos nombres exactos: `TRANSFERENCIA_ALIAS`, `TRANSFERENCIA_CBU`, `TRANSFERENCIA_TITULAR`, `TRANSFERENCIA_BANCO`, y después volver a publicar. El sitio los pide recién cuando alguien elige transferencia en su pedido (`servidor/rutas/datos-transferencia.js`). En GitHub Pages no se muestran: el pedido avisa que se envían por WhatsApp. Falta también el número de WhatsApp donde llegan pedidos y comprobantes (`src/config/site.ts`).
 2. Links de pago de Mercado Pago, si se quieren por producto.
 3. Opiniones reales: copiar 5 o 6 de Mercado Libre con nombre y fecha (o crear la credencial de desarrollador, ver "Mercado Libre").
 4. Miligramos que faltan en las etiquetas (lista en "Por producto" e "Ingredientes").
@@ -77,7 +77,7 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 ## Mercado Libre
 
 - Opiniones: copiarlas tal cual de Mercado Libre, con nombre y fecha como figuran (`src/data/reviews.ts`). Sin esos datos la sección muestra solo el botón a la tienda.
-- Traerlas solas por la API: hace falta crear una aplicación en el portal de desarrolladores de Mercado Libre con la cuenta de la tienda. El permiso vence a las pocas horas y el código para renovarlo es de un solo uso (cada renovación da uno nuevo que hay que guardar), así que un secreto fijo en GitHub no alcanza: conviene una función en Vercel con almacenamiento propio, como la del cotizador de Correo Argentino. Fuente: developers.mercadolibre.com.co/en_us/authentication-and-authorization.
+- Traerlas solas por la API: hace falta crear una aplicación en el portal de desarrolladores de Mercado Libre con la cuenta de la tienda. El permiso vence a las pocas horas y el código para renovarlo es de un solo uso (cada renovación da uno nuevo que hay que guardar), así que un secreto fijo en GitHub no alcanza: conviene una función del servidor con almacenamiento propio, como la del cotizador de Correo Argentino. Fuente: developers.mercadolibre.com.co/en_us/authentication-and-authorization.
 
 ## Pagos
 
@@ -98,7 +98,7 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 
 ## Próximas etapas (pedidas por Victor, después de la portada)
 
-- **Envíos con Correo Argentino:** el cotizador (`api/cotizar-envio.js`) y la carga automática de cada pedido con envío en MiCorreo (`servidor/micorreo.js`, al aprobarse el pago de Mercado Pago o al confirmar una transferencia) ya están hechos. Se activan cuando estén en Vercel `CORREO_USUARIO`, `CORREO_CLAVE`, `CORREO_CUSTOMER_ID`, `CORREO_CP_ORIGEN`, `CORREO_PESO_POR_UNIDAD` y `CORREO_CAJA`. La etiqueta se imprime y se paga desde el panel de MiCorreo (la API no la entrega). Falta de Victor: las credenciales de la API, el código postal de despacho, el peso de un pote embalado y las medidas de la caja.
+- **Envíos con Correo Argentino:** el cotizador (`api/cotizar-envio.js`) y la carga automática de cada pedido con envío en MiCorreo (`servidor/micorreo.js`, al aprobarse el pago de Mercado Pago o al confirmar una transferencia) ya están hechos. Se activan cuando estén en Cloudflare `CORREO_USUARIO`, `CORREO_CLAVE`, `CORREO_CUSTOMER_ID`, `CORREO_CP_ORIGEN`, `CORREO_PESO_POR_UNIDAD` y `CORREO_CAJA`. La etiqueta se imprime y se paga desde el panel de MiCorreo (la API no la entrega). Falta de Victor: las credenciales de la API, el código postal de despacho, el peso de un pote embalado y las medidas de la caja.
 - **Editor visual:** una sección donde se puedan cambiar textos, fotos y el orden de los bloques sin tocar código. No es prioridad.
 
 ## Ingredientes (sección "Qué tiene adentro" de cada ficha)
@@ -112,5 +112,11 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 
 ## Base de pedidos (Supabase)
 - Proyecto el-moringuero (gratis, aparte de Marcha). Tablas pedidos, pedido_eventos, pedido_archivos con RLS y bucket privado documentos.
-- En Vercel: SUPABASE_SECRET_KEY (Supabase > Project Settings > API Keys > Secret keys) y PANEL_CLAVE (10 caracteres o más). Sin la clave secreta los pedidos no se guardan, pero el sitio sigue vendiendo.
+- En Cloudflare: SUPABASE_SECRET_KEY (Supabase > Project Settings > API Keys > Secret keys) y PANEL_CLAVE (10 caracteres o más). Sin la clave secreta los pedidos no se guardan, pero el sitio sigue vendiendo.
 - Etapa 2: cuentas de clientes y puntos. Etapa 3: factura electrónica de ARCA.
+
+
+## Hosting en Cloudflare
+- Proyecto Pages el-moringuero conectado a main (y vista previa de la rama prueba-pagos). Vercel queda de respaldo hasta que todo esté probado en Cloudflare.
+- Dominio: zona elmoringuero.com.ar creada en Cloudflare. Falta delegarla en nic.ar a celeste.ns.cloudflare.com y phil.ns.cloudflare.com. Después, cargar SITE_URL=https://elmoringuero.com.ar.
+- Tiempo de cálculo medido en Cloudflare: 2,1 ms la mitad de las llamadas y 3 ms el peor caso, contra 10 ms de límite gratis.

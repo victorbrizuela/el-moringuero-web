@@ -104,30 +104,31 @@ No hay pago en línea. El cliente arma el pedido, elige transferencia (5 % de de
 
 ## Publicación
 
-Publicado en GitHub Pages: https://victorbrizuela.github.io/el-moringuero-web/
+El sitio se publica solo con cada cambio en `main`, en tres lugares:
 
-Cada cambio que se sube a `main` se publica solo, con el flujo `.github/workflows/pages.yml` (usa `npm run build:pages`, con rutas con #).
+- **Cloudflare Pages (principal):** proyecto `el-moringuero`, en https://el-moringuero.pages.dev y, cuando nic.ar delegue el dominio a los servidores de Cloudflare, en elmoringuero.com.ar. Corre `npm run build`, publica `dist/` y las rutas `/api/*` con `functions/api/[[ruta]].js`. Compatibilidad `nodejs_compat`. La rama `prueba-pagos` arma una vista previa aparte, para probar Mercado Pago con el token de prueba.
+- **Vercel (respaldo):** https://el-moringuero-web.vercel.app, con `vercel.json` y las funciones de `api/`.
+- **GitHub Pages:** https://victorbrizuela.github.io/el-moringuero-web/, con rutas con # (`npm run build:pages`) y sin funciones.
 
-### Vercel
+### Servidor
 
-El mismo repositorio sirve para Vercel sin tocar nada. Las dos publicaciones conviven: GitHub Pages sigue en su dirección, con rutas con #, y Vercel publica en la raíz de su dominio con rutas limpias (`/tienda`, `/producto/moringa-400`).
+La lógica del servidor está una sola vez, en `servidor/`. Cada ruta de `servidor/rutas/` recibe un `Request` estándar y devuelve un `Response`, así sirve igual en Cloudflare (`functions/`) y en Vercel (`api/`, que solo la envuelve). Las claves se leen de `process.env` y se cargan en el panel del hosting, nunca en el repositorio, que es público.
 
-1. Entrar a vercel.com con la cuenta de GitHub y elegir **Add New > Project**.
-2. Importar el repositorio `el-moringuero-web`. Si no aparece, darle permiso a Vercel sobre ese repositorio en la pantalla que abre GitHub.
-3. Dejar todo como lo propone: Vercel lee `vercel.json` (framework Vite, `npm run build`, carpeta `dist`).
-4. **Deploy.** Queda en una dirección del tipo `el-moringuero-web.vercel.app`, y se vuelve a publicar solo con cada cambio en `main`.
-5. Dominio propio (opcional): en el proyecto, **Settings > Domains**, agregar el dominio y cargar en el proveedor del dominio los registros DNS que indica Vercel.
+| Ruta | Qué hace |
+|---|---|
+| `/api/crear-pago` | Crea el pago de Mercado Pago (Checkout Pro). La tarjeta se carga en la página de Mercado Pago. |
+| `/api/mp-aviso` | Recibe el aviso de pago, lo confirma con la API de Mercado Pago, guarda el pedido, carga el envío y manda los correos. |
+| `/api/crear-pedido` | Pedido por transferencia, con los datos de la cuenta y el correo al comprador. |
+| `/api/datos-transferencia` | Alias, CBU, titular y banco. |
+| `/api/cotizar-envio` | Cotiza con la API MiCorreo de Correo Argentino ([documentación](https://www.correoargentino.com.ar/MiCorreo/public/img/pag/apiMiCorreo.pdf)). |
+| `/api/mi-pedido` | Mis pedidos: estado, comprobante y factura. |
+| `/api/panel` | Panel del vendedor, con la clave `PANEL_CLAVE`. |
 
-Cómo se separan las dos publicaciones:
+Los pedidos se guardan en Supabase (proyecto `el-moringuero`, aparte de Marcha), con acceso solo desde el servidor. Variables: ver `servidor/*.js` y `PENDIENTES.md`.
 
-- `npm run build` (Vercel): base `/` y rutas limpias. `vercel.json` manda todas las rutas a `index.html` para que la app las resuelva, y deja en caché por un año los archivos de `/assets/` y `/fonts/`. Antes del build, `scripts/sitemap.mjs` arma `sitemap.xml` y `robots.txt`. Después, `scripts/meta-por-pagina.mjs` deja una copia de `index.html` por página y por producto con su título, descripción e imagen, para que al compartir un link por WhatsApp o redes se vea la página correcta, y un `404.html` que muestra el sitio con su página de error.
-- Imagen al compartir: la general es `public/og.jpg`. Cada producto con foto tiene la suya en `public/og/<slug>.jpg` (1200 x 630). Si se agrega un producto y no tiene imagen propia, usa la general.
-- `npm run build:pages` (GitHub Pages): base relativa `./` y rutas con # (`.env.pages` define `VITE_ROUTER=hash`), porque Pages no reescribe rutas.
+### Páginas por archivo
 
-Las funciones de Vercel están en `api/`. Hoy hay una:
-
-- `api/datos-transferencia.js` devuelve alias, CBU, titular y banco. El pedido la llama recién cuando alguien elige transferencia, así esos datos no quedan escritos en el repositorio ni en el código que baja el navegador. Se cargan en **Settings > Environment Variables** con los nombres `TRANSFERENCIA_ALIAS`, `TRANSFERENCIA_CBU`, `TRANSFERENCIA_TITULAR` y `TRANSFERENCIA_BANCO`, y después hay que volver a publicar (**Deployments > Redeploy**). En GitHub Pages no hay funciones: el pedido avisa que los datos se envían por WhatsApp.
-- `api/cotizar-envio.js` cotiza el envío con la API MiCorreo de Correo Argentino ([documentación oficial](https://www.correoargentino.com.ar/MiCorreo/public/img/pag/apiMiCorreo.pdf)). El cotizador aparece en el pedido solo cuando están cargadas estas variables: `CORREO_USUARIO` y `CORREO_CLAVE` (las da Correo Argentino), `CORREO_CUSTOMER_ID` (el de la cuenta MiCorreo), `CORREO_CP_ORIGEN` (código postal de despacho), `CORREO_PESO_POR_UNIDAD` (gramos de un pote embalado) y `CORREO_CAJA` (alto, ancho y largo de la caja en cm, por ejemplo `10,15,20`). Con `CORREO_AMBIENTE=test` usa el ambiente de prueba. La cotización se muestra y se suma al mensaje de WhatsApp; el envío se cobra aparte.
+`scripts/meta-por-pagina.mjs` deja después del build un `dist/<ruta>.html` por página y por producto, con su título, descripción e imagen, para que al compartir un link se vea la página correcta. Las páginas que arma el navegador (checkout, pedido, Mis pedidos, panel) tienen su archivo con `noindex`. `public/_headers` pone las cabeceras de seguridad y la caché larga en Cloudflare; en Vercel lo hace `vercel.json`.
 
 Más adelante, las opiniones de Mercado Libre van del mismo modo, con sus claves en variables de entorno, nunca en el repositorio.
 
