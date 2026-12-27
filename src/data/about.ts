@@ -1,13 +1,12 @@
 /**
- * Textos de Nosotros. Todo lo que dice esta página sale de lo publicado por Canal 12 Misiones
- * (2025 y 2026) y del capítulo de la tesis de Victor sobre el cultivo. Ver FUENTES-NOSOTROS.md.
+ * Textos de Nosotros. La historia la contó Victor (27/12/2026); el resto sale de lo publicado por
+ * Canal 12 Misiones (2025 y 2026) y del capítulo de la tesis de Victor sobre el cultivo. Ver FUENTES-NOSOTROS.md.
  */
 
 export const story: string[] = [
-  'El Moringuero nació en Olegario Víctor Andrade, en el sur de Misiones. La moringa llegó a la zona desde Paraguay, donde se la conocía por su uso popular. Empezamos con unas pocas plantas y, con el apoyo del municipio, fuimos sumando superficie. Hoy las plantas crecen en tierra colorada, en el entorno de la selva misionera.',
-  'Al principio vendíamos la hoja seca. Con los años agregamos el polvo, los comprimidos, las cápsulas, las tinturas y productos de cosmética, siempre a partir de la hoja que cultivamos. También vendemos el polvo por kilo a otras industrias y a emprendedores que trabajan con moringa.',
-  'La moringa sigue siendo el centro de nuestro trabajo. Con el tiempo sumamos fórmulas con otras plantas, tinturas madre y hongos adaptógenos, como el reishi y la melena de león.',
-  'Hoy enviamos nuestros productos a todo el país.',
+  'El Moringuero nació en Posadas hace más de quince años, de la mano de Carlos Brizuela. Empezó vendiendo plantas de moringa en las ferias francas de la ciudad y, poco después, la hoja seca.',
+  'Hoy la moringa crece en nuestros dos predios de producción en Olegario Víctor Andrade, sobre tierra colorada y en el entorno de la selva misionera. Ahí la cosechamos, la secamos de manera natural y elaboramos cada producto.',
+  'A la hoja seca se sumaron el polvo, los comprimidos y las cápsulas, y más tarde fórmulas con otras plantas, tinturas madre y hongos adaptógenos. También abastecemos de moringa en polvo a industrias y emprendedores de todo el país.',
 ]
 
 /** Notas de prensa verificadas (cada una abierta en el sitio del medio), de la más nueva a la más vieja. */

@@ -13,11 +13,11 @@ import { PressCarousel } from '@/components/home/PressCarousel'
 const photos = [
   { src: 'img/editorial/plantin.webp', alt: 'Planta joven de moringa', caption: 'Una planta joven de moringa' },
   { src: 'img/editorial/hojas-oscuras.webp', alt: 'Hojas de moringa a contraluz', caption: 'La hoja, que es lo que cosechamos' },
-  { src: 'img/editorial/secado.webp', alt: 'Un atado de ramas secándose colgado de un travesaño', caption: 'Las ramas se secan colgadas, a la sombra' },
+  { src: 'img/editorial/secado.webp', alt: 'Un atado de ramas secándose colgado de un travesaño', caption: 'Las ramas se secan colgadas, en invernadero' },
 ]
 
 export function AboutPage() {
-  usePageTitle('Nosotros', 'Desde Olegario Víctor Andrade, Misiones, cultivamos moringa en el entorno de la selva misionera, la secamos a la sombra y elaboramos nuestros productos.')
+  usePageTitle('Nosotros', 'El Moringuero nació en Posadas hace más de quince años. Hoy cultivamos la moringa en dos predios de Olegario Víctor Andrade, Misiones, la secamos de manera natural y elaboramos cada producto.')
   return (
     <>
       <header className="primera-pantalla relative isolate flex items-end overflow-hidden text-papel">
@@ -26,14 +26,14 @@ export function AboutPage() {
         <div className="contenedor grid gap-5 pt-12 pb-14 md:pb-20">
           <p className="rotulo !text-lima">Nosotros</p>
           <h1 className="titulo-xl max-w-[15ch]">Una historia que crece en la tierra colorada</h1>
-          <p className="max-w-[46ch] text-lg text-papel/90">Desde {site.origin}, cuidamos cada etapa, del cultivo de la hoja al secado a la sombra y la elaboración de cada producto.</p>
+          <p className="max-w-[46ch] text-lg text-papel/90">Desde {site.origin} seguimos cada etapa: el cultivo, el secado natural de la hoja y la elaboración de cada producto.</p>
         </div>
       </header>
 
       <section className="seccion contenedor grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
         <Reveal className="grid content-start gap-4">
           <p className="rotulo">Nuestra historia</p>
-          <h2 className="titulo-lg max-w-[12ch]">Empezamos con unas pocas plantas</h2>
+          <h2 className="titulo-lg max-w-[13ch]">Más de quince años con la moringa</h2>
           <MisionesMap className="mt-8 max-w-[19rem] max-md:hidden" />
         </Reveal>
         <Reveal className="grid content-start gap-5 text-[1.08rem] leading-relaxed text-suave">
@@ -59,12 +59,12 @@ export function AboutPage() {
         <Reveal className="grid content-start gap-5">
           <p className="rotulo">Sin agroquímicos</p>
           <h2 className="titulo-lg max-w-[14ch]">Un cultivo limpio, de la tierra al frasco</h2>
-          <p className="text-[1.08rem] leading-relaxed text-suave">Abonamos con lombricompuesto y no aplicamos herbicidas ni insecticidas sobre las plantas. Lo único que usamos es cebo para hormigas, colocado en el suelo. Alrededor de las plantas dejamos crecer otras especies, que ayudan a mantener alejadas las plagas.</p>
+          <p className="text-[1.08rem] leading-relaxed text-suave">Abonamos con lombricompuesto y no usamos herbicidas ni insecticidas. Entre las plantas dejamos crecer otras especies, que sostienen el equilibrio del cultivo de forma natural. Todos los ingredientes que usamos son de origen natural, también los minerales, y nuestra producción es de cero emisiones.</p>
         </Reveal>
         <Reveal className="grid content-start gap-5">
-          <p className="rotulo">Con la universidad</p>
-          <h2 className="titulo-lg max-w-[14ch]">La rama también tiene futuro</h2>
-          <p className="text-[1.08rem] leading-relaxed text-suave">Después del secado, la rama vuelve al campo como materia orgánica. Junto con la Facultad de Ingeniería de la UBA estudiamos otros usos para ella, como convertirla en carbón activado para filtrar agua.</p>
+          <p className="rotulo">Investigación</p>
+          <h2 className="titulo-lg max-w-[14ch]">Una moringa estudiada</h2>
+          <p className="text-[1.08rem] leading-relaxed text-suave">Nuestra moringa fue estudiada por la Universidad Nacional de Entre Ríos, en Oro Verde, la Universidad Nacional de Misiones y la Universidad de Buenos Aires. Con la Facultad de Ingeniería de la UBA trabajamos además en el uso de la rama que queda después del secado, por ejemplo como carbón activado para filtrar agua.</p>
         </Reveal>
       </section>
 

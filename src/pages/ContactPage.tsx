@@ -16,13 +16,13 @@ export function ContactPage() {
     {
       icon: 'basket',
       title: 'En nuestro sitio',
-      body: 'Comprá en la tienda y pagá con Mercado Pago o por transferencia. Enviamos a todo el país y también podés retirar en Posadas.',
+      body: 'Pagá con Mercado Pago o por transferencia. Enviamos a todo el país o retirás en Posadas.',
       action: <Link to="/tienda" className="enlace enlace-flecha">Ir a la tienda</Link>,
     },
     {
       icon: 'truck',
       title: 'En Mercado Libre',
-      body: 'Nuestros productos también están en nuestra tienda de Mercado Libre.',
+      body: 'Encontrá todo el catálogo en nuestra tienda oficial.',
       action: <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace enlace-flecha">Ir a Mercado Libre</a>,
     },
     {

@@ -9,7 +9,7 @@ const individuales: Product[] = [
   {
     slug: "moringa-400",
     name: "Moringa 400 mg",
-    summary: "Hoja de moringa molida y comprimida, sin otros ingredientes.",
+    summary: "Comprimidos de hoja de moringa pura, sin excipientes ni aditivos.",
     presentation: "90 comprimidos de 400 mg",
     format: "comprimidos",
     needs: [
@@ -74,7 +74,7 @@ const individuales: Product[] = [
   {
     slug: "golden-mix-capsulas",
     name: "Golden Mix",
-    summary: "Cúrcuma, jengibre, pimienta negra, moringa y vitamina C en una cápsula.",
+    summary: "Cúrcuma, jengibre, pimienta negra y vitamina C, sobre una base de moringa.",
     presentation: "90 cápsulas de 220 mg",
     format: "capsulas",
     needs: [
@@ -160,7 +160,7 @@ const individuales: Product[] = [
   {
     slug: "moringa-vitc-comprimidos",
     name: "Moringa + Vitamina C",
-    summary: "Hoja de moringa con vitamina C, en comprimidos.",
+    summary: "Hoja de moringa y vitamina C en un mismo comprimido.",
     presentation: "90 comprimidos de 400 mg",
     format: "comprimidos",
     needs: [
@@ -225,7 +225,7 @@ const individuales: Product[] = [
   {
     slug: "moringa-vitc-capsulas",
     name: "Moringa + Vitamina C en cápsulas",
-    summary: "Hoja de moringa con vitamina C, en cápsulas sin sabor.",
+    summary: "Hoja de moringa y vitamina C, en cápsulas sin sabor.",
     presentation: "90 cápsulas de 220 mg",
     format: "capsulas",
     needs: [
@@ -288,7 +288,7 @@ const individuales: Product[] = [
   {
     slug: "curcuma-plus",
     name: "Cúrcuma Plus",
-    summary: "Cúrcuma, pimienta negra, moringa y vitamina C para todos los días.",
+    summary: "Cúrcuma con pimienta negra, moringa y vitamina C, en cápsulas.",
     presentation: "90 cápsulas de 220 mg",
     format: "capsulas",
     needs: [
@@ -370,7 +370,7 @@ const individuales: Product[] = [
   {
     slug: "citrato-magnesio",
     name: "Citrato de Magnesio",
-    summary: "Magnesio en forma de citrato, en cápsulas.",
+    summary: "Citrato de magnesio en cápsulas, para sumar magnesio a tu rutina.",
     presentation: "90 cápsulas de 350 mg",
     format: "capsulas",
     needs: [
@@ -425,7 +425,7 @@ const individuales: Product[] = [
   {
     slug: "moringa-magnesio",
     name: "Magnesio natural con moringa",
-    summary: "Hoja de moringa y magnesio en un comprimido.",
+    summary: "Magnesio y hoja de moringa, en comprimidos.",
     presentation: "90 comprimidos de 400 mg",
     format: "comprimidos",
     needs: [
@@ -485,7 +485,7 @@ const individuales: Product[] = [
   {
     slug: "hibiscus-complex",
     name: "Hibiscus Complex",
-    summary: "Flor de hibiscus, té verde y zinc en un comprimido.",
+    summary: "Flor de hibiscus, té verde y zinc, en comprimidos.",
     presentation: "90 comprimidos de 450 mg",
     format: "comprimidos",
     needs: [
@@ -551,7 +551,7 @@ const individuales: Product[] = [
   {
     slug: "polvo-1kg",
     name: "Polvo de moringa 1 kg",
-    summary: "Hoja de moringa molida para batidos, comidas y mate.",
+    summary: "Hoja de moringa molida, para batidos, comidas y el mate.",
     presentation: "Paquete de 1 kg",
     format: "polvo",
     needs: [
@@ -664,7 +664,7 @@ const individuales: Product[] = [
   {
     slug: "moringa-triturada",
     name: "Moringa triturada",
-    summary: "Hojas y ramitas trituradas para mate e infusiones.",
+    summary: "Hojas y ramitas finas, para el mate y las infusiones.",
     presentation: "Caja de 100 g",
     format: "hoja",
     needs: [
@@ -717,7 +717,7 @@ const individuales: Product[] = [
   {
     slug: "golden-mix-comprimidos",
     name: "Golden Mix comprimidos",
-    summary: "La fórmula Golden Mix en comprimidos de 450 mg.",
+    summary: "La fórmula de Golden Mix, en comprimidos de 450 mg.",
     presentation: "90 comprimidos de 450 mg",
     format: "comprimidos",
     needs: [
@@ -790,7 +790,7 @@ const individuales: Product[] = [
   {
     slug: "pack-3-meses",
     name: "Pack 3 meses",
-    summary: "Tres potes de Moringa 400 mg, para tres meses.",
+    summary: "Tres potes de Moringa 400 mg, para tres meses de toma.",
     presentation: "270 comprimidos (3 potes de 90)",
     format: "pack",
     needs: [
@@ -845,7 +845,7 @@ const individuales: Product[] = [
   {
     slug: "combo-3-meses",
     name: "Combo 3 meses",
-    summary: "Dos potes de Moringa 400 mg y un pote de Golden Mix.",
+    summary: "Dos potes de Moringa 400 mg y uno de Golden Mix, para terminarlos a la par.",
     presentation: "180 comprimidos de moringa (2 potes de 90) + 90 cápsulas de Golden Mix",
     format: "pack",
     needs: [

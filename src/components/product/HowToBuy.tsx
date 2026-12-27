@@ -1,9 +1,9 @@
 import { Icon, type IconName } from '@/components/ui/Icon'
 
 const steps: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'card', title: 'Pagá como prefieras', text: 'Mercado Pago, con tarjeta o dinero en cuenta, o transferencia con 5 % de descuento.' },
-  { icon: 'truck', title: 'Envíos a todo el país', text: 'Te lo mandamos a tu casa, o lo retirás en Posadas.' },
-  { icon: 'chat', title: 'Te asesoramos', text: 'Si no sabés qué elegir, escribinos por WhatsApp.' },
+  { icon: 'card', title: 'Pagá como prefieras', text: 'Mercado Pago o transferencia, con 5 % de descuento.' },
+  { icon: 'truck', title: 'Envíos a todo el país', text: 'Llegamos a todo el país. También podés retirar en Posadas.' },
+  { icon: 'chat', title: 'Te asesoramos', text: 'Te ayudamos a elegir por WhatsApp.' },
 ]
 
 /** Lo que hay que saber para comprar, en tres puntos con íconos en círculos lima. En el celular, en filas con el ícono a la izquierda. */

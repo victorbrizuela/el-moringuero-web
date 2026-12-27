@@ -17,12 +17,12 @@ export function PaymentInfo() {
             <span className="pastilla bg-sol">{transferDiscountText} off</span>
           </div>
           <p>Pagando por transferencia tenés un {transferDiscountText} de descuento sobre el total del pedido.</p>
-          <p>Al confirmar el pedido te mostramos los datos de la cuenta. Después nos mandás el comprobante.</p>
+          <p>5 % de descuento sobre el total. Al confirmar el pedido ves los datos de la cuenta.</p>
           <a href={whatsappLink('Hola, les mando el comprobante de la transferencia de mi pedido.')} target="_blank" rel="noopener" className="btn btn-primario w-fit"><Icon name="chat" className="size-5" />Enviar comprobante</a>
         </div>
         <div className="grid content-start gap-5 rounded-[var(--radius-tile)] border border-tinta/40 bg-arena p-7 md:p-9">
           <h3 className="titulo-sm">Mercado Pago</h3>
-          <p>Tarjetas de crédito y débito o dinero en cuenta. El pago se hace en el sitio de Mercado Pago, que no comparte con nosotros los datos de tu tarjeta.</p>
+          <p>Pagá de forma segura con tarjeta de crédito, débito o dinero en cuenta.</p>
         </div>
       </div>
     </section>

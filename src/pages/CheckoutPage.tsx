@@ -103,7 +103,7 @@ export function CheckoutPage() {
               {enviando ? 'Procesando' : payment === 'mercadopago' ? 'Pagar con Mercado Pago' : 'Confirmar pedido'}
             </button>
             <p className="text-[0.85rem] text-suave">
-              {payment === 'mercadopago' ? 'Vas a pagar en el sitio de Mercado Pago. Tus datos de pago no pasan por esta página.' : 'Al confirmar te mostramos los datos de la cuenta.'}{' '}
+              {payment === 'mercadopago' ? 'Pagá de forma segura con Mercado Pago.' : '5 % de descuento. Al confirmar ves los datos de la cuenta.'}{' '}
               Usamos tus datos solo para este pedido. <Link to="/privacidad" className="underline underline-offset-2">Privacidad</Link>
             </p>
           </div>

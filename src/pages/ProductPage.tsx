@@ -90,7 +90,7 @@ export function ProductPage() {
       <section className="contenedor grid grid-cols-[minmax(0,1fr)] gap-5 pt-4 pb-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-14 md:pt-8 md:pb-20 lg:gap-20">
         <div className="md:sticky md:top-28 md:self-start">
           <Gallery {...displayImages(product)} alt={product.name} badge={badge} />
-          {!product.images.length && <p className="mt-3 text-[.88rem] text-suave">Foto del ingrediente. La del producto la sumamos cuando esté en la tienda.</p>}
+          {!product.images.length && <p className="mt-3 text-[.88rem] text-suave">Foto del ingrediente.</p>}
         </div>
 
         <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4 md:gap-5">
@@ -135,7 +135,7 @@ export function ProductPage() {
             ) : (
               <>
                 <p className="rounded-[var(--radius-tile)] bg-arena px-5 py-4 text-center text-[0.98rem]">
-                  {product.availability === 'coming-soon' ? 'Lo estamos preparando para la tienda.' : 'Por ahora no tenemos stock.'} Escribinos y te avisamos cuando esté.
+                  {product.availability === 'coming-soon' ? 'Muy pronto en la tienda.' : 'Sin stock por el momento.'} Escribinos y te avisamos cuando esté.
                 </p>
                 <a href={whatsappLink(`Hola, quería saber cuándo va a estar ${product.name}.`)} target="_blank" rel="noopener" className="btn btn-primario min-h-14 w-full gap-2 text-[0.95rem]">
                   <Icon name="chat" className="size-5" />Avisame por WhatsApp
@@ -240,7 +240,7 @@ export function ProductPage() {
             <div className="grid content-center gap-5 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20">
               <p className="rotulo !text-lima">Origen</p>
               <h2 className="titulo-lg">Del campo al frasco, en nuestras manos</h2>
-              <p className="bajada max-w-[48ch] text-papel/85">La hoja de este producto creció en {site.origin}. La cosechamos, la secamos a la sombra y la envasamos nosotros.</p>
+              <p className="bajada max-w-[48ch] text-papel/85">La hoja de este producto creció en {site.origin}. La cosechamos, la secamos de manera natural y la envasamos en nuestro establecimiento.</p>
               <Link to="/nosotros" className="enlace enlace-flecha w-fit text-lima hover:!text-papel">Recorré el campo</Link>
             </div>
             <div className="foto-ambiente min-h-[20rem]">

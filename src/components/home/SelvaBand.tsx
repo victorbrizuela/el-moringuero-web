@@ -24,7 +24,7 @@ export function SelvaBand({ link = true }: { link?: boolean }) {
           <p className="rotulo !text-lima">Donde crece</p>
           <h2 className="font-serif text-[clamp(2.4rem,4.6vw,4.2rem)] leading-[1.04]">Donde la selva marca el ritmo</h2>
           <p className="text-[1.08rem] leading-relaxed text-papel/85">
-            Nuestro campo está en {site.origin}. Ahí la moringa crece en tierra colorada, con el calor húmedo y las lluvias de la selva paranaense.
+            Nuestros predios están en {site.origin}. La moringa crece sobre tierra colorada, con el calor húmedo y las lluvias de la selva paranaense.
           </p>
           {link && <Link to="/nosotros" className="enlace enlace-flecha mt-2 w-fit text-lima hover:!text-papel">Recorré el campo</Link>}
         </Reveal>

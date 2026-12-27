@@ -5,9 +5,9 @@ import { asset, sizes, srcSet } from '@/lib/asset'
 import { Icon, type IconName } from '@/components/ui/Icon'
 
 const steps: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'sprout', title: 'La plantamos', text: `En nuestro campo de ${site.origin}.` },
-  { icon: 'sun', title: 'La secamos a la sombra', text: 'Las ramas cuelgan dentro del invernadero hasta que la hoja se desprende sola.' },
-  { icon: 'jar', title: 'La envasamos nosotros', text: `Molemos y envasamos en nuestro establecimiento, con RNE ${site.rne}.` },
+  { icon: 'sprout', title: 'Cultivo propio', text: `Dos predios de producción en ${site.origin}, sin agroquímicos.` },
+  { icon: 'sun', title: 'Secado natural', text: 'Las ramas se secan en invernadero hasta que la hoja se desprende sola.' },
+  { icon: 'jar', title: 'Elaboración propia', text: `Molemos, comprimimos y envasamos en nuestro establecimiento, RNE ${site.rne}.` },
 ]
 
 /** Banda petróleo a dos columnas: la foto del campo y los tres pasos de la hoja hasta el frasco. */

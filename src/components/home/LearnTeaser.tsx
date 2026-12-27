@@ -13,7 +13,7 @@ export function LearnTeaser() {
       cta={{ to: '/recetas', label: 'Ver todas las recetas' }}
       flip
     >
-      <p>Batidos, infusiones y platos de todos los días a los que se suma la hoja en polvo.</p>
+      <p>Batidos, infusiones y platos de todos los días, con una cucharadita de hoja en polvo.</p>
       <ul className="grid divide-y divide-tinta/20 border-y border-tinta/20 text-tinta">
         {recipes.slice(0, 3).map((r) => (
           <li key={r.slug}>

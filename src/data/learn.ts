@@ -5,7 +5,7 @@ import type { Article, Ingredient, Recipe, Faq } from '@/types/content'
 export const article: Article = {
   kicker: "Nota de tapa",
   title: "¿Qué es la moringa?",
-  lead: "Un árbol de hojas pequeñas que se adaptó muy bien al clima de Misiones. De dónde viene, qué aporta y cómo sumarla a tu día.",
+  lead: "Un árbol de hojas pequeñas que se da muy bien en el clima de Misiones. Su origen, lo que aporta y cómo sumarla a tu rutina.",
   image: "img/editorial/hojas-sol.webp",
   imageAlt: "Ramas de moringa al sol",
   blocks: [
@@ -16,11 +16,11 @@ export const article: Article = {
     },
     {
       title: "A qué sabe",
-      text: "Tiene un sabor vegetal suave, parecido al de una hoja verde seca, con un fondo apenas picante. En comprimidos o cápsulas no se percibe. En polvo se nota más y combina bien con frutas, con el mate y con comidas saladas."
+      text: "Sabor vegetal suave, con un fondo apenas picante. En comprimidos y cápsulas no se percibe. En polvo combina con frutas, con el mate y con platos salados."
     },
     {
       title: "Qué aporta",
-      text: "La hoja seca concentra minerales, proteína y vitaminas. Tiene además compuestos vegetales como la quercetina y el kaempferol, con acción antioxidante. Por eso una porción chica suma bastante a la alimentación de todos los días.",
+      text: "La hoja seca concentra minerales, proteína y vitaminas, además de compuestos vegetales con acción antioxidante, como la quercetina y el kaempferol. Una porción chica suma mucho a la alimentación diaria.",
       source: { label: "Vergara-Jiménez y otros, Antioxidants, 2017", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5745501/" }
     },
     {
@@ -30,11 +30,11 @@ export const article: Article = {
     },
     {
       title: "Cómo se toma",
-      text: "En comprimidos o cápsulas, con agua, en ayunas o con las comidas. En polvo, en batidos, jugos, comidas o el mate. Triturada, en el mate o en infusión. Conviene empezar de a poco y subir hasta la dosis de cada producto."
+      text: "En comprimidos o cápsulas, con agua, en ayunas o con las comidas. En polvo, en batidos, jugos o comidas. Triturada, en el mate o en infusión. Lo ideal es empezar de a poco e ir subiendo hasta la dosis de cada producto."
     },
     {
       title: "Cómo la elaboramos",
-      text: "La cultivamos sin agroquímicos en Olegario Víctor Andrade, en el entorno de la selva misionera. Cortamos la rama a mano y la secamos a la sombra, para que la hoja conserve su color. Después la molemos y la envasamos nosotros."
+      text: "La cultivamos sin agroquímicos en nuestros predios de Olegario Víctor Andrade, en el entorno de la selva misionera. Cortamos la rama a mano, la secamos de manera natural en invernadero y la molemos y envasamos en nuestro establecimiento."
     }
   ]
 }

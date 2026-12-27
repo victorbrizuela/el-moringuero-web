@@ -9,8 +9,8 @@ import { usePageTitle } from '@/lib/usePageTitle'
 
 const textos = {
   aprobado: { titulo: '¡Gracias por tu compra!', texto: 'Recibimos tu pago. Te escribimos para coordinar la entrega.' },
-  pendiente: { titulo: 'Tu pago está en proceso', texto: 'Mercado Pago nos avisa apenas se acredite. Te escribimos para coordinar la entrega.' },
-  rechazado: { titulo: 'No se pudo hacer el pago', texto: 'Tu pedido sigue guardado. Podés probar con otro medio de pago.' },
+  pendiente: { titulo: 'Tu pago está en proceso', texto: 'Apenas se acredite, te escribimos para coordinar la entrega.' },
+  rechazado: { titulo: 'No se pudo hacer el pago', texto: 'Tu pedido quedó guardado. Probá con otro medio de pago.' },
   transferencia: { titulo: 'Recibimos tu pedido', texto: 'Para terminar, hacé la transferencia y mandanos el comprobante.' },
 } as const
 
