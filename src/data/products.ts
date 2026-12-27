@@ -18,7 +18,8 @@ const individuales: Product[] = [
     availability: "available",
     featured: true,
     images: [
-      "img/productos/moringa-400-1.webp"
+      "img/productos/moringa-400-1.webp",
+      "img/productos/moringa-400-escena.webp"
     ],
     unit: "comprimido",
     containers: { count: 1, units: 90, name: "pote" },
@@ -82,7 +83,8 @@ const individuales: Product[] = [
     availability: "available",
     featured: true,
     images: [
-      "img/productos/golden-mix-capsulas-2.webp"
+      "img/productos/golden-mix-capsulas-2.webp",
+      "img/productos/golden-mix-capsulas-escena.webp"
     ],
     unit: "cápsula",
     containers: { count: 1, units: 90, name: "pote" },
@@ -167,7 +169,8 @@ const individuales: Product[] = [
     availability: "available",
     featured: true,
     images: [
-      "img/productos/moringa-vitc-comprimidos-1.webp"
+      "img/productos/moringa-vitc-comprimidos-1.webp",
+      "img/productos/moringa-vitc-comprimidos-escena.webp"
     ],
     unit: "comprimido",
     containers: { count: 1, units: 90, name: "pote" },
@@ -232,7 +235,7 @@ const individuales: Product[] = [
     featured: false,
     images: [
       "img/productos/moringa-vitc-capsulas-1.webp",
-      "img/productos/moringa-vitc-capsulas-2.webp"
+      "img/productos/moringa-vitc-capsulas-escena.webp"
     ],
     unit: "cápsula",
     containers: { count: 1, units: 90, name: "pote" },
@@ -295,7 +298,7 @@ const individuales: Product[] = [
     featured: true,
     images: [
       "img/productos/curcuma-plus-1.webp",
-      "img/productos/curcuma-plus-2.webp"
+      "img/productos/curcuma-plus-escena.webp"
     ],
     unit: "cápsula",
     containers: { count: 1, units: 90, name: "pote" },
