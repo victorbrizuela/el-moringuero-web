@@ -7,3 +7,4 @@ __pycache__/
 .hoja-prev.mjs
 scripts/.catalogo.json
 fotos-originales/maestros/
+.wrangler/

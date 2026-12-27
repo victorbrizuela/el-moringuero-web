@@ -1,7 +1,7 @@
 /**
  * Conexión con la API de MiCorreo (Correo Argentino), compartida por el cotizador y la carga de envíos.
  *
- * Variables en Vercel (las da Correo Argentino al habilitar la API de MiCorreo):
+ * Variables del hosting (Vercel o Cloudflare) (las da Correo Argentino al habilitar la API de MiCorreo):
  *   CORREO_USUARIO, CORREO_CLAVE    usuario y contraseña de la API
  *   CORREO_CUSTOMER_ID              customerId de la cuenta MiCorreo de la empresa
  *   CORREO_CP_ORIGEN                código postal desde donde se despacha
@@ -13,9 +13,10 @@
  * El remitente sale del perfil de la cuenta. La etiqueta se imprime y se paga desde el panel de MiCorreo.
  */
 
-export const BASE = process.env.CORREO_AMBIENTE === 'test'
+// Se lee en cada llamada: en Cloudflare las variables no están disponibles al cargar el módulo.
+export const base = () => (process.env.CORREO_AMBIENTE === 'test'
   ? 'https://apitest.correoargentino.com.ar/micorreo/v1'
-  : 'https://api.correoargentino.com.ar/micorreo/v1'
+  : 'https://api.correoargentino.com.ar/micorreo/v1')
 
 export function config() {
   const caja = (process.env.CORREO_CAJA || '').split(',').map((n) => parseInt(n, 10))
@@ -37,9 +38,9 @@ let vence = 0
 
 export async function pedirToken(c) {
   if (token && Date.now() < vence - 60_000) return token
-  const r = await fetch(`${BASE}/token`, {
+  const r = await fetch(`${base()}/token`, {
     method: 'POST',
-    headers: { Authorization: 'Basic ' + Buffer.from(`${c.usuario}:${c.clave}`).toString('base64') },
+    headers: { Authorization: 'Basic ' + btoa(`${c.usuario}:${c.clave}`) },
   })
   if (!r.ok) throw new Error('token')
   const data = await r.json()
@@ -62,7 +63,7 @@ export async function cotizar(cp, gramos) {
   const [alto, ancho, largo] = c.caja
   try {
     const t = await pedirToken(c)
-    const r = await fetch(`${BASE}/rates`, {
+    const r = await fetch(`${base()}/rates`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${t}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -109,7 +110,7 @@ export async function importarEnvio(pedido) {
   const [alto, ancho, largo] = c.caja
   try {
     const t = await pedirToken(c)
-    const r = await fetch(`${BASE}/shipping/import`, {
+    const r = await fetch(`${base()}/shipping/import`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${t}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({

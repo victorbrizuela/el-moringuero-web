@@ -6,11 +6,11 @@
   "rewrites": [
     {
       "source": "/(tienda|nosotros|moringa|ingredientes|recetas|contacto|arrepentimiento|privacidad)",
-      "destination": "/$1/index.html"
+      "destination": "/$1.html"
     },
     {
       "source": "/producto/:slug",
-      "destination": "/producto/:slug/index.html"
+      "destination": "/producto/:slug.html"
     },
     {
       "source": "/((?!api/).*)",

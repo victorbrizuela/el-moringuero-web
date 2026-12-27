@@ -2,7 +2,7 @@
  * Pedidos guardados en Supabase (proyecto el-moringuero): tablas pedidos, pedido_eventos y pedido_archivos,
  * y el bucket privado "documentos" para comprobantes y facturas.
  *
- * Variables en Vercel:
+ * Variables del hosting (Vercel o Cloudflare):
  *   SUPABASE_URL           https://dftwjgcxceovnesuwphf.supabase.co (no es secreta; si falta se usa esta)
  *   SUPABASE_SECRET_KEY    clave secreta del proyecto (Supabase > Project Settings > API Keys > Secret keys)
  * Sin la clave secreta nada se guarda y el sitio sigue funcionando igual (aviso por correo y pedido en Mercado Pago).
@@ -137,7 +137,7 @@ export async function leerArchivo(ruta, numero) {
   if (numero && !String(ruta).startsWith(`${numero}/`)) return null
   const { data, error } = await db().storage.from(BUCKET).download(ruta)
   if (error || !data) return null
-  return { tipo: data.type || 'application/octet-stream', datos: Buffer.from(await data.arrayBuffer()) }
+  return { tipo: data.type || 'application/octet-stream', datos: new Uint8Array(await data.arrayBuffer()) }
 }
 
 /** Lo que ve el comprador en Mis pedidos: sin notas internas ni datos de pago. */

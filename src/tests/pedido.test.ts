@@ -1,19 +1,20 @@
-import { readFileSync } from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-// @ts-expect-error: función de Vercel en JavaScript
-import { armarPedido } from '../../api/_pedido.js'
-// @ts-expect-error: función de Vercel en JavaScript
-import { importarEnvio, sumarEnvio } from '../../api/_micorreo.js'
+// @ts-expect-error: servidor en JavaScript
+import precios from '../../servidor/precios.js'
+// @ts-expect-error: servidor en JavaScript
+import { armarPedido } from '../../servidor/pedido.js'
+// @ts-expect-error: servidor en JavaScript
+import { importarEnvio, sumarEnvio } from '../../servidor/micorreo.js'
 import { catalog, isPurchasable } from '@/lib/catalog'
 
 const comprador = { nombre: 'Ana Pérez', email: 'ana@example.com', telefono: '3764 123456', documento: '30123456' }
 const entrega = { tipo: 'envio', calle: 'Calle 1', numero: '234', piso: '', depto: '', ciudad: 'Posadas', provincia: 'N', cp: '3300' }
 
 describe('pedido del lado del servidor', () => {
-  it('los precios de api/_precios.json están al día con el catálogo', () => {
-    const precios = JSON.parse(readFileSync('api/_precios.json', 'utf8')).productos
-    const aLaVenta = Object.fromEntries(catalog.filter(isPurchasable).map((p) => [p.slug, { nombre: p.name, precio: p.price, envases: precios[p.slug]?.envases }]))
-    expect(precios).toEqual(aLaVenta)
+  it('los precios de servidor/precios.js están al día con el catálogo', () => {
+    const productos = precios.productos
+    const aLaVenta = Object.fromEntries(catalog.filter(isPurchasable).map((p) => [p.slug, { nombre: p.name, precio: p.price, envases: productos[p.slug]?.envases }]))
+    expect(productos).toEqual(aLaVenta)
   })
 
   it('cobra el precio del servidor aunque el navegador mande otro', () => {

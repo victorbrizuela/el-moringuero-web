@@ -1,19 +1,21 @@
 // Deja en scripts/.catalogo.json las fichas que se publican (slug, nombre, resumen y presentación).
 // Lo usan sitemap.mjs y meta-por-pagina.mjs, así leen el catálogo real (con los packs x2) y no un texto.
-// También deja api/_precios.json, que se sube al repositorio: un test controla que esté al día.
-import { copyFileSync, writeFileSync } from 'node:fs'
+// También deja servidor/precios.js y servidor/provincias.js, que se suben al repositorio: un test controla que estén al día.
+import { readFileSync, writeFileSync } from 'node:fs'
 import { catalog, isPurchasable } from '../src/lib/catalog'
 import { site } from '../src/config/site'
 
 const fichas = catalog.map(({ slug, name, summary, presentation }) => ({ slug, name, summary, presentation }))
 writeFileSync(new URL('./.catalogo.json', import.meta.url), JSON.stringify(fichas, null, 2))
 
-// Precios para las funciones de pago (api/). El servidor cobra estos precios, no los que manda el navegador.
+// Precios para el servidor (servidor/). El servidor cobra estos precios, no los que manda el navegador.
 // envases: cuántos potes van en la caja, para calcular el peso del envío en MiCorreo.
 const envases = (p: (typeof catalog)[number]) => p.containers?.count ?? Number(/(\d+)\s*(potes?|frascos?)/i.exec(p.presentation)?.[1] ?? 1)
 const precios = Object.fromEntries(catalog.filter(isPurchasable).map((p) => [p.slug, { nombre: p.name, precio: p.price, envases: envases(p) }]))
-writeFileSync(new URL('../api/_precios.json', import.meta.url), JSON.stringify({ descuentoTransferencia: site.payment.transferDiscount, productos: precios }, null, 2) + '\n')
+const AVISO = '// Generado por scripts/exportar-catalogo.ts al compilar. No editar a mano.\n'
+writeFileSync(new URL('../servidor/precios.js', import.meta.url), `${AVISO}export default ${JSON.stringify({ descuentoTransferencia: site.payment.transferDiscount, productos: precios }, null, 2)}\n`)
 console.log(`catálogo: ${fichas.length} fichas, ${Object.keys(precios).length} a la venta`)
 
 // Las provincias con el código que usa MiCorreo: el formulario y el servidor leen la misma lista.
-copyFileSync(new URL('../src/data/provincias.json', import.meta.url), new URL('../api/_provincias.json', import.meta.url))
+const provincias = readFileSync(new URL('../src/data/provincias.json', import.meta.url), 'utf8').trim()
+writeFileSync(new URL('../servidor/provincias.js', import.meta.url), `${AVISO}export default ${provincias}\n`)

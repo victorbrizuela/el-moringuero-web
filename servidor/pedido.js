@@ -1,18 +1,17 @@
 /**
  * Arma un pedido a partir de lo que manda el navegador, con los precios del servidor.
- * Lo usan crear-pago.js (Mercado Pago) y crear-pedido.js (transferencia).
+ * Lo usan rutas/crear-pago.js (Mercado Pago) y rutas/crear-pedido.js (transferencia).
  *
  * Nada de lo que escribe el comprador se guarda en el sitio ni se escribe en los registros:
  * viaja a Mercado Pago (que lo guarda con el pago) y, si está configurado, al correo de pedidos.
  */
-import { readFileSync } from 'node:fs'
-
-const catalogo = JSON.parse(readFileSync(new URL('./_precios.json', import.meta.url), 'utf8'))
+import catalogo from './precios.js'
+import provincias from './provincias.js'
 
 const texto = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 const PROVINCIAS_CP = /^[A-Za-z]?\d{4}[A-Za-z]{0,3}$/
 // Códigos de provincia que usa MiCorreo (los mismos de la norma ISO 3166-2:AR).
-export const PROVINCIAS = JSON.parse(readFileSync(new URL('./_provincias.json', import.meta.url), 'utf8'))
+export const PROVINCIAS = provincias
 
 export function numeroDePedido() {
   const fecha = new Date().toISOString().slice(2, 10).replace(/-/g, '')
@@ -69,9 +68,4 @@ export function armarPedido(body) {
   return {
     pedido: { numero: numeroDePedido(), lineas, comprador, entrega, pago, subtotal, descuento, envio, total: subtotal - descuento + envio },
   }
-}
-
-export function sinCache(res) {
-  res.setHeader('Cache-Control', 'no-store')
-  res.setHeader('X-Robots-Tag', 'noindex')
 }

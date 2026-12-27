@@ -17,7 +17,7 @@ const photos = [
 ]
 
 export function AboutPage() {
-  usePageTitle('Nosotros', 'El Moringuero nació en Posadas hace más de quince años. Hoy cultivamos la moringa en dos predios de Olegario Víctor Andrade, Misiones, la secamos de manera natural y elaboramos cada producto.')
+  usePageTitle('Nosotros', 'El Moringuero nació en Posadas hace más de quince años. Hoy tiene 2 predios de producción en Olegario Víctor Andrade, en el entorno de la selva misionera.')
   return (
     <>
       <header className="primera-pantalla relative isolate flex items-end overflow-hidden text-papel">

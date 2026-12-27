@@ -1,4 +1,5 @@
-{
+// Generado por scripts/exportar-catalogo.ts al compilar. No editar a mano.
+export default {
   "C": "Ciudad Autónoma de Buenos Aires",
   "B": "Buenos Aires",
   "K": "Catamarca",
