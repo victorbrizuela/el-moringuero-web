@@ -27,14 +27,53 @@ SALIDA = Path("public/img/productos")
 ESCENAS = [
     ("moringa-400-x2-1", "moringa-400-2.webp", "moringa-400-1.png", 2, None, {}),
     ("moringa-400-1", "moringa-400-2.webp", "moringa-400-1.png", 2, 1, {}),
-    ("golden-mix-capsulas-x2-1", "golden-mix-capsulas-1.webp", "golden-mix-pote.png", 2, None, {"margen": 45}),
-    ("golden-mix-capsulas-2", "golden-mix-capsulas-1.webp", "golden-mix-pote.png", 2, 1, {"margen": 45}),
+    ("golden-mix-capsulas-x2-1", "golden-mix-capsulas-1.webp", "golden-mix-pote.png", 2, None, {"margen": 19, "umbral": 0.10}),
+    ("golden-mix-capsulas-2", "golden-mix-capsulas-1.webp", "golden-mix-pote.png", 2, 1, {"margen": 19, "umbral": 0.10}),
     ("moringa-vitc-comprimidos-x2-1", "moringa-vitc-comprimidos-2.webp", "moringa-vitc-comprimidos-1.png", 2, None, {}),
     ("moringa-vitc-comprimidos-1", "moringa-vitc-capsulas-2.webp", "moringa-vitc-capsulas-1.png", 1, 0, {}),
     ("moringa-vitc-capsulas-1", "moringa-vitc-capsulas-2.webp", "moringa-vitc-capsulas-1.png", 1, 0, {}),
     # Cúrcuma Plus: se usa el collage ya arreglado (rama limpia y raíz metida detrás del frasco).
     ("curcuma-plus-1", "../productos/curcuma-plus-2.png", "curcuma-plus-1.png", 1, 0, {}),
+    # Golden Mix comprimidos: mismo frasco y mismos ingredientes que las cápsulas.
+    ("golden-mix-comprimidos-x2-1", "golden-mix-capsulas-1.webp", "golden-mix-pote.png", 2, None, {"margen": 19, "umbral": 0.10}),
+    ("golden-mix-comprimidos-1", "golden-mix-capsulas-1.webp", "golden-mix-pote.png", 2, 1, {"margen": 19, "umbral": 0.10}),
 ]
+
+# Productos sin collage: ingredientes de fotos-originales/elementos puestos a mano.
+# Cada uno: (elemento, x del centro, y del centro, alto), medidos en altos de frasco:
+# x desde el centro del frasco (negativo a la izquierda), y desde la tapa hacia abajo.
+ELEMENTOS = Path("fotos-originales/elementos")
+MANUALES = {
+    "hibiscus-1": [("hibisco", -0.34, 0.40, 0.70), ("hojas-te", 0.30, 0.22, 0.40), ("hojas-te:espejo", -0.30, 0.86, 0.26), ("hexagono-zn", 0.34, 0.74, 0.24)],
+    "moringa-magnesio-1": [("rama-moringa", 0.34, 0.26, 0.62), ("hexagono-mg", -0.38, 0.52, 0.34), ("hexagono-mg", -0.30, 0.82, 0.18)],
+    "citrato-magnesio-1": [("hexagono-mg-celeste", -0.38, 0.45, 0.34), ("hexagono-mg-celeste", 0.37, 0.70, 0.22), ("hexagono-mg-celeste", 0.33, 0.30, 0.14)],
+    "polvo-40g-1": [("rama-moringa", 0.32, 0.26, 0.62), ("rama-moringa:espejo", -0.34, 0.62, 0.48)],
+    "polvo-1kg-1": [("rama-moringa", 0.30, 0.05, 0.80)],
+}
+
+
+def escena_manual(portada: str, lista) -> Image.Image:
+    base = Image.open(SALIDA / f"{portada}.webp").convert("RGBA")
+    x0, y0, w, h = cajas_grupo(base)
+    lienzo = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    for nombre, cx, cy, alto in lista:
+        nombre, _, mod = nombre.partition(":")
+        el = Image.open(ELEMENTOS / f"{nombre}.png").convert("RGBA")
+        if mod == "espejo":
+            el = el.transpose(Image.FLIP_LEFT_RIGHT)
+        eh = round(alto * h); ew = round(el.width * eh / el.height)
+        el = el.resize((ew, eh), Image.LANCZOS)
+        px = round(x0 + w / 2 + cx * h - ew / 2); py = round(y0 + cy * h - eh / 2)
+        lienzo.paste(el, (px, py), el)
+    lienzo = suavizar_bordes(lienzo)
+    lienzo.alpha_composite(base)
+    return lienzo
+
+
+def cajas_grupo(img: Image.Image):
+    a = np.asarray(img)[..., 3] > 200
+    ys, xs = np.nonzero(a.any(1))[0], np.nonzero(a.any(0))[0]
+    return xs[0], ys[0], xs[-1] - xs[0], ys[-1] - ys[0]
 
 
 def cajas_portada(img: Image.Image) -> list[tuple[int, int, int, int]]:
@@ -59,6 +98,12 @@ def cerrar_hueco(capa: Image.Image, cajas, ref: int) -> Image.Image:
     se corren hasta el que queda, como si el otro no estuviera."""
     import cv2
     arr = np.asarray(capa).copy()
+    # La sombra del frasco que se saca queda gris sobre el piso: se borra antes de mover.
+    x, y, w, h = cajas[1 - ref]
+    Y, X = np.mgrid[0:arr.shape[0], 0:arr.shape[1]]
+    rgb = arr[..., :3].astype(int)
+    gris = (rgb.max(2) - rgb.min(2)) < 40
+    arr[(X > x - 30) & (X < x + w + 30) & (Y > y + h - 70) & (Y < y + h + 40) & gris, 3] = 0
     k, lab, st, cen = cv2.connectedComponentsWithStats((arr[..., 3] > 10).astype(np.uint8), 8)
     otro = 1 - ref
     corrimiento = cajas[ref][0] - cajas[otro][0]
@@ -120,6 +165,14 @@ def main() -> None:
             continue
         img = escena(portada, *resto)
         nombre = portada.removesuffix("-1").removesuffix("-2") + "-escena"
+        img.save(SALIDA / f"{nombre}.webp", quality=88)
+        img.resize((600, 600), Image.LANCZOS).save(SALIDA / f"{nombre}-600.webp", quality=86)
+        print(nombre)
+    for portada, lista in MANUALES.items():
+        if solo and not any(portada.startswith(x) for x in solo):
+            continue
+        img = escena_manual(portada, lista)
+        nombre = portada.removesuffix("-1") + "-escena"
         img.save(SALIDA / f"{nombre}.webp", quality=88)
         img.resize((600, 600), Image.LANCZOS).save(SALIDA / f"{nombre}-600.webp", quality=86)
         print(nombre)

@@ -38,7 +38,7 @@ X2 = {
     "moringa-400": "moringa-400-1.png",
     "golden-mix-capsulas": "golden-mix-pote.png",
     "moringa-vitc-comprimidos": "moringa-vitc-comprimidos-1.png",
-    "golden-mix-comprimidos": "golden-mix-comprimidos-1.webp",
+    "golden-mix-comprimidos": "golden-mix-comprimidos-1.png",
 }
 
 

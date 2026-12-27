@@ -379,7 +379,8 @@ const individuales: Product[] = [
     availability: "available",
     featured: true,
     images: [
-      "img/productos/citrato-magnesio-1.webp"
+      "img/productos/citrato-magnesio-1.webp",
+      "img/productos/citrato-magnesio-escena.webp"
     ],
     unit: "cápsula",
     containers: { count: 1, units: 90, name: "pote" },
@@ -434,7 +435,8 @@ const individuales: Product[] = [
     availability: "available",
     featured: false,
     images: [
-      "img/productos/moringa-magnesio-1.webp"
+      "img/productos/moringa-magnesio-1.webp",
+      "img/productos/moringa-magnesio-escena.webp"
     ],
     unit: "comprimido",
     dailyDose: null,
@@ -491,7 +493,7 @@ const individuales: Product[] = [
     featured: false,
     images: [
       "img/productos/hibiscus-1.webp",
-      "img/productos/hibiscus-2.webp"
+      "img/productos/hibiscus-escena.webp"
     ],
     unit: "comprimido",
     dailyDose: null,
@@ -554,7 +556,8 @@ const individuales: Product[] = [
     availability: "available",
     featured: true,
     images: [
-      "img/productos/polvo-1kg-1.webp"
+      "img/productos/polvo-1kg-1.webp",
+      "img/productos/polvo-1kg-escena.webp"
     ],
     unit: "porción de 3 g",
     dailyDose: 1,
@@ -616,7 +619,8 @@ const individuales: Product[] = [
     availability: "out-of-stock",
     featured: false,
     images: [
-      "img/productos/polvo-40g-1.webp"
+      "img/productos/polvo-40g-1.webp",
+      "img/productos/polvo-40g-escena.webp"
     ],
     unit: "porción de 3 g",
     dailyDose: 1,
@@ -719,7 +723,7 @@ const individuales: Product[] = [
     featured: false,
     images: [
       "img/productos/golden-mix-comprimidos-1.webp",
-      "img/productos/golden-mix-comprimidos-2.webp"
+      "img/productos/golden-mix-comprimidos-escena.webp"
     ],
     unit: "comprimido",
     containers: { count: 1, units: 90, name: "frasco" },

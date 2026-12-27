@@ -8,7 +8,7 @@ const PACKS_X2: { base: string; price: number | null; images: string[]; featured
   { base: 'moringa-400', price: 24990, featured: true, images: ['img/productos/moringa-400-x2-1.webp', 'img/productos/moringa-400-x2-escena.webp'] },
   { base: 'golden-mix-capsulas', price: 25899, featured: true, images: ['img/productos/golden-mix-capsulas-x2-1.webp', 'img/productos/golden-mix-capsulas-x2-escena.webp'] },
   { base: 'moringa-vitc-comprimidos', price: 24645, featured: true, images: ['img/productos/moringa-vitc-comprimidos-x2-1.webp', 'img/productos/moringa-vitc-comprimidos-x2-escena.webp'] },
-  { base: 'golden-mix-comprimidos', price: 27200, images: ['img/productos/golden-mix-comprimidos-x2-1.webp'] },
+  { base: 'golden-mix-comprimidos', price: 27200, images: ['img/productos/golden-mix-comprimidos-x2-1.webp', 'img/productos/golden-mix-comprimidos-x2-escena.webp'] },
 ]
 
 const plural = (n: number, w: string) => (n === 1 ? w : `${w}s`)
