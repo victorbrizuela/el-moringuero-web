@@ -200,6 +200,9 @@ def escena(portada: str, collage: str, frasco_png: str, n: int, ref, ajustes: di
     escala = cp[3] / cc[3]
     ajustes = dict(ajustes)
     subir = ajustes.pop("subir", 0)  # fracción del alto del frasco, para subir los ingredientes
+    # achicar < 1: los ingredientes se achican alrededor del centro del frasco, para que entren en la
+    # foto sin cortarse arriba o abajo.
+    achicar = ajustes.pop("achicar", 1.0)
     espejo = ajustes.pop("espejo", False)
     capa = ingredientes(col, frasco, cajas_c, **ajustes)
     if espejo:
@@ -207,8 +210,10 @@ def escena(portada: str, collage: str, frasco_png: str, n: int, ref, ajustes: di
         cc = (capa.width - cc[0] - cc[2], cc[1], cc[2], cc[3])
     if ref is not None and n > 1:
         capa = cerrar_hueco(capa, cajas_c, ref)
-    capa = capa.resize((round(capa.width * escala), round(capa.height * escala)), Image.LANCZOS)
-    dy = round(cp[1] - cc[1] * escala - subir * cp[3])
+    capa = capa.resize((round(capa.width * escala * achicar), round(capa.height * escala * achicar)), Image.LANCZOS)
+    # el centro del frasco del collage cae en el centro del frasco de la portada
+    dy = round(cp[1] + cp[3] / 2 - (cc[1] + cc[3] / 2) * escala * achicar - subir * cp[3])
+    escala = escala * achicar
     lienzo = Image.new("RGBA", base.size, (0, 0, 0, 0))
     centro_c = round((cc[0] + cc[2] / 2) * escala)
     if ref is None and n == 1 and len(cajas_p) > 1:
