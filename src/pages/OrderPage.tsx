@@ -33,13 +33,15 @@ function Pedido({ estado, numero, llave }: { estado: keyof typeof textos; numero
   })
   useEffect(() => { if (estado === 'aprobado' || estado === 'pendiente') clear() }, [estado, clear])
   const transferencia = estado === 'transferencia' && pedido?.numero === numero ? pedido : null
+  useEffect(() => { window.scrollTo(0, 0) }, [])
+  const texto = transferencia?.retiro ? 'Tu pedido quedó reservado. Lo preparamos cuando se acredite la transferencia y te escribimos para coordinar el retiro en Posadas.' : t.texto
 
   return (
     <section className="seccion contenedor grid max-w-2xl gap-6">
       <span className="grid size-16 place-items-center rounded-full bg-lima-suave text-verde"><Icon name={estado === 'rechazado' ? 'close' : 'check'} className="size-8" /></span>
       <h1 className="titulo-lg">{t.titulo}</h1>
       {numero && <p className="rotulo">Pedido {numero}</p>}
-      <p className="text-lg text-suave">{t.texto}</p>
+      <p className="text-lg text-suave">{texto}</p>
       {transferencia && (
         <div className="grid gap-5 rounded-[var(--radius-tile)] bg-arena p-6 md:p-8">
           <div className="grid gap-1">

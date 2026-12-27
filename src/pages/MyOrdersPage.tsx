@@ -26,6 +26,7 @@ export function MyOrdersPage() {
   const [codigoEnviado, setCodigoEnviado] = useState(false)
   const [cargando, setCargando] = useState(false)
   const [error, setError] = useState('')
+  const [cargandoEnlace, setCargandoEnlace] = useState(Boolean(new URLSearchParams(window.location.search).get('llave')))
 
   useEffect(() => { seguimientoDisponible().then(setActivo) }, [])
 
@@ -35,7 +36,7 @@ export function MyOrdersPage() {
   useEffect(() => {
     if (!activo || !numeroEnlace || !llave) return
     const acceso = { numero: numeroEnlace, llave }
-    verPedido(acceso).then((pedido) => setAbierto({ pedido, acceso })).catch((e) => setError(e.message))
+    verPedido(acceso).then((pedido) => setAbierto({ pedido, acceso })).catch((e) => setError(e.message)).finally(() => setCargandoEnlace(false))
   }, [activo, numeroEnlace, llave])
 
   // Con sesión guardada: lista de pedidos.
@@ -69,6 +70,9 @@ export function MyOrdersPage() {
     guardarSesion(null); setSesion(null); setPedidos(null); setAbierto(null); setCodigoEnviado(false)
   }
 
+  // Cada cambio de vista (lista, pedido, ingreso) vuelve arriba.
+  useEffect(() => { window.scrollTo(0, 0) }, [abierto, sesion, codigoEnviado])
+
   function volver() {
     setAbierto(null); setError('')
     if (numeroEnlace) setParams({}, { replace: true })
@@ -84,7 +88,7 @@ export function MyOrdersPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="grid gap-3">
           <h1 className="titulo-lg">Mis pedidos</h1>
-          {!sesion && !abierto && activo && <p className="text-suave">Entrá con el correo que usaste al comprar. Te mandamos un código para ver todos tus pedidos.</p>}
+          {!sesion && !abierto && activo && !cargandoEnlace && <p className="text-suave">Entrá con el correo que usaste al comprar. Te mandamos un código para ver todos tus pedidos.</p>}
           {sesion && !abierto && <p className="text-suave">{sesion.email}</p>}
         </div>
         {sesion && !abierto && <button type="button" onClick={salir} className="enlace text-[0.95rem]">Salir</button>}
@@ -97,7 +101,7 @@ export function MyOrdersPage() {
         </div>
       )}
 
-      {activo && !sesion && !abierto && !codigoEnviado && (
+      {activo && !sesion && !abierto && !codigoEnviado && !cargandoEnlace && (
         <form onSubmit={mandarCodigo} className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
           <label className="grid gap-1.5 text-[0.9rem] font-bold">Correo
             <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={campo} />
@@ -118,6 +122,8 @@ export function MyOrdersPage() {
           <button type="button" onClick={() => { setCodigoEnviado(false); setError('') }} className="enlace w-fit text-[0.9rem]">Usar otro correo o pedir otro código</button>
         </form>
       )}
+
+      {activo && cargandoEnlace && !abierto && !error && <p className="text-suave">Abriendo tu pedido…</p>}
 
       {error && <p role="alert" className="rounded-[var(--radius-tile)] bg-[#f6e3dc] px-5 py-3 text-[0.95rem]">{error}</p>}
 

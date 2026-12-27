@@ -7,6 +7,7 @@ export type Entrega = { tipo: 'retiro' } | { tipo: 'envio'; calle: string; numer
 export interface PedidoTransferencia {
   numero: string
   llave: string
+  retiro?: boolean
   total: number
   cuenta: { alias: string; cbu: string; titular: string; banco: string } | null
   resumen: string

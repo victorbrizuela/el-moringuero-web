@@ -30,5 +30,5 @@ export default async function crearPedido(request) {
   const raiz = sitio(request)
   const avisado = await enviar(vendedorPedido(pedido, raiz, { enMiCorreo }))
   await enviar(compradorTransferencia(pedido, raiz), pedido.comprador.email)
-  return json({ numero: pedido.numero, llave: llavePedido(pedido.numero), total: pedido.total, cuenta: cuenta.alias || cuenta.cbu ? cuenta : null, resumen: resumen(pedido, false), avisado })
+  return json({ numero: pedido.numero, llave: llavePedido(pedido.numero), retiro: pedido.entrega?.tipo === 'retiro', total: pedido.total, cuenta: cuenta.alias || cuenta.cbu ? cuenta : null, resumen: resumen(pedido, false), avisado })
 }
