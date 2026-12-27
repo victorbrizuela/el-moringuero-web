@@ -15,7 +15,7 @@ import type { FormatId, LineId, NeedId } from '@/types/catalog'
  * Los filtros viven en la dirección (?linea=...&para=...&formato=...) para poder compartirlos.
  */
 export function ShopPage() {
-  usePageTitle('Tienda', 'Moringa en comprimidos, cápsulas, polvo y triturada, y fórmulas con cúrcuma, magnesio, hibiscus y hongos.')
+  usePageTitle('Tienda', 'Moringa en comprimidos, cápsulas, polvo y triturada, y suplementos con cúrcuma, magnesio, hibiscus, reishi y melena de león.')
   const [params, setParams] = useSearchParams()
   const need = params.get('para') as NeedId | null
   const format = params.get('formato') as FormatId | null
@@ -45,7 +45,7 @@ export function ShopPage() {
         title={heading ? heading.name : 'Todos los productos'}
         image={activeNeed ? undefined : activeLine ? { src: activeLine.image, alt: activeLine.name } : { src: 'img/editorial/potes-linea.webp', alt: 'Potes de El Moringuero en fila' }}
       >
-        {heading ? heading.description : 'Suplementos con la moringa de nuestro campo, y otras fórmulas con plantas y hongos.'}
+        {heading ? heading.description : 'Suplementos naturales de moringa de cultivo propio.'}
         {activeLine?.id === 'hongos' && !activeNeed && (
           <span className="mt-4 block"><Link to="/ingredientes?ingrediente=reishi" className="enlace enlace-flecha">Qué son el reishi y la melena de león</Link></span>
         )}

@@ -9,7 +9,7 @@ const individuales: Product[] = [
   {
     slug: "moringa-400",
     name: "Moringa 400 mg",
-    summary: "Comprimidos de hoja de moringa pura, sin excipientes ni aditivos.",
+    summary: "Hoja de moringa pura en comprimidos. Sin excipientes ni aditivos.",
     presentation: "90 comprimidos de 400 mg",
     format: "comprimidos",
     needs: [
@@ -44,22 +44,22 @@ const individuales: Product[] = [
     compositionNotes: "Sin excipientes ni aditivos. Sin lactosa. Apto vegano.",
     howToTake: "2 a 3 comprimidos por día, con agua. Se puede tomar en ayunas o con las comidas, de forma continua.",
     forWhom: [
-      "Sumar la hoja de moringa a tu rutina, sin percibir su sabor.",
-      "Quienes prefieren un comprimido a dosificar polvo.",
+      "Tomar moringa todos los días, sin sabor.",
+      "Quienes prefieren comprimidos al polvo.",
       "Un aporte vegetal de vitaminas y minerales."
     ],
     faq: [
       {
         q: "¿Tiene sabor?",
-        a: "No. Los comprimidos se tragan con agua y no dejan gusto."
+        a: "No. Se toman con agua y no dejan gusto."
       },
       {
         q: "¿Es apto para veganos?",
-        a: "Sí. No tiene lactosa y es apto vegano."
+        a: "Sí. Es apto vegano y no tiene lactosa."
       },
       {
         q: "¿Se puede tomar con otros suplementos?",
-        a: "Sí, se puede combinar con otros suplementos."
+        a: "Sí."
       }
     ],
     related: [
@@ -137,9 +137,9 @@ const individuales: Product[] = [
     compositionNotes: "",
     howToTake: "2 a 3 cápsulas por día, 30 minutos antes o después de las comidas, con agua, infusión o jugo.",
     forWhom: [
-      "Tomar cúrcuma con pimienta negra en una sola toma.",
-      "Acompañar la digestión y el bienestar diario.",
-      "Quienes prefieren cápsulas, que no tienen sabor."
+      "Cúrcuma y pimienta negra en una sola cápsula.",
+      "Acompañar la digestión.",
+      "Cápsulas sin sabor."
     ],
     faq: [
       {
@@ -202,9 +202,9 @@ const individuales: Product[] = [
     compositionNotes: "Apto vegano.",
     howToTake: "2 a 3 comprimidos por día, con agua, en ayunas o con las comidas.",
     forWhom: [
-      "Reunir moringa y vitamina C en una sola toma.",
-      "Un aporte diario para las defensas.",
-      "Quienes prefieren comprimidos, fáciles de llevar."
+      "Moringa y vitamina C en un solo comprimido.",
+      "Acompañar las defensas.",
+      "Fácil de llevar."
     ],
     faq: [
       {
@@ -267,8 +267,8 @@ const individuales: Product[] = [
     compositionNotes: "Sin sabor.",
     howToTake: "2 a 3 cápsulas por día, con agua, en ayunas o con las comidas.",
     forWhom: [
-      "Probar la moringa con vitamina C con un solo pote.",
-      "Quienes prefieren cápsulas a comprimidos."
+      "Moringa y vitamina C, en cápsulas.",
+      "Quienes prefieren cápsulas."
     ],
     faq: [
       {
@@ -344,9 +344,9 @@ const individuales: Product[] = [
     compositionNotes: "",
     howToTake: "2 a 3 cápsulas por día, con un vaso de agua, preferentemente con las comidas.",
     forWhom: [
-      "Una fórmula combinada de uso diario.",
-      "Sumar moringa a la cúrcuma con pimienta negra.",
-      "Una opción económica para todos los días."
+      "Uso diario.",
+      "Cúrcuma con pimienta negra y moringa.",
+      "Buen precio para todos los días."
     ],
     faq: [
       {
@@ -370,7 +370,7 @@ const individuales: Product[] = [
   {
     slug: "citrato-magnesio",
     name: "Citrato de Magnesio",
-    summary: "Citrato de magnesio en cápsulas, para sumar magnesio a tu rutina.",
+    summary: "Citrato de magnesio en cápsulas.",
     presentation: "90 cápsulas de 350 mg",
     format: "capsulas",
     needs: [
@@ -405,14 +405,14 @@ const individuales: Product[] = [
     compositionNotes: "",
     howToTake: "2 a 3 cápsulas por día con un vaso de agua. Muchas personas prefieren tomarlas a la noche.",
     forWhom: [
-      "Personas que entrenan o tienen mucha actividad física.",
-      "Incorporar magnesio a la rutina de la noche.",
+      "Quienes entrenan o tienen mucha actividad.",
+      "Antes de dormir.",
       "Quienes prefieren cápsulas."
     ],
     faq: [
       {
         q: "¿Qué es el citrato de magnesio?",
-        a: "Es magnesio unido al ácido cítrico, una sal orgánica de magnesio."
+        a: "Una sal orgánica de magnesio, unida al ácido cítrico."
       }
     ],
     related: [
@@ -468,7 +468,7 @@ const individuales: Product[] = [
     compositionNotes: "",
     howToTake: "2 a 3 comprimidos por día con un vaso de agua, en ayunas o con las comidas. Conviene empezar con 1 e ir subiendo.",
     forWhom: [
-      "Reunir moringa y magnesio en una sola toma.",
+      "Magnesio y moringa en un solo comprimido.",
       "Quienes prefieren comprimidos."
     ],
     faq: [
@@ -534,8 +534,8 @@ const individuales: Product[] = [
     compositionNotes: "",
     howToTake: "2 a 3 comprimidos por día con un vaso de agua, en ayunas o con las comidas. Conviene empezar con 1 e ir subiendo.",
     forWhom: [
-      "Una fórmula con antioxidantes de origen vegetal.",
-      "Sumar zinc a la rutina diaria."
+      "Antioxidantes de origen vegetal.",
+      "Zinc todos los días."
     ],
     faq: [
     ],
@@ -551,7 +551,7 @@ const individuales: Product[] = [
   {
     slug: "polvo-1kg",
     name: "Polvo de moringa 1 kg",
-    summary: "Hoja de moringa molida, para batidos, comidas y el mate.",
+    summary: "Hoja de moringa molida. Para batidos, comidas y mate.",
     presentation: "Paquete de 1 kg",
     format: "polvo",
     needs: [
@@ -583,8 +583,8 @@ const individuales: Product[] = [
     compositionNotes: "Un solo ingrediente.",
     howToTake: "Sumá 3 g por día a batidos, ensaladas, comidas, mate o infusiones. Conviene empezar con poca cantidad e ir aumentando. El rótulo indica un consumo máximo de 5 g por día.",
     forWhom: [
-      "Incorporar moringa a tus comidas.",
-      "Quienes toman mate o batidos a diario.",
+      "Batidos, comidas y mate.",
+      "Uso diario en la cocina.",
       "El formato que más rinde."
     ],
     faq: [
@@ -594,7 +594,7 @@ const individuales: Product[] = [
       },
       {
         q: "¿A qué sabe?",
-        a: "Tiene un sabor vegetal suave, parecido al de una hoja verde seca."
+        a: "Vegetal y suave, como una hoja verde seca."
       },
       {
         q: "¿Cómo se guarda?",
@@ -614,7 +614,7 @@ const individuales: Product[] = [
   {
     slug: "polvo-40g",
     name: "Polvo de moringa 40 g",
-    summary: "Polvo de moringa en frasco de 40 g, para probarlo por primera vez.",
+    summary: "Polvo de moringa en frasco de 40 g.",
     presentation: "Frasco de 40 g",
     format: "polvo",
     needs: [
@@ -646,7 +646,7 @@ const individuales: Product[] = [
     compositionNotes: "Un solo ingrediente.",
     howToTake: "Sumá 3 g por día a infusiones, mate, comidas y postres. El rótulo indica un consumo máximo de 5 g por día.",
     forWhom: [
-      "Conocer el polvo antes de pasar al paquete de 1 kg."
+      "Probar el polvo por primera vez."
     ],
     faq: [
       {
@@ -664,7 +664,7 @@ const individuales: Product[] = [
   {
     slug: "moringa-triturada",
     name: "Moringa triturada",
-    summary: "Hojas y ramitas finas, para el mate y las infusiones.",
+    summary: "Hojas y ramitas finas. Para mate e infusiones.",
     presentation: "Caja de 100 g",
     format: "hoja",
     needs: [
@@ -696,13 +696,13 @@ const individuales: Product[] = [
     compositionNotes: "Un solo ingrediente. Apto vegano.",
     howToTake: "En el mate, mezclada con tu yerba de siempre. En infusión, con agua caliente, dejá reposar unos minutos y colá.",
     forWhom: [
-      "Quienes toman mate todos los días.",
-      "Infusiones de sabor suave."
+      "El mate de todos los días.",
+      "Infusiones suaves."
     ],
     faq: [
       {
         q: "¿A qué sabe?",
-        a: "Tiene un sabor suave. Se puede tomar sola o combinada con yerba."
+        a: "Suave. Sola o con yerba."
       }
     ],
     related: [
@@ -717,7 +717,7 @@ const individuales: Product[] = [
   {
     slug: "golden-mix-comprimidos",
     name: "Golden Mix comprimidos",
-    summary: "La fórmula de Golden Mix, en comprimidos de 450 mg.",
+    summary: "Golden Mix en comprimidos de 450 mg.",
     presentation: "90 comprimidos de 450 mg",
     format: "comprimidos",
     needs: [
@@ -768,8 +768,8 @@ const individuales: Product[] = [
     compositionNotes: "Apto vegano.",
     howToTake: "2 a 3 comprimidos por día con un vaso de agua, en ayunas o con las comidas.",
     forWhom: [
-      "Quienes ya toman Golden Mix y prefieren comprimidos.",
-      "Más cúrcuma por toma."
+      "Golden Mix en comprimidos.",
+      "Más cúrcuma por comprimido."
     ],
     faq: [
       {
@@ -790,7 +790,7 @@ const individuales: Product[] = [
   {
     slug: "pack-3-meses",
     name: "Pack 3 meses",
-    summary: "Tres potes de Moringa 400 mg, para tres meses de toma.",
+    summary: "Tres potes de Moringa 400 mg. Tres meses.",
     presentation: "270 comprimidos (3 potes de 90)",
     format: "pack",
     needs: [
@@ -822,8 +822,8 @@ const individuales: Product[] = [
     compositionNotes: "Sin excipientes ni aditivos. Sin lactosa. Apto vegano.",
     howToTake: "3 comprimidos por día, con agua, en ayunas o con las comidas.",
     forWhom: [
-      "Quienes ya toman moringa y quieren tener para tres meses.",
-      "Compartir con alguien de la casa."
+      "Tres meses de moringa.",
+      "Para compartir en casa."
     ],
     faq: [
       {
@@ -845,7 +845,7 @@ const individuales: Product[] = [
   {
     slug: "combo-3-meses",
     name: "Combo 3 meses",
-    summary: "Dos potes de Moringa 400 mg y uno de Golden Mix, para terminarlos a la par.",
+    summary: "Dos potes de Moringa 400 mg y uno de Golden Mix.",
     presentation: "180 comprimidos de moringa (2 potes de 90) + 90 cápsulas de Golden Mix",
     format: "pack",
     needs: [
@@ -887,8 +887,8 @@ const individuales: Product[] = [
     compositionNotes: "Sin lactosa.",
     howToTake: "Por día, 2 comprimidos de moringa con las comidas y 1 cápsula de Golden Mix, 30 minutos antes o después de las comidas.",
     forWhom: [
-      "Sumar cúrcuma con pimienta negra a la moringa de todos los días.",
-      "Una rutina con las dos fórmulas."
+      "Moringa y Golden Mix juntos.",
+      "Los dos potes terminan a la par."
     ],
     faq: [
       {
@@ -897,7 +897,7 @@ const individuales: Product[] = [
       },
       {
         q: "¿Se pueden tomar juntos?",
-        a: "Sí, el Golden Mix se puede combinar con otros suplementos."
+        a: "Sí."
       }
     ],
     related: [

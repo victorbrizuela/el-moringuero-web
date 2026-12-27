@@ -2,10 +2,10 @@ import { asset, sizes, srcSet } from '@/lib/asset'
 import { Icon, type IconName } from '@/components/ui/Icon'
 
 export const processSteps: { title: string; text: string; icon: IconName }[] = [
-  { title: 'Plantamos en tierra colorada', text: 'Las plantas crecen sin riego, con las lluvias de la región.', icon: 'sprout' },
-  { title: 'Cortamos la rama a mano', text: 'Cosechamos la rama con todas sus hojas. Después de cada corte, la planta vuelve a brotar.', icon: 'leaf' },
-  { title: 'Secamos de manera natural', text: 'Las ramas se secan en invernadero hasta que la hoja se desprende sola.', icon: 'sun' },
-  { title: 'Molemos y envasamos', text: 'Molemos la hoja seca y la envasamos en nuestro establecimiento.', icon: 'jar' },
+  { title: 'Cultivo en tierra colorada', text: 'Sin riego, con las lluvias de la región.', icon: 'sprout' },
+  { title: 'Cosecha a mano', text: 'Se corta la rama entera y la planta vuelve a brotar.', icon: 'leaf' },
+  { title: 'Secado natural', text: 'En invernadero, de manera natural.', icon: 'sun' },
+  { title: 'Molienda y envasado', text: 'En planta propia, con RNE.', icon: 'jar' },
 ]
 
 /** Los cuatro pasos sobre petróleo: foto a la izquierda, pasos con flechas a la derecha. */

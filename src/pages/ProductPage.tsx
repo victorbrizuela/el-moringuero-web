@@ -217,7 +217,7 @@ export function ProductPage() {
           <div className="contenedor">
             <div className="mb-10 grid gap-3">
               <h2 className="titulo-lg">{product.availability === 'coming-soon' ? 'Mientras tanto' : 'También te puede interesar'}</h2>
-              <p className="max-w-[48ch] text-suave">{product.availability === 'coming-soon' ? 'Productos que ya están disponibles en la tienda.' : `Productos que complementan ${product.name} o lo ofrecen en otro formato.`}</p>
+              {product.availability === 'coming-soon' && <p className="max-w-[48ch] text-suave">Disponibles hoy en la tienda.</p>}
             </div>
             <ProductCarousel
               products={related}
@@ -239,9 +239,9 @@ export function ProductPage() {
           <section className="grid bg-verde-oscuro text-papel md:grid-cols-2">
             <div className="grid content-center gap-5 px-[clamp(1.25rem,5vw,5rem)] py-14 md:py-20">
               <p className="rotulo !text-lima">Origen</p>
-              <h2 className="titulo-lg">Del campo al frasco, en nuestras manos</h2>
-              <p className="bajada max-w-[48ch] text-papel/85">La hoja de este producto creció en {site.origin}. La cosechamos, la secamos de manera natural y la envasamos en nuestro establecimiento.</p>
-              <Link to="/nosotros" className="enlace enlace-flecha w-fit text-lima hover:!text-papel">Recorré el campo</Link>
+              <h2 className="titulo-lg">Hecho en Misiones</h2>
+              <p className="bajada max-w-[48ch] text-papel/85">Moringa de nuestros predios de {site.origin}. Secado natural y envasado en planta propia.</p>
+              <Link to="/nosotros" className="enlace enlace-flecha w-fit text-lima hover:!text-papel">Nuestra historia</Link>
             </div>
             <div className="foto-ambiente min-h-[20rem]">
               <img src={asset('img/editorial/hojas-oscuras.webp')} srcSet={srcSet('img/editorial/hojas-oscuras.webp')} sizes={sizes.half} alt="Hojas de moringa a contraluz" loading="lazy" />

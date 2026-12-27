@@ -26,11 +26,11 @@ export function HomePage() {
         image="img/editorial/polvo-mesa.webp"
         alt="Hoja de moringa molida en un plato, sobre una mesa de madera"
         eyebrow="Nuestra moringa"
-        title="Solo hoja, sin agregados"
+        title="Solo hoja"
         cta={{ to: '/producto/moringa-400', label: 'Conocé Moringa 400' }}
       >
-        <p>Cosechamos la hoja, la secamos de manera natural y la molemos. Los comprimidos de Moringa 400 se hacen solo con hoja, sin excipientes ni aditivos.</p>
-        <p>También en polvo para la cocina, y como base de fórmulas con cúrcuma, jengibre, vitamina C o magnesio.</p>
+        <p>Moringa 400 lleva solo hoja de moringa molida. Sin excipientes ni aditivos.</p>
+        <p>También en polvo, triturada y combinada con cúrcuma, jengibre, vitamina C o magnesio.</p>
       </EditorialSplit>
       <LineTiles />
       <SelvaBand />

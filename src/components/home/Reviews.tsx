@@ -12,7 +12,7 @@ export function Reviews() {
     // Mientras no estén copiadas las opiniones, se muestran las notas de prensa (reales) y se manda a leer las opiniones a Mercado Libre.
     return (
       <section className="seccion">
-        <PressCarousel eyebrow="En los medios y en Mercado Libre" title="Nuestro trabajo, contado por otros" withReviews />
+        <PressCarousel eyebrow="Prensa" title="En los medios" withReviews />
       </section>
     )
   }
@@ -21,7 +21,7 @@ export function Reviews() {
       <div className="contenedor">
         <div className="mb-10 grid gap-2">
           <p className="rotulo">Opiniones de compradores</p>
-          <h2 className="titulo-lg">Lo que dicen quienes ya nos eligieron</h2>
+          <h2 className="titulo-lg">Opiniones en Mercado Libre</h2>
         </div>
         <div className="carrusel">
           {real.map((r, i) => {

@@ -22,7 +22,7 @@ export function RecipesPage() {
   return (
     <>
       <PageHeader kicker="Recetas" title="Recetas con moringa" image={{ src: 'img/editorial/mate.webp', alt: 'Mate con moringa sobre la mesa' }}>
-        Ideas simples para sumar la moringa a lo que ya tomás y cocinás.
+        Moringa en polvo y triturada, en la cocina de todos los días.
       </PageHeader>
       <section className="seccion pt-0">
         <div className="contenedor grid gap-10">

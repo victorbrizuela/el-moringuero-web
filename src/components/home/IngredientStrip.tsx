@@ -14,8 +14,8 @@ export function IngredientStrip() {
       <div className="contenedor grid gap-14">
         <Reveal className="grid justify-items-center gap-4 text-center">
           <RamaDivider />
-          <p className="rotulo">Qué hay en cada frasco</p>
-          <h2 className="max-w-[18ch] titulo-editorial">Pocos ingredientes, cada uno con un propósito</h2>
+          <p className="rotulo">Ingredientes</p>
+          <h2 className="max-w-[18ch] titulo-editorial">Todos de origen natural</h2>
         </Reveal>
         <ul className="grid grid-cols-3 gap-x-5 gap-y-10 md:grid-cols-6 md:gap-x-8">
           {list.map((ing, i) => {

@@ -4,9 +4,9 @@
  */
 
 export const story: string[] = [
-  'El Moringuero nació en Posadas hace más de quince años, de la mano de Carlos Brizuela. Empezó vendiendo plantas de moringa en las ferias francas de la ciudad y, poco después, la hoja seca.',
-  'Hoy la moringa crece en nuestros dos predios de producción en Olegario Víctor Andrade, sobre tierra colorada y en el entorno de la selva misionera. Ahí la cosechamos, la secamos de manera natural y elaboramos cada producto.',
-  'A la hoja seca se sumaron el polvo, los comprimidos y las cápsulas, y más tarde fórmulas con otras plantas, tinturas madre y hongos adaptógenos. También abastecemos de moringa en polvo a industrias y emprendedores de todo el país.',
+  'El Moringuero nació en Posadas hace más de quince años, de la mano de Carlos Brizuela. Los primeros pasos fueron en las ferias francas de la ciudad, primero con plantas de moringa y después con la hoja seca.',
+  'Hoy contamos con dos predios de producción en Olegario Víctor Andrade, sobre tierra colorada y en el entorno de la selva misionera. Cosecha, secado natural y elaboración se hacen en el mismo lugar.',
+  'La línea creció con polvo, comprimidos y cápsulas, y después con cúrcuma, magnesio, hibiscus, tinturas madre, reishi y melena de león. También proveemos moringa en polvo a industrias y emprendedores de todo el país.',
 ]
 
 /** Notas de prensa verificadas (cada una abierta en el sitio del medio), de la más nueva a la más vieja. */

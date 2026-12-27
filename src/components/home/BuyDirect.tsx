@@ -17,7 +17,7 @@ export function BuyDirect() {
       <div className="contenedor grid justify-items-center gap-12 text-center">
         <RamaDivider className="-mb-8" />
         <h2 className="titulo-md max-w-[30ch]">
-          Comprá directo a quienes la cultivan
+          Comprá directo al productor
           <span className="mt-6 block text-[0.8em] leading-snug">5 % de descuento pagando por transferencia</span>
         </h2>
         <ul className="grid w-full max-w-5xl grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">

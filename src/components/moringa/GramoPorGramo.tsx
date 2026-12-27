@@ -12,9 +12,9 @@ export function GramoPorGramo() {
       <div className="grid gap-8">
         <figcaption className="grid content-start gap-4">
           <p className="rotulo text-lima">Gramo por gramo</p>
-          <p className="max-w-[16ch] font-serif text-[2.1rem] leading-[1.1] md:text-[2.6rem]">Una hoja que rinde más que su peso</p>
-          <p className="leading-relaxed text-papel/80">Al secarse, la hoja pierde el agua y concentra lo que tiene. Por eso, peso por peso, suma más minerales y proteína que alimentos que comemos todos los días.</p>
-          <p className="text-[.85rem] text-papel/70">Cada par de barras compara el mismo peso: 100 g de hoja seca y 100 g del alimento.</p>
+          <p className="max-w-[16ch] font-serif text-[2.1rem] leading-[1.1] md:text-[2.6rem]">Gramo por gramo</p>
+          <p className="leading-relaxed text-papel/80">La hoja seca concentra minerales y proteína. Comparada con alimentos de todos los días, aporta varias veces más.</p>
+          <p className="text-[.85rem] text-papel/70">Comparación cada 100 g.</p>
         </figcaption>
         <ul className="grid content-start">
           {leafComparisons.items.map((c) => (

@@ -11,9 +11,9 @@ import { PressCarousel } from '@/components/home/PressCarousel'
 
 /** Tres fotos del mismo alto y la misma proporción, alineadas. */
 const photos = [
-  { src: 'img/editorial/plantin.webp', alt: 'Planta joven de moringa', caption: 'Una planta joven de moringa' },
-  { src: 'img/editorial/hojas-oscuras.webp', alt: 'Hojas de moringa a contraluz', caption: 'La hoja, que es lo que cosechamos' },
-  { src: 'img/editorial/secado.webp', alt: 'Un atado de ramas secándose colgado de un travesaño', caption: 'Las ramas se secan colgadas, en invernadero' },
+  { src: 'img/editorial/plantin.webp', alt: 'Planta joven de moringa', caption: 'Plantín de moringa' },
+  { src: 'img/editorial/hojas-oscuras.webp', alt: 'Hojas de moringa a contraluz', caption: 'Hoja de moringa' },
+  { src: 'img/editorial/secado.webp', alt: 'Un atado de ramas secándose colgado de un travesaño', caption: 'Secado en invernadero' },
 ]
 
 export function AboutPage() {
@@ -25,8 +25,8 @@ export function AboutPage() {
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(14,22,12,.85)_0%,rgba(14,22,12,.35)_45%,rgba(14,22,12,.05)_75%)]" />
         <div className="contenedor grid gap-5 pt-12 pb-14 md:pb-20">
           <p className="rotulo !text-lima">Nosotros</p>
-          <h1 className="titulo-xl max-w-[15ch]">Una historia que crece en la tierra colorada</h1>
-          <p className="max-w-[46ch] text-lg text-papel/90">Desde {site.origin} seguimos cada etapa: el cultivo, el secado natural de la hoja y la elaboración de cada producto.</p>
+          <h1 className="titulo-xl max-w-[15ch]">Más de 15 años con la moringa</h1>
+          <p className="max-w-[46ch] text-lg text-papel/90">Cultivo, secado y elaboración propios en {site.origin}.</p>
         </div>
       </header>
 
@@ -58,18 +58,18 @@ export function AboutPage() {
       <section className="seccion contenedor grid gap-14 md:grid-cols-2 md:gap-16">
         <Reveal className="grid content-start gap-5">
           <p className="rotulo">Sin agroquímicos</p>
-          <h2 className="titulo-lg max-w-[14ch]">Un cultivo limpio, de la tierra al frasco</h2>
-          <p className="text-[1.08rem] leading-relaxed text-suave">Abonamos con lombricompuesto y no usamos herbicidas ni insecticidas. Entre las plantas dejamos crecer otras especies, que sostienen el equilibrio del cultivo de forma natural. Todos los ingredientes que usamos son de origen natural, también los minerales, y nuestra producción es de cero emisiones.</p>
+          <h2 className="titulo-lg max-w-[14ch]">Cultivo sin agroquímicos</h2>
+          <p className="text-[1.08rem] leading-relaxed text-suave">Abono con lombricompuesto, sin herbicidas ni insecticidas. Otras especies crecen entre las plantas y mantienen el equilibrio del cultivo. Todos los ingredientes son de origen natural, incluidos los minerales. Producción de cero emisiones.</p>
         </Reveal>
         <Reveal className="grid content-start gap-5">
           <p className="rotulo">Investigación</p>
-          <h2 className="titulo-lg max-w-[14ch]">Una moringa estudiada</h2>
-          <p className="text-[1.08rem] leading-relaxed text-suave">Nuestra moringa fue estudiada por la Universidad Nacional de Entre Ríos, en Oro Verde, la Universidad Nacional de Misiones y la Universidad de Buenos Aires. Con la Facultad de Ingeniería de la UBA trabajamos además en el uso de la rama que queda después del secado, por ejemplo como carbón activado para filtrar agua.</p>
+          <h2 className="titulo-lg max-w-[14ch]">Respaldo académico</h2>
+          <p className="text-[1.08rem] leading-relaxed text-suave">Nuestra moringa ha sido estudiada por la Universidad Nacional de Entre Ríos (Oro Verde), la Universidad Nacional de Misiones y la Universidad de Buenos Aires. Junto a la Facultad de Ingeniería de la UBA desarrollamos carbón activado a partir de la rama.</p>
         </Reveal>
       </section>
 
       <section id="prensa" className="seccion scroll-mt-32 border-t border-linea">
-        <PressCarousel eyebrow="En los medios" title="Nuestro trabajo, contado por otros" intro="Notas de medios de Misiones y de la UBA sobre la moringa, el yacón y la huerta." />
+        <PressCarousel eyebrow="En los medios" title="En los medios" intro="" />
       </section>
 
       <section className="bg-arena">

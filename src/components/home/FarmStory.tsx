@@ -6,8 +6,8 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 
 const steps: { icon: IconName; title: string; text: string }[] = [
   { icon: 'sprout', title: 'Cultivo propio', text: `Dos predios de producción en ${site.origin}, sin agroquímicos.` },
-  { icon: 'sun', title: 'Secado natural', text: 'Las ramas se secan en invernadero hasta que la hoja se desprende sola.' },
-  { icon: 'jar', title: 'Elaboración propia', text: `Molemos, comprimimos y envasamos en nuestro establecimiento, RNE ${site.rne}.` },
+  { icon: 'sun', title: 'Secado natural', text: 'En invernadero, de manera natural.' },
+  { icon: 'jar', title: 'Elaboración propia', text: `Molienda, comprimido y envasado en planta propia. RNE ${site.rne}.` },
 ]
 
 /** Banda petróleo a dos columnas: la foto del campo y los tres pasos de la hoja hasta el frasco. */
@@ -20,7 +20,7 @@ export function FarmStory() {
       <Reveal className="grid content-center gap-8 px-[clamp(1.25rem,6vw,7rem)] py-16 md:py-24">
         <div className="grid gap-4">
           <p className="rotulo !text-lima">Origen</p>
-          <h2 className="max-w-[14ch] titulo-editorial">Del campo al frasco, en nuestras manos</h2>
+          <h2 className="max-w-[14ch] titulo-editorial">Cómo trabajamos</h2>
         </div>
         <ul className="grid gap-6">
           {steps.map((s) => (
@@ -33,7 +33,7 @@ export function FarmStory() {
             </li>
           ))}
         </ul>
-        <Link to="/nosotros" className="enlace enlace-flecha w-fit text-lima hover:!text-papel">Recorré el campo</Link>
+        <Link to="/nosotros" className="enlace enlace-flecha w-fit text-lima hover:!text-papel">Nuestra historia</Link>
       </Reveal>
     </section>
   )

@@ -51,7 +51,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     detail: 'Moringa oleifera',
     image: 'img/ingredientes/moringa.webp',
     question: '¿Por qué la hoja de moringa?',
-    intro: 'La hoja de un árbol que cultivamos, cosechamos y secamos nosotros en Misiones.',
+    intro: 'Hoja de cultivo propio, cosechada y secada en Misiones.',
     points: [
       {
         title: 'Muchos nutrientes en una sola hoja',
@@ -77,7 +77,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     detail: 'Raíz de Curcuma longa',
     image: 'img/ingredientes/curcuma.webp',
     question: '¿Por qué la cúrcuma?',
-    intro: 'La raíz que le da el color dorado a la mezcla.',
+    intro: 'La raíz que le da el color dorado.',
     points: [
       {
         title: 'Acompaña la digestión',
@@ -106,7 +106,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     detail: 'Granos de Piper nigrum',
     image: 'img/ingredientes/pimienta.webp',
     question: '¿Por qué la pimienta negra?',
-    intro: 'Está en la mezcla por la piperina, el compuesto que le da el picor.',
+    intro: 'Aporta piperina, el compuesto que le da el picor.',
     points: [
       {
         title: 'Ayuda a aprovechar la cúrcuma',
@@ -150,7 +150,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     symbol: 'C',
     image: 'img/ingredientes/vitamina-c.webp',
     question: '¿Por qué la vitamina C?',
-    intro: 'Va en una cantidad medida en cada toma.',
+    intro: 'Una vitamina que el cuerpo no fabrica.',
     points: [
       {
         title: 'Contribuye a las defensas',
@@ -291,7 +291,7 @@ export const ingredients: Record<IngredientId, Ingredient> = {
     detail: 'Piridoxina',
     symbol: 'B6',
     question: '¿Para qué sirve la vitamina B6?',
-    intro: 'Una vitamina del grupo B que el cuerpo usa todos los días y no puede guardar, así que hay que sumarla con la alimentación.',
+    intro: 'Una vitamina del grupo B que el cuerpo no almacena.',
     points: [
       { title: 'Menos cansancio', text: 'La vitamina B6 contribuye a disminuir el cansancio y la fatiga.', source: con(fuentes.ue432, 'Vitamin B6 contributes to the reduction of tiredness and fatigue') },
     ],

@@ -28,7 +28,7 @@ export function ContactPage() {
     {
       icon: 'chat',
       title: 'Por WhatsApp',
-      body: 'Si no sabés qué producto elegir, te ayudamos por WhatsApp.',
+      body: 'Te asesoramos para elegir el producto.',
       action: (
         <>
           <a href={whatsappLink('Hola, les escribo desde el sitio de El Moringuero.')} target="_blank" rel="noopener" className="btn btn-primario btn-chico max-w-full whitespace-normal text-center">Escribir por WhatsApp</a>
@@ -40,7 +40,7 @@ export function ContactPage() {
   return (
     <>
       <PageHeader kicker="Contacto" title="Dónde comprar" image={{ src: 'img/editorial/mate.webp', alt: 'Mate con moringa sobre la mesa' }}>
-        Atendemos consultas por WhatsApp y hacemos envíos a todo el país.
+        Consultas por WhatsApp. Envíos a todo el país.
       </PageHeader>
       <section className="contenedor grid gap-4 md:grid-cols-3 [&>*]:min-w-0">
         {channels.map((c) => (
@@ -60,7 +60,7 @@ export function ContactPage() {
           <div className="grid gap-3">
             <p className="rotulo !text-lima">Empresas y emprendedores</p>
             <h2 id="por-cantidad" className="titulo-md max-w-[24ch]">Moringa en polvo por kilo, para elaborar tus productos</h2>
-            <p className="max-w-[52ch] text-papel/85">Vendemos la hoja molida de nuestro campo a otras industrias y a emprendedores que trabajan con moringa. Escribinos con la cantidad y te pasamos el precio.</p>
+            <p className="max-w-[52ch] text-papel/85">Moringa en polvo de cultivo propio para industrias y emprendedores. Precio según cantidad.</p>
           </div>
           <a href={whatsappLink('Hola, quería consultar por moringa en polvo por kilo para mi emprendimiento.')} target="_blank" rel="noopener" className="btn btn-lima w-fit max-w-full gap-2 whitespace-normal text-center"><Icon name="chat" className="size-5" />Pedir precio por cantidad</a>
         </div>

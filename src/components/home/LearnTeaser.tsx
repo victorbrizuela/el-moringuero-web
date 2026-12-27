@@ -8,12 +8,12 @@ export function LearnTeaser() {
     <EditorialSplit
       image="img/editorial/infusion.webp"
       alt="Una taza de vidrio con infusión de hojas, sobre una mesa de madera al sol"
-      eyebrow="Notas y recetas"
-      title="Una cucharadita, muchas formas"
+      eyebrow="Recetas"
+      title="Moringa en la cocina"
       cta={{ to: '/recetas', label: 'Ver todas las recetas' }}
       flip
     >
-      <p>Batidos, infusiones y platos de todos los días, con una cucharadita de hoja en polvo.</p>
+      <p>Batidos, infusiones y platos con una cucharadita de polvo.</p>
       <ul className="grid divide-y divide-tinta/20 border-y border-tinta/20 text-tinta">
         {recipes.slice(0, 3).map((r) => (
           <li key={r.slug}>

@@ -5,36 +5,36 @@ import type { Article, Ingredient, Recipe, Faq } from '@/types/content'
 export const article: Article = {
   kicker: "Nota de tapa",
   title: "¿Qué es la moringa?",
-  lead: "Un árbol de hojas pequeñas que se da muy bien en el clima de Misiones. Su origen, lo que aporta y cómo sumarla a tu rutina.",
+  lead: "Origen, nutrientes y formas de consumo.",
   image: "img/editorial/hojas-sol.webp",
   imageAlt: "Ramas de moringa al sol",
   blocks: [
     {
-      title: "Un árbol que llegó de lejos",
-      text: "La moringa (Moringa oleifera) es originaria de las laderas del Himalaya, en el norte de la India, y hoy se cultiva en las regiones tropicales y subtropicales de todo el mundo. Crece rápido y aguanta bien el calor y la sequía.",
+      title: "Origen",
+      text: "La moringa (Moringa oleifera) es originaria de las laderas del Himalaya, en el norte de la India, y hoy se cultiva en las regiones tropicales y subtropicales de todo el mundo. Crece rápido y resiste el calor y la sequía.",
       source: { label: "Saini y otros, 3 Biotech, 2016", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5033775/" }
     },
     {
-      title: "A qué sabe",
+      title: "Sabor",
       text: "Sabor vegetal suave, con un fondo apenas picante. En comprimidos y cápsulas no se percibe. En polvo combina con frutas, con el mate y con platos salados."
     },
     {
-      title: "Qué aporta",
-      text: "La hoja seca concentra minerales, proteína y vitaminas, además de compuestos vegetales con acción antioxidante, como la quercetina y el kaempferol. Una porción chica suma mucho a la alimentación diaria.",
+      title: "Nutrientes",
+      text: "La hoja seca concentra minerales, proteína y vitaminas, además de compuestos vegetales con acción antioxidante, como la quercetina y el kaempferol.",
       source: { label: "Vergara-Jiménez y otros, Antioxidants, 2017", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5745501/" }
     },
     {
-      title: "Reconocida como alimento",
+      title: "Alimento reconocido",
       text: "Desde 2018 la hoja de moringa forma parte del Código Alimentario Argentino. Se consume en infusiones y como ingrediente, igual que otras hierbas.",
       source: { label: "Resolución Conjunta 15/2018, Boletín Oficial", url: "https://www.boletinoficial.gob.ar/detalleAviso/primera/196328/20181121" }
     },
     {
-      title: "Cómo se toma",
+      title: "Formas de consumo",
       text: "En comprimidos o cápsulas, con agua, en ayunas o con las comidas. En polvo, en batidos, jugos o comidas. Triturada, en el mate o en infusión. Lo ideal es empezar de a poco e ir subiendo hasta la dosis de cada producto."
     },
     {
-      title: "Cómo la elaboramos",
-      text: "La cultivamos sin agroquímicos en nuestros predios de Olegario Víctor Andrade, en el entorno de la selva misionera. Cortamos la rama a mano, la secamos de manera natural en invernadero y la molemos y envasamos en nuestro establecimiento."
+      title: "Elaboración",
+      text: "Cultivo sin agroquímicos en Olegario Víctor Andrade, en el entorno de la selva misionera. Cosecha a mano, secado natural en invernadero y envasado en planta propia."
     }
   ]
 }
@@ -120,7 +120,7 @@ export const ingredients: Ingredient[] = [
     scientificName: "Zingiber officinale",
     color: "#C98A4B",
     whatItIs: "Una raíz aromática y picante, usada en la cocina y en infusiones desde hace siglos.",
-    use: "Se usa tradicionalmente para acompañar la digestión. En el Golden Mix suma sabor y completa la fórmula con la cúrcuma.",
+    use: "Se usa tradicionalmente para acompañar la digestión. En el Golden Mix acompaña a la cúrcuma.",
     products: [
       "golden-mix-capsulas",
       "golden-mix-comprimidos"
@@ -222,7 +222,7 @@ export const ingredients: Ingredient[] = [
     name: "Vitamina B6",
     scientificName: "Piridoxina",
     color: "#C9A25A",
-    whatItIs: "Una vitamina del grupo B que el cuerpo usa todos los días y no puede guardar, así que hay que sumarla con la alimentación.",
+    whatItIs: "Una vitamina del grupo B que el cuerpo no almacena.",
     use: "Contribuye a reducir el cansancio y al funcionamiento normal del sistema nervioso y del sistema inmunitario.",
     source: { label: "Reglamento (UE) 432/2012, declaraciones autorizadas", url: "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32012R0432" },
     products: []

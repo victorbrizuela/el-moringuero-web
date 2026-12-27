@@ -80,7 +80,7 @@ function ArticleSection() {
                   <div className="aspect-[16/10] overflow-hidden rounded-[var(--radius-tile)] bg-arena">
                     <img src={asset('img/editorial/camino-colorado.webp')} srcSet={srcSet('img/editorial/camino-colorado.webp', true)} sizes="(min-width: 1024px) 44rem, 92vw" alt="Camino de tierra colorada entre árboles" loading="lazy" className="paralaje size-full object-cover" />
                   </div>
-                  <figcaption className="text-[.9rem] text-suave">Tierra colorada y monte, el paisaje de nuestros predios.</figcaption>
+                  <figcaption className="text-[.9rem] text-suave">Tierra colorada y monte en Olegario Víctor Andrade.</figcaption>
                 </Reveal>
               )}
               <Reveal as="section" id={`nota-${i + 1}`} className="grid scroll-mt-28 content-start gap-4">
