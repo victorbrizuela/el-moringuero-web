@@ -1,6 +1,21 @@
 {
   "descuentoTransferencia": 0.05,
   "productos": {
+    "moringa-400": {
+      "nombre": "Moringa 400 mg",
+      "precio": 1,
+      "envases": 1
+    },
+    "golden-mix-capsulas": {
+      "nombre": "Golden Mix",
+      "precio": 1,
+      "envases": 1
+    },
+    "moringa-vitc-comprimidos": {
+      "nombre": "Moringa + Vitamina C",
+      "precio": 1,
+      "envases": 1
+    },
     "moringa-vitc-capsulas": {
       "nombre": "Moringa + Vitamina C en cápsulas",
       "precio": 1,

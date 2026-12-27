@@ -8,7 +8,8 @@ import { site } from '@/config/site'
 const precioDePrueba = site.payment.testPrice
 export const catalog = products
   .filter((p) => !p.hidden)
-  .map((p) => (precioDePrueba !== null && p.price !== null ? { ...p, price: precioDePrueba } : p))
+  // Con precio de prueba, todo lo que está a la venta (también lo que todavía no tiene precio) sale a ese valor.
+  .map((p) => (precioDePrueba !== null && p.availability === 'available' ? { ...p, price: precioDePrueba } : p))
 
 export function getProduct(slug: string) {
   return catalog.find((p) => p.slug === slug)

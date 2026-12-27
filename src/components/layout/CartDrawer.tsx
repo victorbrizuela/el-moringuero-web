@@ -102,6 +102,7 @@ export function CartDrawer() {
                 </div>
               </dl>
               <Link to="/checkout" onClick={close} className="btn btn-primario w-full">Finalizar compra</Link>
+              <button type="button" onClick={close} className="btn btn-contorno w-full">Seguir comprando</button>
               <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace justify-self-center text-[0.9rem]">O comprá en Mercado Libre</a>
             </div>
           </>
