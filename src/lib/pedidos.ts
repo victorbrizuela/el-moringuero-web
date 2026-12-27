@@ -38,14 +38,27 @@ async function json<T>(r: Response): Promise<T> {
 export const seguimientoDisponible = () =>
   fetch('/api/mi-pedido', { cache: 'no-store' }).then((r) => r.json()).then((d) => Boolean(d.disponible)).catch(() => false)
 
-export const buscarPedido = (numero: string, email: string) =>
-  fetch('/api/mi-pedido', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ numero, email }) }).then((r) => json<PedidoComprador>(r))
+/** Cómo entra el comprador a un pedido: con la llave del enlace del mail o con su sesión. */
+export interface Acceso { numero: string; llave?: string; sesion?: string }
+const conSesion = (sesion?: string): Record<string, string> => (sesion ? { 'x-sesion': sesion } : {})
+const postMiPedido = (datos: object, sesion?: string) =>
+  fetch('/api/mi-pedido', { method: 'POST', headers: { 'Content-Type': 'application/json', ...conSesion(sesion) }, body: JSON.stringify(datos) })
 
-export const subirComprobante = (numero: string, email: string, archivo: File) =>
-  fetch('/api/mi-pedido', { method: 'PUT', headers: { 'Content-Type': archivo.type, 'x-numero': numero, 'x-email': email, 'x-nombre': encodeURIComponent(archivo.name) }, body: archivo }).then((r) => json<PedidoComprador>(r))
+export const pedirCodigo = (email: string) => postMiPedido({ accion: 'codigo', email }).then((r) => json<{ ok: true }>(r))
+export const entrar = (email: string, codigo: string) =>
+  postMiPedido({ accion: 'entrar', email, codigo }).then((r) => json<{ sesion: string; email: string; pedidos: PedidoComprador[] }>(r))
+export const listarMisPedidos = (sesion: string) => postMiPedido({ accion: 'pedidos' }, sesion).then((r) => json<{ email: string; pedidos: PedidoComprador[] }>(r))
+export const verPedido = (a: Acceso) => postMiPedido({ numero: a.numero, llave: a.llave }, a.sesion).then((r) => json<PedidoComprador>(r))
+export const descargarArchivo = (a: Acceso, archivo: string) => postMiPedido({ numero: a.numero, llave: a.llave, archivo }, a.sesion)
+export const subirComprobante = (a: Acceso, archivo: File) =>
+  fetch('/api/mi-pedido', { method: 'PUT', headers: { 'Content-Type': archivo.type, 'x-numero': a.numero, ...(a.llave ? { 'x-llave': a.llave } : {}), ...conSesion(a.sesion), 'x-nombre': encodeURIComponent(archivo.name) }, body: archivo }).then((r) => json<PedidoComprador>(r))
 
-export const descargarArchivo = (numero: string, email: string, archivo: string) =>
-  fetch('/api/mi-pedido', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ numero, email, archivo }) })
+/** Sesión de Mis pedidos guardada en este navegador (30 días). */
+const SESION = 'el-moringuero:sesion'
+export function sesionGuardada(): { sesion: string; email: string } | null {
+  try { return JSON.parse(localStorage.getItem(SESION) ?? 'null') } catch { return null }
+}
+export const guardarSesion = (s: { sesion: string; email: string } | null) => (s ? localStorage.setItem(SESION, JSON.stringify(s)) : localStorage.removeItem(SESION))
 
 export const subirFactura = (clave: string, numero: string, archivo: File) =>
   fetch('/api/panel', { method: 'PUT', headers: { 'Content-Type': archivo.type, 'x-clave': clave, 'x-numero': numero, 'x-nombre': encodeURIComponent(archivo.name) }, body: archivo })
@@ -70,16 +83,3 @@ export async function abrirArchivo(pedir: () => Promise<Response>): Promise<bool
 export const nombreArchivo = (a: Archivo, tipo: string) => a.nombre || tipo
 
 export const fecha = (iso: string) => new Date(iso).toLocaleString('es-AR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
-
-/** Pedidos hechos desde este dispositivo, para entrar a Mis pedidos con un toque. Queda solo en el navegador del cliente. */
-export interface PedidoRecordado { numero: string; email: string; fecha: string }
-const RECORDADOS = 'el-moringuero:mis-pedidos'
-
-export function pedidosRecordados(): PedidoRecordado[] {
-  try { return JSON.parse(localStorage.getItem(RECORDADOS) ?? '[]') } catch { return [] }
-}
-
-export function recordarPedido(numero: string, email: string) {
-  const otros = pedidosRecordados().filter((p) => p.numero !== numero)
-  localStorage.setItem(RECORDADOS, JSON.stringify([{ numero, email, fecha: new Date().toISOString() }, ...otros].slice(0, 10)))
-}

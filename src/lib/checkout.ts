@@ -6,6 +6,7 @@ export type Entrega = { tipo: 'retiro' } | { tipo: 'envio'; calle: string; numer
 
 export interface PedidoTransferencia {
   numero: string
+  llave: string
   total: number
   cuenta: { alias: string; cbu: string; titular: string; banco: string } | null
   resumen: string
@@ -26,7 +27,7 @@ async function enviar<T>(url: string, body: string): Promise<T> {
 
 /** Mercado Pago: devuelve el link de pago. */
 export function crearPago(lines: CartLine[], comprador: Comprador, entrega: Entrega) {
-  return enviar<{ url: string; numero: string }>('/api/crear-pago', cuerpo(lines, comprador, entrega, 'mercadopago'))
+  return enviar<{ url: string; numero: string; llave: string }>('/api/crear-pago', cuerpo(lines, comprador, entrega, 'mercadopago'))
 }
 
 /** Transferencia: devuelve el número de pedido y los datos de la cuenta. */

@@ -9,6 +9,10 @@
  */
 import catalogo from './precios.js'
 import { resumen, whatsappComprador } from './aviso.js'
+import { llavePedido } from './acceso.js'
+
+/** Enlace del mail al pedido: abre ese pedido directo, sin pedir el código. */
+const enlace = (sitio, numero) => `${sitio}/mis-pedidos?pedido=${encodeURIComponent(numero)}&llave=${llavePedido(numero)}`
 
 const C = {
   fondo: '#f7f2dc',
@@ -146,7 +150,7 @@ const separador = () => `${espacio(26)}<div style="border-top:1px solid ${C.line
 /** Pedido por transferencia: total, datos de la cuenta y botón para subir el comprobante. */
 export function compradorTransferencia(p, sitio) {
   const cuenta = datosCuenta()
-  const misPedidos = `${sitio}/mis-pedidos?numero=${encodeURIComponent(p.numero)}`
+  const misPedidos = enlace(sitio, p.numero)
   const tieneCuenta = cuenta.alias || cuenta.cbu
   const bloqueCuenta = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.petroleo}" style="background:${C.petroleo};border-radius:14px;">
       <tr><td style="padding:24px 24px 18px;">
@@ -192,7 +196,7 @@ export function compradorTransferencia(p, sitio) {
 
 /** Pago aprobado en Mercado Pago. */
 export function compradorPagado(p, sitio) {
-  const misPedidos = `${sitio}/mis-pedidos?numero=${encodeURIComponent(p.numero)}`
+  const misPedidos = enlace(sitio, p.numero)
   const contenido = `
     ${rotulo(`Pedido ${p.numero}`)}${espacio(10)}
     ${titulo(`Recibimos tu pago, ${esc(nombreDePila(p))}`)}${espacio(14)}
@@ -209,13 +213,13 @@ export function compradorPagado(p, sitio) {
 
 /** Factura adjuntada desde el panel. */
 export function compradorFactura(p, sitio) {
-  const misPedidos = `${sitio}/mis-pedidos?numero=${encodeURIComponent(p.numero)}`
+  const misPedidos = enlace(sitio, p.numero)
   const contenido = `
     ${rotulo(`Pedido ${p.numero}`)}${espacio(10)}
     ${titulo('Tu factura está lista')}${espacio(14)}
     ${parrafo(`Hola ${esc(nombreDePila(p))}, ya podés descargar la factura de tu pedido desde Mis pedidos, con el número de pedido y este correo.`)}
     ${espacio(22)}${boton('Descargar factura', misPedidos)}`
-  const texto = `Hola ${nombreDePila(p)}, ya está la factura de tu pedido ${p.numero}. La descargás en ${misPedidos} con tu número de pedido y este correo.`
+  const texto = `Hola ${nombreDePila(p)}, ya está la factura de tu pedido ${p.numero}. La descargás en ${misPedidos}`
   return { asunto: `Tu factura del pedido ${p.numero}`, html: marco({ preencabezado: 'Ya podés descargarla desde Mis pedidos.', contenido, sitio }), texto }
 }
 
@@ -267,4 +271,18 @@ export function vendedorComprobante(p, sitio) {
     ${espacio(22)}${boton('Abrir el panel', `${sitio}/panel`)}`
   const texto = `${p.comprador?.nombre} subió el comprobante del pedido ${p.numero} (${pesos(p.total)}). Lo ves en ${sitio}/panel`
   return { asunto: `Comprobante del pedido ${p.numero}`, html: marco({ preencabezado: `${p.comprador?.nombre || ''} subió el comprobante.`, contenido, sitio }), texto }
+}
+
+/** Código de 6 números para entrar a Mis pedidos con el correo. */
+export function codigoAcceso(codigo, sitio) {
+  const contenido = `
+    ${rotulo('Mis pedidos')}${espacio(10)}
+    ${titulo('Tu código para entrar')}${espacio(14)}
+    ${parrafo('Escribilo en la página para ver tus pedidos. Vence en 15 minutos.')}
+    ${espacio(22)}
+    <div style="font-family:${SERIF};font-size:40px;line-height:48px;letter-spacing:10px;color:${C.petroleo};text-align:center;">${esc(codigo)}</div>
+    ${espacio(22)}
+    ${parrafo('Si no lo pediste, no hace falta que hagas nada.', `color:${C.suave};font-size:14px;`)}`
+  const texto = `Tu código para entrar a Mis pedidos de El Moringuero es ${codigo}. Vence en 15 minutos. Si no lo pediste, no hace falta que hagas nada.`
+  return { asunto: `${codigo} es tu código de El Moringuero`, html: marco({ preencabezado: `Tu código es ${codigo}.`, contenido, sitio }), texto }
 }

@@ -31,7 +31,30 @@ function db() {
   if (!cliente) cliente = createClient(process.env.SUPABASE_URL || URL_POR_DEFECTO, process.env.SUPABASE_SECRET_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
   return cliente
 }
-const numeroValido = (n) => /^EM-\d{6}-[A-Z0-9]{4}$/.test(String(n || ''))
+// Número corto correlativo (desde 10001) o el formato de los primeros pedidos de prueba (EM-AAMMDD-XXXX).
+const NUMERO = '(?:\\d{5,9}|EM-\\d{6}-[A-Z0-9]{4})'
+export const numeroValido = (n) => new RegExp(`^${NUMERO}$`).test(String(n || ''))
+
+/** Próximo número de pedido. Si la base no responde, null (y se usa el número con fecha). */
+export async function nuevoNumero() {
+  if (!disponible()) return null
+  try {
+    const { data, error } = await db().rpc('siguiente_numero_pedido')
+    return !error && numeroValido(data) ? String(data) : null
+  } catch {
+    return null
+  }
+}
+
+/** Todos los pedidos de un correo, del más nuevo al más viejo. */
+export async function deEmail(email) {
+  if (!disponible() || !email) return []
+  const { data } = await db().from('pedidos').select('*').ilike('comprador->>email', email.replace(/[%_\\]/g, '\\$&')).order('creado', { ascending: false }).limit(100)
+  return completar((data || []).filter((f) => String(f.comprador?.email || '').toLowerCase() === email))
+}
+
+/** Cliente de la base, para los códigos de acceso (servidor/acceso.js). */
+export const base = () => db()
 
 /** Fila de la base → objeto del sitio (mismos nombres que arma _pedido.js). */
 function aPedido(f, eventos = [], archivos = []) {
@@ -143,7 +166,7 @@ export async function quitarArchivo(numero, ruta) {
 
 /** Descarga un archivo. Con `numero`, solo si pertenece a ese pedido. */
 export async function leerArchivo(ruta, numero) {
-  if (!disponible() || !/^EM-\d{6}-[A-Z0-9]{4}\/(comprobante|factura)-\d+\.(jpg|png|webp|heic|pdf)$/.test(String(ruta))) return null
+  if (!disponible() || !new RegExp(`^${NUMERO}/(comprobante|factura)-\\d+\\.(jpg|png|webp|heic|pdf)$`).test(String(ruta))) return null
   if (numero && !String(ruta).startsWith(`${numero}/`)) return null
   const { data, error } = await db().storage.from(BUCKET).download(ruta)
   if (error || !data) return null

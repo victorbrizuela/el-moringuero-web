@@ -12,8 +12,9 @@
  */
 import { armarPedido } from '../pedido.js'
 import { sumarEnvio } from '../micorreo.js'
-import { guardar } from '../pedidos.js'
+import { guardar, nuevoNumero } from '../pedidos.js'
 import { cuerpoJson, json, noPermitido, sitio } from '../respuesta.js'
+import { llavePedido } from '../acceso.js'
 
 export default async function crearPago(request) {
   if (request.method === 'GET') return json({ disponible: Boolean(process.env.MP_ACCESS_TOKEN) })
@@ -22,9 +23,10 @@ export default async function crearPago(request) {
   if (!token) return json({ error: 'El pago con Mercado Pago todavía no está habilitado. Podés pagar por transferencia.' }, 503)
   const { pedido, error } = armarPedido({ ...(await cuerpoJson(request)), pago: 'mercadopago' })
   if (error) return json({ error }, 400)
+  pedido.numero = (await nuevoNumero()) || pedido.numero
   await sumarEnvio(pedido)
   const raiz = sitio(request)
-  const volver = (estado) => `${raiz}/pedido?estado=${estado}&numero=${pedido.numero}`
+  const volver = (estado) => `${raiz}/pedido?estado=${estado}&numero=${pedido.numero}&llave=${llavePedido(pedido.numero)}`
   const items = pedido.lineas.map((l) => ({ id: l.slug, title: l.nombre, quantity: l.cantidad, unit_price: l.precio, currency_id: 'ARS' }))
   if (pedido.envio) items.push({ id: 'envio', title: 'Envío a domicilio', quantity: 1, unit_price: pedido.envio, currency_id: 'ARS' })
   const preferencia = {
@@ -45,5 +47,5 @@ export default async function crearPago(request) {
   if (!r || !r.ok) return json({ error: 'No pudimos conectar con Mercado Pago. Probá de nuevo en unos minutos.' }, 502)
   const data = await r.json()
   await guardar(pedido, { estado: 'esperando-pago' })
-  return json({ url: data.init_point, numero: pedido.numero })
+  return json({ url: data.init_point, numero: pedido.numero, llave: llavePedido(pedido.numero) })
 }

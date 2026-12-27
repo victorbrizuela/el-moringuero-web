@@ -123,3 +123,7 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 
 ## Mercado Pago: Preferences y Orders
 - El cobro usa Checkout Pro con la API de Preferences (`/checkout/preferences`). Mercado Pago ya ofrece Checkout Pro con la API de Orders (`POST /v1/orders`, `type: online`, `processing_mode: manual`, devuelve `checkout_url`). En la documentación de Orders que revisé el 27/12/2026 no figura una fecha de baja de Preferences, así que se mantiene hasta probar la compra completa. Para pasar a Orders falta confirmar en la documentación cómo se cargan las direcciones de vuelta y el aviso de pago (webhook) de una orden.
+
+## Antes de vender de verdad
+- Volver los precios reales (`site.payment.testPrice = null`).
+- Reiniciar la numeración de pedidos para que el primer pedido real sea el 10001 (los de prueba consumen números): en Supabase, `select setval('public.pedido_numero', 10001, false);`.

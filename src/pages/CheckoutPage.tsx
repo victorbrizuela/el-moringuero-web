@@ -9,7 +9,6 @@ import { mercadoLibreLink } from '@/config/site'
 import { usePageTitle } from '@/lib/usePageTitle'
 import provincias from '@/data/provincias.json'
 import { shippingKey, quoteShipping, shippingAvailable } from '@/lib/shipping'
-import { recordarPedido } from '@/lib/pedidos'
 
 const campo = 'min-h-12 w-full rounded-[var(--radius-tile)] border border-linea bg-fondo px-4 text-[1rem] outline-none focus:border-tinta/60'
 
@@ -65,16 +64,14 @@ export function CheckoutPage() {
     setError(null)
     try {
       if (payment === 'mercadopago') {
-        const { url, numero } = await crearPago(lines, comprador, entrega)
-        recordarPedido(numero, comprador.email)
+        const { url } = await crearPago(lines, comprador, entrega)
         window.location.assign(url)
         return
       }
       const pedido = await crearPedido(lines, comprador, entrega)
       localStorage.setItem(PEDIDO_KEY, JSON.stringify(pedido))
-      recordarPedido(pedido.numero, comprador.email)
       // Primero se pasa a la página del pedido y después se vacía el carrito, así no se ve "Tu pedido está vacío".
-      navigate(`/pedido?estado=transferencia&numero=${pedido.numero}`)
+      navigate(`/pedido?estado=transferencia&numero=${pedido.numero}&llave=${pedido.llave}`)
       clear()
     } catch (err) {
       setError((err as Error).message)

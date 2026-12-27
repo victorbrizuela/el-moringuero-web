@@ -20,10 +20,11 @@ export function OrderPage() {
   const estado = params.get('estado') as keyof typeof textos | null
   // Sin estado no se llegó desde un pago: no hay nada que mostrar (y no se vacía el carrito).
   if (!estado || !(estado in textos)) return <Navigate to="/tienda" replace />
-  return <Pedido estado={estado} numero={params.get('numero') ?? ''} />
+  return <Pedido estado={estado} numero={params.get('numero') ?? ''} llave={params.get('llave') ?? ''} />
 }
 
-function Pedido({ estado, numero }: { estado: keyof typeof textos; numero: string }) {
+function Pedido({ estado, numero, llave }: { estado: keyof typeof textos; numero: string; llave: string }) {
+  const enlace = llave ? `/mis-pedidos?pedido=${numero}&llave=${llave}` : '/mis-pedidos'
   const t = textos[estado]
   usePageTitle(t.titulo)
   const { clear } = useCart()
@@ -63,7 +64,7 @@ function Pedido({ estado, numero }: { estado: keyof typeof textos; numero: strin
             <p className="rotulo">Paso 2 · Mandanos el comprobante</p>
             <p className="text-[0.95rem] text-suave">Subilo en Mis pedidos o mandalo por WhatsApp con el número {numero}.</p>
             <div className="flex flex-wrap gap-3">
-              <Link to={`/mis-pedidos?numero=${numero}`} className="btn btn-primario">Subir comprobante</Link>
+              <Link to={enlace} className="btn btn-primario">Subir comprobante</Link>
               <a href={whatsappLink(`Hola, les mando el comprobante del pedido ${numero}.\n\n${transferencia.resumen}`)} target="_blank" rel="noopener" className="btn btn-contorno"><Icon name="chat" />Por WhatsApp</a>
             </div>
           </div>
@@ -71,7 +72,7 @@ function Pedido({ estado, numero }: { estado: keyof typeof textos; numero: strin
       )}
       <div className="flex flex-wrap gap-3">
         {estado === 'rechazado' ? <Link to="/checkout" className="btn btn-oscuro">Volver al pago</Link> : <Link to="/tienda" className="btn btn-contorno">Seguir comprando</Link>}
-        {numero && estado !== 'rechazado' && <Link to={`/mis-pedidos?numero=${numero}`} className="btn btn-contorno">Ver mi pedido</Link>}
+        {numero && estado !== 'rechazado' && <Link to={enlace} className="btn btn-contorno">Ver mi pedido</Link>}
       </div>
     </section>
   )

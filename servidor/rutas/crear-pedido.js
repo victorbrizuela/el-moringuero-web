@@ -8,13 +8,15 @@ import { armarPedido } from '../pedido.js'
 import { enviar, resumen } from '../aviso.js'
 import { compradorTransferencia, vendedorPedido } from '../correos.js'
 import { importarEnvio, sumarEnvio } from '../micorreo.js'
-import { guardar } from '../pedidos.js'
+import { guardar, nuevoNumero } from '../pedidos.js'
 import { cuerpoJson, json, noPermitido, sitio } from '../respuesta.js'
+import { llavePedido } from '../acceso.js'
 
 export default async function crearPedido(request) {
   if (request.method !== 'POST') return noPermitido()
   const { pedido, error } = armarPedido({ ...(await cuerpoJson(request)), pago: 'transferencia' })
   if (error) return json({ error }, 400)
+  pedido.numero = (await nuevoNumero()) || pedido.numero
   await sumarEnvio(pedido)
   const cuenta = {
     alias: process.env.TRANSFERENCIA_ALIAS || '',
@@ -28,5 +30,5 @@ export default async function crearPedido(request) {
   const raiz = sitio(request)
   const avisado = await enviar(vendedorPedido(pedido, raiz, { enMiCorreo }))
   await enviar(compradorTransferencia(pedido, raiz), pedido.comprador.email)
-  return json({ numero: pedido.numero, total: pedido.total, cuenta: cuenta.alias || cuenta.cbu ? cuenta : null, resumen: resumen(pedido, false), avisado })
+  return json({ numero: pedido.numero, llave: llavePedido(pedido.numero), total: pedido.total, cuenta: cuenta.alias || cuenta.cbu ? cuenta : null, resumen: resumen(pedido, false), avisado })
 }
