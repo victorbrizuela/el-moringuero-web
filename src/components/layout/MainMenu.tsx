@@ -86,6 +86,9 @@ export function MainMenu({ onNavigate }: { onNavigate: () => void }) {
             </li>
           ))}
         </ul>
+        <Link to="/mis-pedidos" onClick={onNavigate} className="mt-4 flex min-h-12 items-center gap-2 border-t border-linea pt-4 font-bold">
+          <Icon name="box" className="size-5" />Mis pedidos
+        </Link>
         <Link to="/contacto#como-pagar" onClick={onNavigate} className="mt-6 grid w-fit grid-cols-[auto_auto] overflow-hidden rounded-lg border border-tinta text-[0.9rem] leading-tight">
           <span className="px-4 py-2.5 font-bold">Pagando por<br />transferencia</span>
           <span className="grid place-items-center bg-lima-suave px-3 font-serif text-[1.05rem]">5 %<br />off</span>

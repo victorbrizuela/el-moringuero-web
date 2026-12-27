@@ -58,7 +58,11 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center justify-end">
+          <div className="flex items-center justify-end gap-1 lg:gap-3">
+            <Link to="/mis-pedidos" className="grid size-11 place-items-center lg:flex lg:w-auto lg:gap-2 lg:px-1" aria-label="Mis pedidos" title="Mis pedidos">
+              <Icon name="box" className="size-6" />
+              <span className="hidden text-[0.85rem] font-bold whitespace-nowrap xl:inline">Mis pedidos</span>
+            </Link>
             <button onClick={open} className="relative -mr-2 grid size-11 place-items-center" aria-label={`Tu pedido, ${count} productos`}>
               <Icon name="basket" className="size-7" />
               {count > 0 && <span key={count} className="absolute top-0.5 right-0 grid size-5 animate-[latido_.45s_ease-out] place-items-center rounded-full bg-lima text-[0.7rem] font-bold text-verde-oscuro">{count}</span>}

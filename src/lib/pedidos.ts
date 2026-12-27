@@ -70,3 +70,16 @@ export async function abrirArchivo(pedir: () => Promise<Response>): Promise<bool
 export const nombreArchivo = (a: Archivo, tipo: string) => a.nombre || tipo
 
 export const fecha = (iso: string) => new Date(iso).toLocaleString('es-AR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+
+/** Pedidos hechos desde este dispositivo, para entrar a Mis pedidos con un toque. Queda solo en el navegador del cliente. */
+export interface PedidoRecordado { numero: string; email: string; fecha: string }
+const RECORDADOS = 'el-moringuero:mis-pedidos'
+
+export function pedidosRecordados(): PedidoRecordado[] {
+  try { return JSON.parse(localStorage.getItem(RECORDADOS) ?? '[]') } catch { return [] }
+}
+
+export function recordarPedido(numero: string, email: string) {
+  const otros = pedidosRecordados().filter((p) => p.numero !== numero)
+  localStorage.setItem(RECORDADOS, JSON.stringify([{ numero, email, fecha: new Date().toISOString() }, ...otros].slice(0, 10)))
+}

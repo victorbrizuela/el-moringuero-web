@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { formatPrice } from '@/lib/format'
-import { abrirArchivo, buscarPedido, descargarArchivo, fecha, nombreArchivo, seguimientoDisponible, subirComprobante, type PedidoComprador } from '@/lib/pedidos'
+import { abrirArchivo, buscarPedido, descargarArchivo, fecha, nombreArchivo, pedidosRecordados, recordarPedido, seguimientoDisponible, subirComprobante, type PedidoComprador } from '@/lib/pedidos'
 import { whatsappLink } from '@/lib/whatsapp'
 import { Icon } from '@/components/ui/Icon'
 import { usePageTitle } from '@/lib/usePageTitle'
@@ -19,21 +19,27 @@ export function MyOrdersPage() {
   const [subiendo, setSubiendo] = useState(false)
   const [aviso, setAviso] = useState('')
   const [activo, setActivo] = useState<boolean | null>(null)
+  const [recordados, setRecordados] = useState(pedidosRecordados)
+  const numeroUrl = (params.get('numero') ?? '').toUpperCase()
+  const emailGuardado = recordados.find((r) => r.numero === numeroUrl)?.email ?? recordados[0]?.email ?? ''
   useEffect(() => { seguimientoDisponible().then(setActivo) }, [])
 
-  async function buscar(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const f = new FormData(e.currentTarget)
-    const numero = String(f.get('numero') ?? '').trim().toUpperCase()
-    const correo = String(f.get('email') ?? '').trim()
+  async function abrir(numero: string, correo: string) {
     setCargando(true); setError(''); setAviso('')
     try {
       setPedido(await buscarPedido(numero, correo))
       setEmail(correo)
+      recordarPedido(numero, correo); setRecordados(pedidosRecordados())
     } catch (err) {
       setError((err as Error).message)
     }
     setCargando(false)
+  }
+
+  function buscar(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const f = new FormData(e.currentTarget)
+    abrir(String(f.get('numero') ?? '').trim().toUpperCase(), String(f.get('email') ?? '').trim())
   }
 
   async function ver(ruta: string) {
@@ -57,7 +63,7 @@ export function MyOrdersPage() {
     <section className="seccion contenedor grid max-w-2xl gap-8">
       <div className="grid gap-3">
         <h1 className="titulo-lg">Mis pedidos</h1>
-        <p className="text-suave">Ingresá el número de pedido y el correo con el que compraste.</p>
+        <p className="text-suave">Ingresá el número de pedido y el correo con el que compraste. El número está en el correo que te mandamos al comprar.</p>
       </div>
 
       {activo === false && (
@@ -72,10 +78,26 @@ export function MyOrdersPage() {
           <input name="numero" required defaultValue={params.get('numero') ?? ''} placeholder="EM-261227-AB12" autoCapitalize="characters" className={campo} />
         </label>
         <label className="grid gap-1.5 text-[0.9rem] font-bold">Correo
-          <input name="email" type="email" required autoComplete="email" className={campo} />
+          <input name="email" type="email" required autoComplete="email" defaultValue={emailGuardado} className={campo} />
         </label>
         <button type="submit" disabled={cargando} className="btn btn-primario disabled:opacity-60">{cargando ? 'Buscando' : 'Ver pedido'}</button>
       </form>}
+
+      {activo && recordados.length > 0 && !pedido && (
+        <div className="grid gap-3">
+          <p className="rotulo">Tus compras en este dispositivo</p>
+          <ul className="grid gap-2">
+            {recordados.map((r) => (
+              <li key={r.numero}>
+                <button type="button" disabled={cargando} onClick={() => abrir(r.numero, r.email)} className="flex w-full items-center justify-between gap-3 rounded-[var(--radius-tile)] bg-arena px-5 py-3.5 text-left transition-colors hover:bg-lima-suave disabled:opacity-60">
+                  <span><span className="font-bold">{r.numero}</span> <span className="text-suave">· {fecha(r.fecha)}</span></span>
+                  <Icon name="right" className="size-4" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {error && <p role="alert" className="rounded-[var(--radius-tile)] bg-[#f6e3dc] px-5 py-3 text-[0.95rem]">{error}</p>}
 
