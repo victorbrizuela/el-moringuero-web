@@ -43,7 +43,7 @@ export function ShopPage() {
       <PageHeader
         kicker="Tienda"
         title={heading ? heading.name : 'Todos los productos'}
-        image={activeNeed ? undefined : activeLine ? { src: activeLine.image, alt: activeLine.name } : { src: 'img/editorial/hojas-sol.webp', alt: 'Hojas de moringa al sol' }}
+        image={activeNeed ? undefined : activeLine ? { src: activeLine.image, alt: activeLine.name } : { src: 'img/editorial/potes-linea.webp', alt: 'Potes de El Moringuero en fila' }}
       >
         {heading ? heading.description : 'Suplementos con la moringa de nuestro campo, y otras fórmulas con plantas y hongos.'}
         {activeLine?.id === 'hongos' && !activeNeed && (

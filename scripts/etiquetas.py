@@ -6,8 +6,8 @@ Uso:
 - Potes (reishi, melena de león, yacón): toma el pote de Moringa con magnesio ya igualado y
   le pinta encima el frente de la etiqueta con el color y el nombre de cada producto, con la
   misma curvatura de luz del frasco. Se ven como el resto de la línea.
-- Tinturas: dibuja un frasco gotero de vidrio ámbar con la etiqueta de la línea de tinturas,
-  una franja de color arriba con el sello de El Moringuero, como en los potes.
+- Tinturas: el mismo pote, con tapa verde como los de moringa y la etiqueta de la línea de
+  tinturas (franja del color de cada planta).
 Deja PNG en fotos-originales/productos; después scripts/fotos-producto.py los lleva al formato del sitio.
 """
 from pathlib import Path
@@ -49,7 +49,20 @@ def sombra_cilindro(base: np.ndarray) -> np.ndarray:
     return np.convolve(f, np.ones(15) / 15, mode="same")
 
 
-def pote(nombre, color, linea1, linea2, descripcion):
+TAPA_HASTA = 292  # filas de la tapa en el PNG de base
+
+
+def teñir_tapa(arr: np.ndarray, rgb) -> np.ndarray:
+    """Cambia el color de la tapa conservando sus luces y sombras."""
+    t = arr[:TAPA_HASTA, :, :3]
+    lum = t.mean(2, keepdims=True)
+    ref = np.percentile(lum[arr[:TAPA_HASTA, :, 3] > 200], 60)
+    arr = arr.copy()
+    arr[:TAPA_HASTA, :, :3] = np.clip(np.array(rgb)[None, None, :] * (lum / ref), 0, 255)
+    return arr
+
+
+def pote(nombre, color, linea1, linea2, descripcion, tapa=None, tam2=104):
     base_img = Image.open(BASE).convert("RGBA")
     base = np.asarray(base_img).astype(np.float32)
     w, h = FX1 - FX0, FY1 - FY0
@@ -59,7 +72,7 @@ def pote(nombre, color, linea1, linea2, descripcion):
     sello = base_img.crop(SELLO)
     et.paste(sello, (SELLO[0] - FX0, SELLO[1] - FY0), sello)
     texto_ajustado(d, (w / 2, 262), linea1, LIGHT, 118, w - 40, fill=(255, 255, 255), anchor="mm")
-    texto_ajustado(d, (w / 2, 392), linea2, LIGHT, 104, w - 40, fill=(30, 28, 30), anchor="mm")
+    texto_ajustado(d, (w / 2, 392), linea2, LIGHT, tam2, w - 40, fill=(30, 28, 30), anchor="mm")
     f = ImageFont.truetype(REG, 26)
     palabras, lineas, actual = descripcion.split(), [], ""
     for p in palabras:
@@ -77,86 +90,33 @@ def pote(nombre, color, linea1, linea2, descripcion):
     out = base.copy()
     m = base[FY0:FY1, FX0:FX1, 3:] / 255
     out[FY0:FY1, FX0:FX1, :3] = arr * m + base[FY0:FY1, FX0:FX1, :3] * (1 - m)
+    if tapa:
+        out = teñir_tapa(out, tapa)
     Image.fromarray(out.astype(np.uint8), "RGBA").save(PRODUCTOS / f"{nombre}.png")
     print(nombre)
 
 
+# Las tinturas van en el mismo frasco que los potes de moringa: misma tapa verde y etiqueta de la
+# línea, con la franja del color de cada planta.
+VERDE_TAPA = (24, 92, 54)
 TINTURAS = [
-    ("tintura-moringa", "MORINGA", "", (94, 145, 48)),
-    ("tintura-te-verde", "TÉ VERDE", "", (78, 128, 74)),
-    ("tintura-jengibre", "JENGIBRE", "", (208, 160, 58)),
-    ("tintura-graviola", "GRAVIOLA", "", (112, 150, 92)),
-    ("tintura-moringa-graviola", "MORINGA", "+ GRAVIOLA", (94, 145, 48)),
-    ("tintura-te-verde-moringa", "TÉ VERDE", "+ MORINGA", (78, 128, 74)),
-    ("tintura-carqueja", "CARQUEJA", "", (132, 150, 70)),
-    ("tintura-frambuesa", "FRAMBUESA", "", (176, 52, 78)),
-    ("tintura-pasionaria-moringa", "PASIONARIA", "+ MORINGA", (120, 82, 150)),
+    ("tintura-moringa", "MORINGA", "moringa", (94, 145, 48)),
+    ("tintura-te-verde", "TÉ VERDE", "té verde", (78, 128, 74)),
+    ("tintura-jengibre", "JENGIBRE", "jengibre", (196, 146, 44)),
+    ("tintura-graviola", "GRAVIOLA", "graviola", (104, 140, 84)),
+    ("tintura-moringa-graviola", "MORINGA + GRAVIOLA", "moringa y graviola", (94, 145, 48)),
+    ("tintura-te-verde-moringa", "TÉ VERDE + MORINGA", "té verde y moringa", (78, 128, 74)),
+    ("tintura-carqueja", "CARQUEJA", "carqueja", (122, 140, 62)),
+    ("tintura-frambuesa", "FRAMBUESA", "frambuesa", (168, 48, 74)),
+    ("tintura-pasionaria-moringa", "PASIONARIA + MORINGA", "pasionaria y moringa", (112, 78, 142)),
 ]
-
-
-def gotero(nombre, linea1, linea2, color, sello: Image.Image):
-    S = 3  # se dibuja grande y se achica, para bordes suaves
-    W, H = 300 * S, 860 * S
-    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    cuerpo = Image.new("L", (W, H), 0)
-    dc = ImageDraw.Draw(cuerpo)
-    bx0, bx1, by0, by1 = 20 * S, 280 * S, 330 * S, 850 * S
-    dc.rounded_rectangle((bx0, by0, bx1, by1), radius=34 * S, fill=255)
-    dc.pieslice((bx0, by0 - 70 * S, bx1, by0 + 70 * S), 180, 360, fill=255)  # hombro
-    dc.rectangle((105 * S, 225 * S, 195 * S, by0), fill=255)  # cuello
-    # vidrio ámbar: oscuro en el centro, luz en los costados, como los potes editados
-    x = np.linspace(0, 1, W)
-    luz = 0.25 + 0.55 * np.exp(-((x - 0.2) / 0.07) ** 2) + 0.35 * np.exp(-((x - 0.82) / 0.06) ** 2)
-    ambar = np.array([118, 54, 18])
-    vidrio = (ambar[None, :] * luz[:, None]).clip(0, 255)
-    vidrio = np.repeat(vidrio[None, :, :], H, 0)
-    capa = np.dstack([vidrio, np.asarray(cuerpo)]).astype(np.uint8)
-    img.alpha_composite(Image.fromarray(capa, "RGBA"))
-    d = ImageDraw.Draw(img)
-    # tapa gotero: anillo estriado y pera de goma
-    d.rounded_rectangle((90 * S, 150 * S, 210 * S, 245 * S), radius=8 * S, fill=(22, 22, 22))
-    for i in range(14):
-        xx = 96 * S + i * 8 * S
-        d.line((xx, 156 * S, xx, 240 * S), fill=(48, 48, 48), width=2 * S)
-    d.rounded_rectangle((112 * S, 20 * S, 188 * S, 160 * S), radius=36 * S, fill=(30, 30, 30))
-    d.ellipse((122 * S, 30 * S, 140 * S, 110 * S), fill=(70, 70, 70))
-    # etiqueta
-    ex0, ex1, ey0, ey1 = bx0, bx1, 430 * S, 780 * S
-    et = Image.new("RGB", (ex1 - ex0, ey1 - ey0), (250, 247, 238))
-    de = ImageDraw.Draw(et)
-    banda = 120 * S
-    de.rectangle((0, 0, et.width, banda), fill=color)
-    sw = 130 * S
-    s = sello.resize((sw, round(sello.height * sw / sello.width)), Image.LANCZOS)
-    et.paste(s, ((et.width - sw) // 2, (banda - s.height) // 2), s)
-    texto_ajustado(de, (et.width / 2, banda + 34 * S), "TINTURA MADRE", MED, 17 * S, et.width - 30 * S, fill=(90, 86, 80), anchor="mm")
-    texto_ajustado(de, (et.width / 2, banda + 92 * S), linea1, LIGHT, 50 * S, et.width - 26 * S, fill=(30, 28, 30), anchor="mm")
-    if linea2:
-        texto_ajustado(de, (et.width / 2, banda + 148 * S), linea2, LIGHT, 34 * S, et.width - 26 * S, fill=tuple(int(c * 0.8) for c in color), anchor="mm")
-    de.line((20 * S, et.height - 50 * S, et.width - 20 * S, et.height - 50 * S), fill=color, width=2 * S)
-    texto_ajustado(de, (et.width / 2, et.height - 26 * S), "INDUSTRIA ARGENTINA", REG, 11 * S, et.width, fill=(90, 86, 80), anchor="mm")
-    xe = np.linspace(-1, 1, et.width)
-    curva = (0.62 + 0.38 * np.sqrt(1 - np.clip(xe, -0.999, 0.999) ** 2)) * (1 + 0.08 * np.exp(-((xe + 0.45) / 0.15) ** 2))
-    eta = (np.asarray(et).astype(np.float32) * curva[None, :, None]).clip(0, 255).astype(np.uint8)
-    img.paste(Image.fromarray(eta), (ex0, ey0), Image.fromarray(np.asarray(cuerpo)[ey0:ey1, ex0:ex1]))
-    # brillo vertical sobre el vidrio y la etiqueta
-    brillo = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(brillo).rounded_rectangle((52 * S, 360 * S, 66 * S, 820 * S), radius=7 * S, fill=70)
-    brillo = brillo.filter(ImageFilter.GaussianBlur(6 * S))
-    blanco = Image.new("RGBA", (W, H), (255, 255, 255, 0))
-    blanco.putalpha(Image.fromarray(np.minimum(np.asarray(brillo), np.asarray(img)[..., 3])))
-    img.alpha_composite(blanco)
-    img = img.resize((W // S, H // S), Image.LANCZOS)
-    img.save(PRODUCTOS / f"{nombre}-1.png")
-    print(nombre)
 
 
 def main() -> None:
     for p in POTES:
         pote(*p)
-    sello = Image.open(BASE).convert("RGBA").crop(SELLO)
-    for t in TINTURAS:
-        gotero(*t, sello)
+    for nombre, titulo, planta, color in TINTURAS:
+        pote(f"{nombre}-1", color, titulo, "TINTURA MADRE", f"Tintura madre de {planta}.", tapa=VERDE_TAPA, tam2=92)
 
 
 if __name__ == "__main__":

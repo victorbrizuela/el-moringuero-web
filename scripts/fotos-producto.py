@@ -8,7 +8,7 @@ Qué hace con cada foto:
      A las de fondo blanco se lo quita rellenando desde los bordes, así el blanco
      de las etiquetas no se toca.
   2. Recorta hasta el borde real del producto y lo escala con la misma regla para
-     todas: alto máximo 76 % del lienzo y ancho máximo 86 %. Un frasco solo queda
+     todas: alto máximo 76 % del lienzo y ancho máximo 92 %. Un frasco solo queda
      siempre del mismo alto y los packs, del mismo ancho.
   3. Lo apoya sobre una misma línea de piso (92 % del alto), centrado. Arriba queda aire para la etiqueta "Más elegido".
   3b. Borra el aura clara de algunos recortes y el reflejo que traen pegado debajo del frasco.
@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 LADO = 1200
 ALTO_MAX = 0.76
-ANCHO_MAX = 0.86
+ANCHO_MAX = 0.92
 PISO = 0.92
 CHICA = 600
 CASI_BLANCO = 30  # distancia al blanco puro para considerar un pixel como fondo
@@ -141,6 +141,10 @@ def preparar(origen: Path, destino: Path):
 
     x = (LADO - producto.width) // 2
     y = round(LADO * PISO) - producto.height
+    if producto.height < LADO * ALTO_MAX - 2:
+        # Los que se achican para entrar a lo ancho (packs de 3) no se apoyan abajo: van centrados
+        # a la misma altura que un pote solo, así no quedan hundidos.
+        y = round(LADO * (PISO - ALTO_MAX / 2) - producto.height / 2)
     lienzo = sombra(producto.getchannel("A"), (x, y, x + producto.width, y + producto.height))
     lienzo.alpha_composite(producto, (x, y))
 
