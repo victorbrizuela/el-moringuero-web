@@ -129,9 +129,9 @@ export function MyOrdersPage() {
                 <li key={p.numero}>
                   <button type="button" onClick={() => setAbierto({ pedido: p, acceso: { numero: p.numero, sesion: sesion.sesion } })} className="grid w-full grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 rounded-[var(--radius-tile)] bg-arena px-5 py-4 text-left transition-colors hover:bg-lima-suave">
                     <span><span className="font-bold">Pedido {p.numero}</span> <span className="text-suave">· {fecha(p.creado)}</span></span>
-                    <span className="cifra font-bold">{formatPrice(p.total)}</span>
+                    <span className="cifra justify-self-end font-bold">{formatPrice(p.total)}</span>
                     <span className="text-[0.9rem] text-suave">{p.lineas.map((l) => `${l.cantidad} x ${l.nombre}`).join(' · ')}</span>
-                    <span className="pastilla bg-lima-suave text-[0.8rem]">{p.estadoTexto}</span>
+                    <span className="pastilla justify-self-end bg-lima-suave text-[0.8rem]">{p.estadoTexto}</span>
                   </button>
                 </li>
               ))}
