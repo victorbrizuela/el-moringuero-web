@@ -54,12 +54,12 @@ ELEMENTOS = Path("fotos-originales/elementos")
 TALLOS = {
     "rama-moringa": ((0.09, 0.80), -42),
     "hojas-te": ((0.36, 0.95), -68),
-    "rosella": ((0.50, 0.97), -90),
+    "rosella": ((0.82, 0.99), -105),  # foto de Victor (fotos-originales/stock/rosella-victor.png)
 }
 MANUALES = {
-    "hibiscus-1": [("rosella", 0.36, -150, 0.62, -0.05), ("rosella:espejo", 0.62, 200, 0.46, -0.05),
-                   ("hojas-te", 0.30, -38, 0.42, 0.06), ("hojas-te:espejo", 0.78, 205, 0.30, -0.06),
-                   ("hexagono-zn", 0.74, 0, 0.24, 0.36)],
+    "hibiscus-1": [("rosella", 0.50, -132, 0.74, -0.04), ("rosella:espejo", 0.52, -48, 0.56, 0.04),
+                   ("hojas-te", 0.80, 12, 0.30, 0.08), ("hojas-te:espejo", 0.84, 196, 0.26, -0.08),
+                   ("hexagono-zn", 0.66, 0, 0.22, 0.40)],
     "moringa-magnesio-1": [("rama-moringa", 0.40, -42, 0.68, 0.06), ("hexagono-mg", 0.48, 0, 0.34, -0.40), ("hexagono-mg", 0.80, 0, 0.18, -0.31)],
     "citrato-magnesio-1": [("hexagono-mg-celeste", 0.45, 0, 0.34, -0.38), ("hexagono-mg-celeste", 0.70, 0, 0.22, 0.37), ("hexagono-mg-celeste", 0.30, 0, 0.14, 0.33)],
     "polvo-40g-1": [("rama-moringa", 0.34, -40, 0.66, 0.06), ("rama-moringa:espejo", 0.58, -150, 0.52, -0.06)],
