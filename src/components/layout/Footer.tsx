@@ -37,7 +37,7 @@ export function Footer() {
             <Link to="/contacto#preguntas">Preguntas frecuentes</Link>
           </FooterColumn>
           <FooterColumn title="El Moringuero">
-            <Link to="/nosotros">Nuestro campo</Link>
+            <Link to="/nosotros">Nuestra historia</Link>
             <Link to="/contacto#como-pagar">Cómo pagar</Link>
             <Link to="/contacto">Dónde comprar</Link>
             <Link to="/contacto#por-cantidad">Venta por kilo</Link>

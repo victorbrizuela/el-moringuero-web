@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 // @ts-expect-error: función de Vercel en JavaScript
 import { armarPedido } from '../../api/_pedido.js'
 // @ts-expect-error: función de Vercel en JavaScript
-import { importarEnvio } from '../../api/_micorreo.js'
+import { importarEnvio, sumarEnvio } from '../../api/_micorreo.js'
 import { catalog, isPurchasable } from '@/lib/catalog'
 
 const comprador = { nombre: 'Ana Pérez', email: 'ana@example.com', telefono: '3764 123456' }
@@ -84,5 +84,15 @@ describe('carga del envío en MiCorreo', () => {
     const slug = catalog.find(isPurchasable)!.slug
     const { pedido } = armarPedido({ items: [{ slug, cantidad: 1 }], comprador, entrega: { tipo: 'retiro' } })
     expect(await importarEnvio(pedido)).toBe(false)
+  })
+
+  it('suma al total el envío a domicilio que cotiza MiCorreo', async () => {
+    for (const [k, v] of Object.entries({ CORREO_USUARIO: 'u', CORREO_CLAVE: 'c', CORREO_CUSTOMER_ID: '1', CORREO_CP_ORIGEN: '3300', CORREO_PESO_POR_UNIDAD: '200', CORREO_CAJA: '10,15,20' })) vi.stubEnv(k, v)
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => ({ ok: true, json: async () => (url.endsWith('/token') ? { token: 't' } : { rates: [{ deliveredType: 'D', price: '5999.5' }, { deliveredType: 'S', price: '4000' }] }) })))
+    const slug = catalog.find(isPurchasable)!.slug
+    const { pedido } = armarPedido({ items: [{ slug, cantidad: 1 }], comprador, entrega })
+    await sumarEnvio(pedido)
+    expect(pedido.envio).toBe(6000)
+    expect(pedido.total).toBe(pedido.subtotal + 6000)
   })
 })

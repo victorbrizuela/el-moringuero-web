@@ -10,6 +10,7 @@
  * POST { items: [{ slug, cantidad }], comprador, entrega, pago: "mercadopago" } → { url }
  */
 import { armarPedido, sinCache } from './_pedido.js'
+import { sumarEnvio } from './_micorreo.js'
 
 export default async function handler(req, res) {
   sinCache(res)
@@ -31,6 +32,7 @@ export default async function handler(req, res) {
     res.status(400).json({ error })
     return
   }
+  await sumarEnvio(pedido)
   const sitio = (process.env.SITE_URL || `https://${req.headers.host}`).replace(/\/$/, '')
   const volver = (estado) => `${sitio}/pedido?estado=${estado}&numero=${pedido.numero}`
   const items = pedido.lineas.map((l) => ({ id: l.slug, title: l.nombre, quantity: l.cantidad, unit_price: l.precio, currency_id: 'ARS' }))

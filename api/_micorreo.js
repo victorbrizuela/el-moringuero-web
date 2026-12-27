@@ -55,6 +55,49 @@ export function gramosDelPedido(pedido, c) {
   return Math.min(25000, Math.max(1, potes * c.pesoUnidad))
 }
 
+/** Cotiza con MiCorreo. Devuelve { domicilio, sucursal } en pesos (null si no hay tarifa) o null si no se pudo. */
+export async function cotizar(cp, gramos) {
+  const c = config()
+  if (!c.completa) return null
+  const [alto, ancho, largo] = c.caja
+  try {
+    const t = await pedirToken(c)
+    const r = await fetch(`${BASE}/rates`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${t}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customerId: c.customerId,
+        postalCodeOrigin: c.cpOrigen,
+        postalCodeDestination: cp,
+        dimensions: { weight: Math.min(25000, Math.max(1, gramos)), height: alto, width: ancho, length: largo },
+      }),
+    })
+    if (!r.ok) return null
+    const data = await r.json()
+    const rates = Array.isArray(data.rates) ? data.rates : []
+    const precio = (tipo) => {
+      const p = rates.filter((x) => x.deliveredType === tipo).map((x) => Number(x.price)).filter((n) => n > 0)
+      return p.length ? Math.ceil(Math.min(...p)) : null
+    }
+    return { domicilio: precio('D'), sucursal: precio('S') }
+  } catch {
+    return null
+  }
+}
+
+/** Pone en el pedido el costo del envío a domicilio cotizado con MiCorreo, o ENVIO_PRECIO si no hay cotización. */
+export async function sumarEnvio(pedido) {
+  if (pedido.entrega.tipo !== 'envio') return pedido
+  const c = config()
+  const cp = pedido.entrega.cp.replace(/\D/g, '').slice(0, 4)
+  const tarifa = c.completa ? (await cotizar(cp, gramosDelPedido(pedido, c)))?.domicilio : null
+  if (tarifa) {
+    pedido.envio = tarifa
+    pedido.total = pedido.subtotal - pedido.descuento + tarifa
+  }
+  return pedido
+}
+
 /**
  * Carga el envío del pedido en MiCorreo. Devuelve true si quedó cargado.
  * Nunca tira error: si falla, el pedido sigue su curso y el envío se carga a mano.
@@ -79,8 +122,8 @@ export async function importarEnvio(pedido) {
           address: {
             streetName: e.calle,
             streetNumber: e.numero,
-            floor: e.piso || undefined,
-            apartment: e.depto || undefined,
+            floor: e.piso ? e.piso.slice(0, 3) : undefined,
+            apartment: e.depto ? e.depto.slice(0, 3) : undefined,
             city: e.ciudad,
             provinceCode: e.provincia,
             postalCode: e.cp,
@@ -93,7 +136,10 @@ export async function importarEnvio(pedido) {
         },
       }),
     })
-    return r.ok
+    if (r.ok) return true
+    // Mercado Pago puede avisar dos veces el mismo pago: si MiCorreo ya tiene la orden, está cargada.
+    const error = await r.json().catch(() => ({}))
+    return /ya fue importada/i.test(String(error.message || ''))
   } catch {
     return false
   }

@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '@/state/cart'
 import { formatPrice } from '@/lib/format'
@@ -8,6 +8,7 @@ import { ProductImage } from '@/components/ui/ProductImage'
 import { mercadoLibreLink } from '@/config/site'
 import { usePageTitle } from '@/lib/usePageTitle'
 import provincias from '@/data/provincias.json'
+import { packageUnits, quoteShipping, shippingAvailable } from '@/lib/shipping'
 
 const campo = 'min-h-12 w-full rounded-[var(--radius-tile)] border border-linea bg-fondo px-4 text-[1rem] outline-none focus:border-tinta/60'
 
@@ -22,6 +23,27 @@ export function CheckoutPage() {
   const [tipo, setTipo] = useState<Entrega['tipo']>('envio')
   const [enviando, setEnviando] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Costo del envío a domicilio cotizado con Correo Argentino. El servidor lo vuelve a calcular al cobrar.
+  const [cotizador, setCotizador] = useState(false)
+  const [envio, setEnvio] = useState<{ cp: string; precio: number | null; error?: string } | null>(null)
+  const unidades = packageUnits(lines)
+  useEffect(() => {
+    let vivo = true
+    shippingAvailable().then((ok) => vivo && setCotizador(ok))
+    return () => {
+      vivo = false
+    }
+  }, [])
+  useEffect(() => setEnvio(null), [unidades])
+
+  async function cotizarCp(valor: string) {
+    const cp = valor.replace(/\D/g, '').slice(0, 4)
+    if (!cotizador || cp.length !== 4 || envio?.cp === cp) return
+    setEnvio({ cp, precio: null })
+    const r = await quoteShipping(cp, unidades)
+    setEnvio(typeof r === 'string' ? { cp, precio: null, error: r } : { cp, precio: r.domicilio, error: r.domicilio === null ? 'Sin tarifa a domicilio para ese código postal.' : undefined })
+  }
+  const costoEnvio = tipo === 'envio' && envio?.precio ? envio.precio : 0
 
   if (!lines.length) {
     return (
@@ -99,7 +121,7 @@ export function CheckoutPage() {
                       {Object.entries(provincias).sort((a, b) => a[1].localeCompare(b[1], 'es')).map(([codigo, nombre]) => <option key={codigo} value={codigo}>{nombre}</option>)}
                     </select>
                   </Campo>
-                  <Campo label="Código postal"><input name="cp" required autoComplete="postal-code" inputMode="numeric" pattern="[A-Za-z]?[0-9]{4}[A-Za-z]{0,3}" maxLength={8} className={campo} /></Campo>
+                  <Campo label="Código postal"><input name="cp" required autoComplete="postal-code" inputMode="numeric" onBlur={(e) => cotizarCp(e.currentTarget.value)} onChange={(e) => e.currentTarget.value.replace(/\D/g, '').length === 4 && cotizarCp(e.currentTarget.value)} pattern="[A-Za-z]?[0-9]{4}[A-Za-z]{0,3}" maxLength={8} className={campo} /></Campo>
                 </div>
               </div>
             )}
@@ -135,8 +157,13 @@ export function CheckoutPage() {
           </ul>
           <dl className="grid gap-1 border-t border-linea pt-4">
             {totalToPay !== total && <div className="flex justify-between text-suave"><dt>Subtotal</dt><dd className="cifra"><s>{formatPrice(total)}</s></dd></div>}
-            <div className="flex items-baseline justify-between"><dt className="font-bold">Total</dt><dd className="cifra font-serif text-3xl">{formatPrice(totalToPay)}</dd></div>
-            {tipo === 'envio' && <dd className="text-[0.85rem] text-suave">El envío se suma según el destino.</dd>}
+            {costoEnvio > 0 && <div className="flex justify-between text-suave"><dt>Envío por Correo Argentino</dt><dd className="cifra">{formatPrice(costoEnvio)}</dd></div>}
+            <div className="flex items-baseline justify-between"><dt className="font-bold">Total</dt><dd className="cifra font-serif text-3xl">{formatPrice(totalToPay + costoEnvio)}</dd></div>
+            {tipo === 'envio' && !costoEnvio && (
+              <dd className="text-[0.85rem] text-suave">
+                {envio && !envio.error && envio.precio === null ? 'Calculando el envío…' : cotizador ? 'Ingresá tu código postal para ver el costo del envío.' : 'El envío se suma según el destino.'}
+              </dd>
+            )}
           </dl>
           <a href={mercadoLibreLink} target="_blank" rel="noopener" className="enlace text-[0.9rem]">También podés comprar en Mercado Libre</a>
         </aside>

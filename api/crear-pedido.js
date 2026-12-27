@@ -6,7 +6,7 @@
  */
 import { armarPedido, sinCache } from './_pedido.js'
 import { avisar, resumen } from './_aviso.js'
-import { importarEnvio } from './_micorreo.js'
+import { importarEnvio, sumarEnvio } from './_micorreo.js'
 
 export default async function handler(req, res) {
   sinCache(res)
@@ -19,6 +19,7 @@ export default async function handler(req, res) {
     res.status(400).json({ error })
     return
   }
+  await sumarEnvio(pedido)
   const cuenta = {
     alias: process.env.TRANSFERENCIA_ALIAS || '',
     cbu: process.env.TRANSFERENCIA_CBU || '',

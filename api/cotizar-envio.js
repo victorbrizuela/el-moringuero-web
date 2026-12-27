@@ -15,7 +15,7 @@
  * POST { cp: "3300", unidades: 3, gramos?: 450 } → { domicilio, sucursal } en pesos, o un error.
  */
 
-import { BASE, config, pedirToken } from './_micorreo.js'
+import { config, cotizar } from './_micorreo.js'
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
@@ -47,35 +47,13 @@ export default async function handler(req, res) {
     return
   }
   const gramosPedido = parseInt(body.gramos, 10)
-  const gramos = Math.min(25000, Math.max(1, gramosPedido > 0 ? gramosPedido : unidades * c.pesoUnidad))
-  const [alto, ancho, largo] = c.caja
-
-  try {
-    const t = await pedirToken(c)
-    const r = await fetch(`${BASE}/rates`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${t}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        customerId: c.customerId,
-        postalCodeOrigin: c.cpOrigen,
-        postalCodeDestination: cp,
-        dimensions: { weight: gramos, height: alto, width: ancho, length: largo },
-      }),
-    })
-    if (!r.ok) {
-      res.status(502).json({ error: 'Correo Argentino no respondió la cotización' })
-      return
-    }
-    const data = await r.json()
-    const rates = Array.isArray(data.rates) ? data.rates : []
-    const precio = (tipo) => {
-      const p = rates.filter((x) => x.deliveredType === tipo).map((x) => Number(x.price)).filter((n) => n > 0)
-      return p.length ? Math.min(...p) : null
-    }
-    res.status(200).json({ domicilio: precio('D'), sucursal: precio('S') })
-  } catch {
+  const gramos = gramosPedido > 0 ? gramosPedido : unidades * c.pesoUnidad
+  const tarifa = await cotizar(cp, gramos)
+  if (!tarifa) {
     res.status(502).json({ error: 'No se pudo consultar a Correo Argentino' })
+    return
   }
+  res.status(200).json(tarifa)
 }
 
 function safeJson(s) {
