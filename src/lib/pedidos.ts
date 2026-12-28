@@ -65,13 +65,17 @@ export function sesionGuardada(): { sesion: string; email: string } | null {
 }
 export const guardarSesion = (s: { sesion: string; email: string } | null) => (s ? localStorage.setItem(SESION, JSON.stringify(s)) : localStorage.removeItem(SESION))
 
-export async function subirFactura(clave: string, numero: string, original: File) {
+export async function subirFactura(sesion: string, numero: string, original: File) {
   const archivo = await limpiarArchivo(original)
-  return fetch('/api/panel', { method: 'PUT', headers: { 'Content-Type': archivo.type, 'x-clave': clave, 'x-numero': numero }, body: archivo })
+  return fetch('/api/panel', { method: 'PUT', headers: { 'Content-Type': archivo.type, 'x-sesion': sesion, 'x-numero': numero }, body: archivo })
 }
 
-export const panel = (clave: string, datos: Record<string, string> = {}) =>
-  fetch('/api/panel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ clave, ...datos }) })
+/** Entrada al panel: con la clave sola pide el código al correo de pedidos; con clave y código devuelve la sesión. */
+export const entrarPanel = (clave: string, codigo?: string) =>
+  fetch('/api/panel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(codigo ? { clave, codigo } : { clave }) })
+
+export const panel = (sesion: string, datos: Record<string, string> = {}) =>
+  fetch('/api/panel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sesion, ...datos }) })
 
 /**
  * Abre un archivo del pedido en una pestaña nueva. La pestaña se abre en el mismo clic

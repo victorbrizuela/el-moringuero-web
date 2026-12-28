@@ -1,8 +1,9 @@
 // Genera public/sitemap.xml con las páginas y las fichas de producto.
-// Corre antes de cada build (ver package.json). La dirección base sale de SITE_URL o del dominio de Vercel.
+// Corre antes de cada build (ver package.json). La dirección base sale de direccion.json.
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const base = (process.env.SITE_URL || 'https://el-moringuero-web.vercel.app').replace(/\/$/, '')
+// La dirección pública sale de direccion.json (una sola para todo el sitio).
+const base = JSON.parse(readFileSync(new URL('../direccion.json', import.meta.url), 'utf8')).sitio.replace(/\/$/, '')
 const productos = JSON.parse(readFileSync(new URL('./.catalogo.json', import.meta.url), 'utf8')).map((p) => p.slug)
 const rutas = ['/', '/tienda', '/moringa', '/ingredientes', '/recetas', '/nosotros', '/contacto', '/arrepentimiento', '/privacidad', ...productos.map((s) => `/producto/${s}`)]
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

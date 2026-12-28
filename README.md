@@ -108,6 +108,7 @@ El sitio se publica solo con cada cambio en `main`, en tres lugares:
 
 - **Cloudflare Pages (principal):** proyecto `el-moringuero`, en https://el-moringuero.pages.dev y, cuando nic.ar delegue el dominio a los servidores de Cloudflare, en elmoringuero.com.ar. Corre `npm run build`, publica `dist/` y las rutas `/api/*` con `functions/api/[[ruta]].js`. Compatibilidad `nodejs_compat`. La rama `prueba-pagos` arma una vista previa aparte, para probar Mercado Pago con el token de prueba.
 - **Vercel (respaldo):** https://el-moringuero-web.vercel.app, con `vercel.json` y las funciones de `api/`.
+- **Dirección pública:** `direccion.json` (imagen para compartir, dirección canónica, sitemap y robots.txt). Con dominio propio se cambia ahí y nada más.
 - **GitHub Pages:** https://victorbrizuela.github.io/el-moringuero-web/, con rutas con # (`npm run build:pages`) y sin funciones.
 
 ### Servidor
@@ -122,13 +123,13 @@ La lógica del servidor está una sola vez, en `servidor/`. Cada ruta de `servid
 | `/api/datos-transferencia` | Alias, CBU, titular y banco. |
 | `/api/cotizar-envio` | Cotiza con la API MiCorreo de Correo Argentino ([documentación](https://www.correoargentino.com.ar/MiCorreo/public/img/pag/apiMiCorreo.pdf)). |
 | `/api/mi-pedido` | Mis pedidos: estado, comprobante y factura. |
-| `/api/panel` | Panel del vendedor, con la clave `PANEL_CLAVE`. |
+| `/api/panel` | Panel del vendedor: clave `PANEL_CLAVE` y un código que llega a `PEDIDOS_EMAIL`; la sesión dura 12 horas. |
 
 Los pedidos se guardan en Supabase (proyecto `el-moringuero`, aparte de Marcha), con acceso solo desde el servidor. Variables: ver `servidor/*.js` y `PENDIENTES.md`.
 
 ### Páginas por archivo
 
-`scripts/meta-por-pagina.mjs` deja después del build un `dist/<ruta>.html` por página y por producto, con su título, descripción e imagen, para que al compartir un link se vea la página correcta. Las páginas que arma el navegador (checkout, pedido, Mis pedidos, panel) tienen su archivo con `noindex`. `public/_headers` pone las cabeceras de seguridad y la caché larga en Cloudflare; en Vercel lo hace `vercel.json`.
+`scripts/meta-por-pagina.mjs` deja después del build un `dist/<ruta>.html` por página y por producto, con su título, descripción e imagen, para que al compartir un link se vea la página correcta. Las páginas que arma el navegador (checkout, pedido, Mis pedidos, panel) tienen su archivo con `noindex`. `public/_headers` pone las cabeceras de seguridad (incluida la política de contenido, CSP) y la caché larga en Cloudflare; en Vercel lo hace `vercel.json`.
 
 Más adelante, las opiniones de Mercado Libre van del mismo modo, con sus claves en variables de entorno, nunca en el repositorio.
 

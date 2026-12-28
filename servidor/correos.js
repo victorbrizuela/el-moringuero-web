@@ -286,3 +286,17 @@ export function codigoAcceso(codigo, sitio) {
   const texto = `Tu código para entrar a Mis pedidos de El Moringuero es ${codigo}. Vence en 15 minutos. Si no lo pediste, no hace falta que hagas nada.`
   return { asunto: `${codigo} es tu código de El Moringuero`, html: marco({ preencabezado: `Tu código es ${codigo}.`, contenido, sitio }), texto }
 }
+
+/** Código para entrar al panel de pedidos (segundo paso, después de la clave). */
+export function codigoPanel(codigo, sitio) {
+  const contenido = `
+    ${rotulo('Panel de pedidos')}${espacio(10)}
+    ${titulo('Código para entrar al panel')}${espacio(14)}
+    ${parrafo('Alguien escribió la clave del panel. Para terminar de entrar, usá este código. Vence en 15 minutos.')}
+    ${espacio(22)}
+    <div style="font-family:${SERIF};font-size:40px;line-height:48px;letter-spacing:10px;color:${C.petroleo};text-align:center;">${esc(codigo)}</div>
+    ${espacio(22)}
+    ${parrafo('Si no fuiste vos, cambiá la clave del panel (PANEL_CLAVE).', `color:${C.suave};font-size:14px;`)}`
+  const texto = `Código para entrar al panel de pedidos de El Moringuero: ${codigo}. Vence en 15 minutos. Si no fuiste vos, cambiá la clave del panel (PANEL_CLAVE).`
+  return { asunto: `${codigo} es el código del panel de El Moringuero`, html: marco({ preencabezado: `Código del panel: ${codigo}.`, contenido, sitio }), texto }
+}

@@ -1,15 +1,22 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { formatPrice } from '@/lib/format'
-import { abrirArchivo, fecha, nombreArchivo, panel, subirFactura, type Archivo, type PedidoPanel } from '@/lib/pedidos'
+import { abrirArchivo, entrarPanel, fecha, nombreArchivo, panel, subirFactura, type Archivo, type PedidoPanel } from '@/lib/pedidos'
 import { usePageTitle } from '@/lib/usePageTitle'
 
 const campo = 'min-h-11 w-full rounded-[var(--radius-tile)] border border-linea bg-fondo px-3 text-[0.95rem] outline-none focus:border-tinta/60'
-const CLAVE = 'el-moringuero:panel'
+const SESION = 'el-moringuero:panel-sesion'
 
-/** Panel de pedidos para el vendedor. La clave se guarda solo en esta pestaña. */
+/**
+ * Panel de pedidos para el vendedor. Se entra con la clave y un código que llega al correo de pedidos.
+ * La sesión (12 horas) se guarda solo en esta pestaña; la clave no se guarda.
+ */
 export function PanelPage() {
   usePageTitle('Pedidos')
-  const [clave, setClave] = useState(() => sessionStorage.getItem(CLAVE) ?? '')
+  const [clave, setClaveTipeada] = useState('')
+  const [codigo, setCodigo] = useState('')
+  const [esperandoCodigo, setEsperandoCodigo] = useState(false)
+  const [enviando, setEnviando] = useState(false)
+  const [sesion, setSesion] = useState(() => sessionStorage.getItem(SESION) ?? '')
   const [pedidos, setPedidos] = useState<PedidoPanel[] | null>(null)
   const [estados, setEstados] = useState<Record<string, string>>({})
   const [error, setError] = useState('')
@@ -18,17 +25,43 @@ export function PanelPage() {
   const [avisos, setAvisos] = useState<Record<string, string>>({})
   const [subiendo, setSubiendo] = useState('')
 
-  async function cargar(c = clave) {
+  async function cargar(s = sesion) {
     setError('')
-    const r = await panel(c)
+    if (!s) return
+    const r = await panel(s)
     const d = await r.json().catch(() => ({}))
-    if (!r.ok) { setError(d.error || 'No pudimos cargar los pedidos.'); setPedidos(null); return }
-    sessionStorage.setItem(CLAVE, c)
+    if (!r.ok) {
+      setPedidos(null)
+      if (r.status === 401) { sessionStorage.removeItem(SESION); setSesion(''); setEsperandoCodigo(false) }
+      setError(d.error || 'No pudimos cargar los pedidos.')
+      return
+    }
     setEstados(d.estados); setPedidos(d.pedidos)
   }
 
+  async function entrar(e: FormEvent) {
+    e.preventDefault()
+    setError(''); setEnviando(true)
+    const r = await entrarPanel(clave, esperandoCodigo ? codigo : undefined).catch(() => null)
+    const d = await r?.json().catch(() => ({})) ?? {}
+    setEnviando(false)
+    if (!r?.ok) { setError(d.error || 'No pudimos entrar.'); return }
+    if (!esperandoCodigo) { setEsperandoCodigo(true); return }
+    sessionStorage.setItem(SESION, d.sesion)
+    setSesion(d.sesion); setClaveTipeada(''); setCodigo(''); setEsperandoCodigo(false)
+    cargar(d.sesion)
+  }
+
+  function salir() {
+    sessionStorage.removeItem(SESION)
+    setSesion(''); setPedidos(null)
+  }
+
+  // Con una sesión guardada en la pestaña, carga los pedidos al abrir.
+  useEffect(() => { if (sesion && !pedidos) cargar() }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
   async function cambiar(numero: string, datos: Record<string, string>) {
-    const r = await panel(clave, { numero, ...datos })
+    const r = await panel(sesion, { numero, ...datos })
     const d = await r.json().catch(() => ({}))
     if (!r.ok) { setError(d.error || 'No se pudo guardar.'); return }
     setPedidos((ps) => ps?.map((p) => (p.numero === numero ? d : p)) ?? null)
@@ -40,10 +73,10 @@ export function PanelPage() {
   async function factura(p: PedidoPanel, archivo: File | undefined, anterior?: Archivo) {
     if (!archivo) return
     setError(''); setSubiendo(p.numero); setAvisos((a) => ({ ...a, [p.numero]: '' }))
-    const r = await subirFactura(clave, p.numero, archivo)
+    const r = await subirFactura(sesion, p.numero, archivo)
     let d = await r.json().catch(() => ({}))
     if (r.ok && anterior) {
-      const q = await panel(clave, { numero: p.numero, quitar: anterior.ruta })
+      const q = await panel(sesion, { numero: p.numero, quitar: anterior.ruta })
       if (q.ok) d = await q.json()
     }
     setSubiendo('')
@@ -55,7 +88,7 @@ export function PanelPage() {
   async function quitarFactura(p: PedidoPanel, f: Archivo) {
     if (!window.confirm(`¿Quitar la factura ${nombreArchivo(f, 'del pedido')}? El cliente deja de verla en Mis pedidos.`)) return
     setError('')
-    const r = await panel(clave, { numero: p.numero, quitar: f.ruta })
+    const r = await panel(sesion, { numero: p.numero, quitar: f.ruta })
     const d = await r.json().catch(() => ({}))
     if (!r.ok) { setError(d.error || 'No se pudo quitar la factura.'); return }
     reemplazar(p.numero, d)
@@ -63,19 +96,31 @@ export function PanelPage() {
   }
 
   async function ver(ruta: string) {
-    if (!(await abrirArchivo(() => panel(clave, { archivo: ruta })))) setError('No pudimos abrir el archivo.')
+    if (!(await abrirArchivo(() => panel(sesion, { archivo: ruta })))) setError('No pudimos abrir el archivo.')
   }
 
   if (!pedidos) {
     return (
       <section className="seccion contenedor grid max-w-md gap-5">
         <h1 className="titulo-lg">Pedidos</h1>
-        <form onSubmit={(e: FormEvent) => { e.preventDefault(); cargar() }} className="grid gap-3">
-          <label className="grid gap-1.5 text-[0.9rem] font-bold">Clave del panel
-            <input type="password" value={clave} onChange={(e) => setClave(e.target.value)} autoComplete="current-password" required className={campo} />
-          </label>
-          <button type="submit" className="btn btn-primario">Entrar</button>
+        {sesion && !error ? <p className="text-suave">Cargando pedidos…</p> : (
+        <form onSubmit={entrar} className="grid gap-3">
+          {!esperandoCodigo ? (
+            <label className="grid gap-1.5 text-[0.9rem] font-bold">Clave del panel
+              <input type="password" value={clave} onChange={(e) => setClaveTipeada(e.target.value)} autoComplete="current-password" required className={campo} />
+            </label>
+          ) : (
+            <>
+              <p className="text-[0.95rem] text-suave">Te mandamos un código al correo de pedidos. Vence en 15 minutos.</p>
+              <label className="grid gap-1.5 text-[0.9rem] font-bold">Código
+                <input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={codigo} onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ''))} required autoFocus className={campo} />
+              </label>
+            </>
+          )}
+          <button type="submit" disabled={enviando} className="btn btn-primario">{enviando ? 'Un momento…' : esperandoCodigo ? 'Entrar' : 'Seguir'}</button>
+          {esperandoCodigo && <button type="button" onClick={() => { setEsperandoCodigo(false); setCodigo(''); setError('') }} className="text-[0.9rem] underline underline-offset-2">Volver</button>}
         </form>
+        )}
         {error && <p role="alert" className="text-[0.95rem] text-[#9a3b20]">{error}</p>}
       </section>
     )
@@ -92,6 +137,7 @@ export function PanelPage() {
             {Object.entries(estados).map(([id, t]) => <option key={id} value={id}>{t}</option>)}
           </select>
           <button type="button" onClick={() => cargar()} className="btn btn-contorno">Actualizar</button>
+          <button type="button" onClick={salir} className="btn btn-contorno">Salir</button>
         </div>
       </div>
       {error && <p role="alert" className="text-[0.95rem] text-[#9a3b20]">{error}</p>}

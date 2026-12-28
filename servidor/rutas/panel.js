@@ -1,15 +1,19 @@
 /**
- * Panel de pedidos para el vendedor. Pide la clave PANEL_CLAVE (10 caracteres o más).
- * POST { clave } → lista de pedidos
- * POST { clave, numero, estado?, seguimiento?, nota? } → actualiza un pedido
- * POST { clave, archivo } → descarga un comprobante o una factura
- * POST { clave, numero, quitar } → quita una factura del pedido
- * PUT  con el archivo en el cuerpo y los encabezados x-clave, x-numero y content-type → adjunta la factura
+ * Panel de pedidos para el vendedor. Se entra en dos pasos:
+ * POST { clave }          → si la clave PANEL_CLAVE (10 caracteres o más) es correcta, manda un código al correo de pedidos
+ * POST { clave, codigo }  → si el código es correcto, devuelve { sesion } (vale 12 horas)
+ * Con la sesión:
+ * POST { sesion } → lista de pedidos
+ * POST { sesion, numero, estado?, seguimiento?, nota? } → actualiza un pedido
+ * POST { sesion, archivo } → descarga un comprobante o una factura
+ * POST { sesion, numero, quitar } → quita una factura del pedido
+ * PUT  con el archivo en el cuerpo y los encabezados x-sesion, x-numero y content-type → adjunta la factura
  */
 import { timingSafeEqual } from 'node:crypto'
-import { ESTADOS, disponible, guardar, guardarArchivo, leer, leerArchivo, listar, quitarArchivo } from '../pedidos.js'
+import { ESTADOS, base, disponible, guardar, guardarArchivo, leer, leerArchivo, listar, quitarArchivo } from '../pedidos.js'
 import { enviar } from '../aviso.js'
-import { compradorFactura } from '../correos.js'
+import { codigoPanel, compradorFactura } from '../correos.js'
+import { CODIGO_PANEL, crearSesionPanel, nuevoCodigo, revisarCodigo, sesionPanelValida } from '../acceso.js'
 import { archivo, cuerpoBytes, cuerpoJson, json, noPermitido, sitio } from '../respuesta.js'
 
 const codificar = new TextEncoder()
@@ -20,9 +24,24 @@ function claveOk(clave) {
   return a.length === b.length && timingSafeEqual(a, b)
 }
 
-async function rechazar() {
+async function rechazar(error = 'Clave incorrecta.') {
   await new Promise((r) => setTimeout(r, 800))
-  return json({ error: 'Clave incorrecta.' }, 401)
+  return json({ error }, 401)
+}
+
+/** Primer paso (clave) y segundo paso (código al correo de pedidos). */
+async function entrar(request, body) {
+  if (!claveOk(body.clave)) return rechazar()
+  const db = base()
+  if (!db) return json({ error: SIN_BASE }, 503)
+  if (body.codigo) {
+    if (!(await revisarCodigo(db, CODIGO_PANEL, String(body.codigo).trim()))) return rechazar('El código no es correcto o ya venció.')
+    return json({ sesion: crearSesionPanel() })
+  }
+  const codigo = await nuevoCodigo(db, CODIGO_PANEL)
+  if (!codigo) return json({ error: 'Pediste muchos códigos. Probá de nuevo en una hora.' }, 429)
+  if (!(await enviar(codigoPanel(codigo, sitio(request))))) return json({ error: 'No pudimos mandar el código.' }, 500)
+  return json({ codigo: 'enviado' })
 }
 const SIN_BASE = 'Falta conectar la base de pedidos (clave secreta de Supabase).'
 
@@ -42,13 +61,14 @@ async function adjuntarFactura(request) {
 
 export default async function panel(request) {
   if (request.method === 'PUT') {
-    if (!claveOk(String(request.headers.get('x-clave') || ''))) return rechazar()
+    if (!sesionPanelValida(request.headers.get('x-sesion'))) return rechazar('Volvé a entrar al panel.')
     if (!disponible()) return json({ error: SIN_BASE }, 503)
     return adjuntarFactura(request)
   }
   if (request.method !== 'POST') return noPermitido()
   const body = await cuerpoJson(request)
-  if (!claveOk(body.clave)) return rechazar()
+  if (body.clave !== undefined) return entrar(request, body)
+  if (!sesionPanelValida(body.sesion)) return rechazar('Volvé a entrar al panel.')
   if (!disponible()) return json({ error: SIN_BASE }, 503)
   if (body.archivo) {
     const a = await leerArchivo(String(body.archivo))

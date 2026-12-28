@@ -5,7 +5,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const base = (process.env.SITE_URL || 'https://el-moringuero-web.vercel.app').replace(/\/$/, '')
+// La dirección pública sale de direccion.json (una sola para todo el sitio).
+const base = JSON.parse(readFileSync(new URL('../direccion.json', import.meta.url), 'utf8')).sitio.replace(/\/$/, '')
 const dist = new URL('../dist/', import.meta.url)
 const conPortada = readFileSync(new URL('index.html', dist), 'utf8')
 // La foto de la portada se precarga solo en el inicio.
