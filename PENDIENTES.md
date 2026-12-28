@@ -117,7 +117,7 @@ Lista completa de lo que falta confirmar. Los precios y el contacto son de ejemp
 
 
 ## Hosting en Cloudflare
-- Proyecto Pages el-moringuero conectado a main (y vista previa de la rama prueba-pagos). Vercel queda de respaldo hasta que todo esté probado en Cloudflare.
+- Proyecto Pages el-moringuero conectado a main. Vercel queda de respaldo hasta que todo esté probado en Cloudflare.
 - Dominio: zona elmoringuero.com.ar creada en Cloudflare. Falta delegarla en nic.ar a celeste.ns.cloudflare.com y phil.ns.cloudflare.com. Después, cargar SITE_URL=https://elmoringuero.com.ar.
 - Tiempo de cálculo medido en Cloudflare: 2,1 ms la mitad de las llamadas y 3 ms el peor caso, contra 10 ms de límite gratis.
 
